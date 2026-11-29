@@ -278,7 +278,7 @@
  "店舗・施設名（必須）": "Business name (required)",
  "ご担当者名（必須）": "Contact name (required)",
  "メールアドレス（必須）": "Email address (required)",
- "電話番号（任意）": "Phone number (optional)",
+ "電話番号（必須）": "Phone number (required)",
  "診断のご案内と日程調整のため、入力した情報をSpadyが口コミ365本部（イエロ株式会社）へ共有することに同意します。": "I agree that Spady may share the information I submit with Kuchikomi365 (Yellow Inc.) to arrange and explain the assessment.",
  "日程は送信後に調整します。この時点では予約は確定しません。": "A time will be arranged after submission. Sending this form does not book an appointment.",
  "確認用プレビューです。実際のお客様の情報は入力しないでください。": "Preview only. Please do not enter real customer information.",

@@ -37,13 +37,13 @@ export async function onRequestPost({request, env}) {
     data[key] = value.trim();
   }
   if (!data.store || !data.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email || '') ||
-      (data.phone && !/^[0-9+()\-\s]{6,32}$/.test(data.phone)) || data.consent !== 'yes' || data.website ||
+      !/^[0-9+()\-\s]{6,32}$/.test(data.phone || '') || data.consent !== 'yes' || data.website ||
       (data.outreach_ref && !REF.test(data.outreach_ref))) return reply(400);
 
   const id = 'SP-' + crypto.randomUUID();
   const content = [
     '【口コミ365・無料診断申込】', '紹介ID：' + id, '店舗・施設：' + safe(data.store),
-    '担当者：' + safe(data.name), 'メール：' + safe(data.email), ...(data.phone ? ['電話：' + data.phone] : []),
+    '担当者：' + safe(data.name), 'メール：' + safe(data.email), '電話：' + data.phone,
     ...(data.outreach_ref ? ['メール送付識別ID：' + data.outreach_ref] : []),
     '受付日時（UTC）：' + new Date().toISOString(), '本部への情報共有に同意済み',
   ].join('\n');

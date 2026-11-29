@@ -6,7 +6,7 @@ import {onRequestPost} from '../functions/api/kuchikomi365/diagnosis.js';
 
 const path='/api/kuchikomi365/diagnosis', live='https://spady.net';
 const env={K365_DIAGNOSIS_ENABLED:'true',K365_DIAGNOSIS_LARK_WEBHOOK:'https://open.larksuite.com/open-apis/bot/v2/hook/test'};
-const fields={store:'架空店舗',name:'架空担当',email:'example@example.invalid',consent:'yes'};
+const fields={store:'架空店舗',name:'架空担当',email:'example@example.invalid',phone:'011-555-0100',consent:'yes'};
 const ref='sp_AbcdefghijklmnopqrstvXYZ';
 const request=(data=fields,origin=live,header=origin)=>{
  const body=new FormData();
@@ -24,7 +24,8 @@ test('preview, wrong origin and absent settings cannot send; validates data and 
  assert.equal((await run(request(fields,'https://preview.example'))).status,503);
  assert.equal((await run(request(fields,live,'https://wrong.example'))).status,403);
  assert.equal((await run(request(),{})).status,503);
- for(const data of [{...fields,consent:''},{...fields,email:'invalid'},{...fields,website:'bot'},{...fields,outreach_ref:'store.example'},{...fields,phone:'not-a-phone'}])
+ const {phone: _phone, ...withoutPhone}=fields;
+ for(const data of [withoutPhone,{...fields,phone:''},{...fields,phone:'   '},{...fields,consent:''},{...fields,email:'invalid'},{...fields,website:'bot'},{...fields,outreach_ref:'store.example'},{...fields,phone:'not-a-phone'}])
    assert.equal((await run(request(data))).status,400);
  assert.equal(sent.length,0);
  const accepted=await run(request({...fields,outreach_ref:ref}));
@@ -32,6 +33,7 @@ test('preview, wrong origin and absent settings cannot send; validates data and 
  assert.equal(sent[0].target,env.K365_DIAGNOSIS_LARK_WEBHOOK);
  assert.match(sent[0].options.body,/紹介ID：SP-[0-9a-f-]{36}/);
  assert.ok(sent[0].options.body.includes(ref));
+ assert.ok(sent[0].options.body.includes('電話：'+fields.phone));
  result={code:19001};
  assert.equal((await run(request())).status,502);
 });
@@ -55,6 +57,7 @@ function browser({mode='preview',query='',accept=true,valid=true}={}) {
 }
 test('preview never sends or pretends someone applied, and keeps required consent',async ()=>{
  assert.match(html,/data-mode="preview"/);
+ assert.match(html,/<span>電話番号（必須）<\/span><input name="phone"[^>]*\brequired\b/);
  assert.match(html,/name="consent" type="checkbox" value="yes" required/);
  assert.doesNotMatch(html,/hubspot|consultation_details/i);
  const p=browser();
@@ -82,4 +85,5 @@ test('live response controls success, click duplication is ignored and referral 
  await consent.submit();
  assert.equal(consent.meta.filter(a=>a[1]==='Lead').length,1);
  assert.ok(!JSON.stringify(consent.meta).includes(fields.email));
+ assert.ok(!JSON.stringify(consent.meta).includes(fields.phone));
 });
