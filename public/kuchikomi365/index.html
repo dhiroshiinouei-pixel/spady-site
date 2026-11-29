@@ -302,7 +302,11 @@
       <div>
         <p class="section-label">無料診断のお申し込み</p>
         <h2 id="reserve-title" tabindex="-1">お店のGoogleマップを無料診断</h2>
-        <ol class="steps"><li>フォームを送信する</li><li>口コミ365本部から連絡が届く</li><li>日時を調整してオンラインで相談する</li></ol>
+        <ol class="steps diagnosis-steps">
+          <li><span class="diagnosis-step-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5H6a2 2 0 0 0-2 2v13a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V7a2 2 0 0 0-2-2h-2M8 4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v3H8zm0 8h8m-8 4h5"/></svg></span><div><strong>フォームで申し込む</strong><small>店舗・施設名とご連絡先を入力します。</small></div><span class="diagnosis-step-number" aria-hidden="true">01</span></li>
+          <li><span class="diagnosis-step-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3v4m10-4v4M4 10h16M5 5h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm4 10 2 2 4-4"/></svg></span><div><strong>本部と日程を決める</strong><small>口コミ365の担当者から日程のご連絡があります。</small></div><span class="diagnosis-step-number" aria-hidden="true">02</span></li>
+          <li><span class="diagnosis-step-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0zm-5 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg></span><div><strong>オンラインで無料診断</strong><small>Googleマップの掲載内容や、見直しポイントを確認します。</small></div><span class="diagnosis-step-number" aria-hidden="true">03</span></li>
+        </ol>
         <dl class="identity"><div><dt>紹介：</dt><dd>Spady（井上博史）</dd></div><div><dt>相談・サービス説明：</dt><dd>口コミ365本部</dd></div></dl>
       </div>
       <div class="booking-card">
@@ -320,7 +324,10 @@
             <label><span>電話番号（必須）</span><input name="phone" type="tel" maxlength="32" autocomplete="tel" required></label>
           </div>
           <div hidden><label>Website<input name="website" autocomplete="off" tabindex="-1"></label></div>
-          <label class="application-consent"><input name="consent" type="checkbox" value="yes" required><span>診断のご案内と日程調整のため、入力した情報をSpadyが口コミ365本部（イエロ株式会社）へ共有することに同意します。</span></label>
+          <div class="diagnosis-sharing">
+            <p id="diagnosis-sharing">無料診断の日程調整のため、入力内容はSpadyから口コミ365本部（イエロ株式会社）にお伝えします。</p>
+            <label class="application-consent"><input name="consent" type="checkbox" value="yes" required aria-describedby="diagnosis-sharing"><span>上記の情報共有に同意する</span></label>
+          </div>
           <a id="formPrivacy" href="#booking-privacy">送信前に申込情報の取り扱いをご確認ください。</a>
           <button class="button" id="applicationSubmit" type="submit" disabled>無料診断を申し込む</button>
           <p class="application-note">お申し込みにより契約や支払いは発生しません。</p>

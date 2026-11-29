@@ -599,3 +599,19 @@ html[lang="en"] .proof-overseas strong[data-adoption-count]::after{content:"+"}
 .application-preview,.application-error{padding:9px 12px;border-radius:8px;background:#f3edff;color:#3f276d}
 .application-error{background:#fff0f0;color:#85273a}.application-result{margin:17px}
 @media(max-width:590px){.diagnosis-contact{grid-template-columns:minmax(0,1fr)}}
+
+/* Application journey and consent. */
+.diagnosis-steps{gap:12px;margin:clamp(16px,3vw,24px) 0 18px}
+.diagnosis-steps>li{--step-fg:#5539a1;--step-bg:#eee7fd;--step-line:#e1d7f7;position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:11px;padding:12px;background:#fff;border:1px solid var(--step-line);border-radius:14px;box-shadow:0 3px 12px #2114380b}
+.diagnosis-steps>li:nth-child(2){--step-fg:#135c77;--step-bg:#e2f3fa;--step-line:#d4eaf2}
+.diagnosis-steps>li:nth-child(3){--step-fg:#235f50;--step-bg:#e1f4ed;--step-line:#cce6dd}
+.diagnosis-steps>li::before{content:none}
+.diagnosis-steps>li:not(:last-child)::after{content:"";position:absolute;left:31px;bottom:-11px;width:6px;height:6px;border-right:2px solid #7e6c9e;border-bottom:2px solid #7e6c9e;transform:rotate(45deg)}
+.diagnosis-step-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--step-bg);color:var(--step-fg)}
+.diagnosis-step-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.diagnosis-steps strong{display:block;color:#251938;font-size:15px;line-height:1.45}
+.diagnosis-steps small{display:block;color:#514766;font-size:13px;line-height:1.55;font-weight:500;margin-top:3px}
+.diagnosis-step-number{color:var(--step-fg);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;align-self:start}
+.diagnosis-sharing{background:#f8f5ff;border-radius:9px;padding:12px}
+.diagnosis-sharing p{color:#514766;font-size:13px;line-height:1.65}
+.diagnosis-form .diagnosis-sharing .application-consent{padding:8px 0 0;gap:8px;width:fit-content}

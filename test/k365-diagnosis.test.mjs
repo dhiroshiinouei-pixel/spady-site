@@ -87,3 +87,24 @@ test('live response controls success, click duplication is ignored and referral 
  assert.ok(!JSON.stringify(consent.meta).includes(fields.email));
  assert.ok(!JSON.stringify(consent.meta).includes(fields.phone));
 });
+
+test('diagnosis flow has three illustrated and translated steps in order',()=>{
+ const flow=html.match(/<ol class="steps diagnosis-steps">([\s\S]*?)<\/ol>/)?.[1] ?? '';
+ const steps=[...flow.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(x=>x[1]);
+ assert.equal(steps.length,3);
+ assert.deepEqual(steps.map(s=>s.match(/<strong>(.*?)<\/strong>/)?.[1]),['フォームで申し込む','本部と日程を決める','オンラインで無料診断']);
+ for(const step of steps) {
+   assert.match(step,/<svg[^>]*aria-hidden="true"/);
+   const labels=[...step.matchAll(/<(?:strong|small)>(.*?)<\/(?:strong|small)>/g)].map(x=>x[1]);
+   assert.equal(labels.length,2);
+   for(const lang of ['en','zh-Hans','zh-Hant']){
+     const messages=JSON.parse(readFileSync(new URL('../public/kuchikomi365/i18n-'+lang+'.json',import.meta.url),'utf8'));
+     for(const label of labels)assert.ok(messages[label],lang+': '+label);
+   }
+ }
+});
+
+test('concise consent links to the purpose, sender and named recipient of the form data',()=>{
+ assert.match(html,/<p id="diagnosis-sharing"[^>]*>無料診断の日程調整のため、入力内容はSpadyから口コミ365本部（イエロ株式会社）にお伝えします。<\/p>/);
+ assert.match(html,/name="consent"[^>]*required[^>]*aria-describedby="diagnosis-sharing"[^>]*><span>上記の情報共有に同意する<\/span>/);
+});
