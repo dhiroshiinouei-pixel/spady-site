@@ -8,7 +8,9 @@ const dictionaries={};
 for(const lang of ['en','zh-Hans','zh-Hant']) dictionaries[lang]=JSON.parse(readFileSync(new URL('../public/kuchikomi365/i18n-'+lang+'.json',import.meta.url),'utf8'));
 const keys=Object.keys(dictionaries.en);
 for(const dictionary of Object.values(dictionaries)){
- assert.equal(Object.keys(dictionary).length,264);
+ assert.equal(Object.keys(dictionary).length,keys.length);
+ assert.ok(dictionary["無料診断を申し込む"]);
+ assert.ok(dictionary["店舗・施設名（必須）"]);
  for(const key of keys)assert.ok(dictionary[key],key);
 }
 function page({languages=['ja'],saved='',query='',fails=false}={}){
@@ -42,5 +44,6 @@ test('unavailable translation falls back to Japanese; support line sits below th
  const p=page({languages:['en'],fails:true});await ready();assert.equal(p.root.lang,'ja');assert.equal(p.select.value,'ja');
  assert.match(html,/<div class="search-actions">[\s\S]*?<\/ul>\s*<p>口コミ365には、運用をサポートするプランもあります。<\/p>/);
  assert.match(html,/<meta name="robots" content="noindex,nofollow">/);
- assert.match(html,/data-src="https:\/\/meetings-na2.hubspot.com\/kuchikomi365\/metalinemeo\?embed=true&amp;consultation_details=/);
+ assert.match(html,/<form id="diagnosisForm"/);
+ assert.doesNotMatch(html,/hubspot|consultation_details/i);
 });

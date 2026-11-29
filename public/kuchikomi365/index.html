@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="./design.css">
   <script defer src="./language.js"></script>
-  <script defer src="./booking.js"></script>
+  <script defer src="./diagnosis.js"></script>
   <script defer src="./story.js"></script>
 </head>
 <body>
@@ -61,7 +61,7 @@
           <div class="proof-market proof-overseas"><div class="proof-value"><span class="proof-qualifier">海外</span><strong data-adoption-count aria-hidden="true">300</strong><span class="count-reader">300<span class="proof-en-plus">+</span></span><b>店舗以上</b></div></div>
         </div>
         <p class="hero-ai-question" id="hero-ai-question"><span aria-hidden="true">✦</span>うちのお店、AIにおすすめされる？</p>
-        <a class="button" id="hero-cta" aria-describedby="hero-ai-question" href="#reserve" data-cta="hero">無料診断の相談日時を選ぶ <span class="arr" aria-hidden="true">↓</span></a>
+        <a class="button" id="hero-cta" aria-describedby="hero-ai-question" href="#reserve" data-cta="hero">無料診断を申し込む <span class="arr" aria-hidden="true">↓</span></a>
       </div>
     </div>
     <ul class="wrap hero-highlights" aria-label="口コミ365の主な支援内容"><li class="tone-0"><span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-4 0-7 3-7 7 0 5 7 11 7 11s7-6 7-11c0-4-3-7-7-7Zm0 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg></span><strong>地図での見え方</strong><small>掲載情報を確認</small></li><li class="tone-1"><span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4V4Zm4 5h10m-10 4h6"/></svg></span><strong>口コミのご案内</strong><small>利用後の案内を整える</small></li><li class="tone-2"><span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3l2.5 5.5L21 11l-5.5 2.5L13 19l-2.5-5.5L5 11l5.5-2.5L13 3ZM5 16v6m-3-3h6"/></svg></span><strong>AIで返信を支援</strong><small>返信文案を作成</small></li><li class="tone-3"><span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M7 16l5-5 3 2 5-7"/></svg></span><strong>順位・口コミ分析</strong><small>変化を見える化</small></li><li class="tone-4"><span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M8 4v5m8-5v5m-8 6h4"/></svg></span><strong>店舗情報の運用</strong><small>営業時間や投稿の管理</small></li></ul>
@@ -71,7 +71,7 @@
 
   <section class="consent" id="metaConsent" hidden aria-label="広告計測の同意">
     <div class="wrap">
-      <p><strong>広告の効果測定</strong><br>同意した場合のみ、SpadyがMeta Pixelでこのページの表示、予約リンクの操作、埋め込みでの予約完了を計測します。同意しなくても予約できます。</p>
+      <p><strong>広告の効果測定</strong><br>同意した場合のみ、ページの閲覧や申込操作の計測にMeta Pixelを利用します。同意しなくてもお申し込みいただけます。</p>
       <div><button type="button" id="declineMeta">同意しない</button><button type="button" id="acceptMeta">同意する</button></div>
     </div>
   </section>
@@ -250,7 +250,7 @@
       <div class="video-copy">
         <p class="section-label">口コミ365公式チャンネル</p>
         <h2 id="video-title">動画で見る、口コミ365。</h2>
-        <a class="button" href="#reserve" data-cta="video">無料診断の相談日時を選ぶ <span class="arr" aria-hidden="true">↓</span></a>
+        <a class="button" href="#reserve" data-cta="video">無料診断を申し込む <span class="arr" aria-hidden="true">↓</span></a>
       </div>
       <div class="video-pane">
         <div class="video-screen" id="videoScreen">
@@ -271,7 +271,7 @@
         <p class="section-label">まずは無料診断の相談から</p>
         <h2 id="consult-title">自分の店舗・施設なら、<br>どこから見直す？</h2>
         <p class="section-intro"><strong>うちのお店は、AI検索で見つけてもらいやすい？</strong> 無料相談では、AIにお店を見つけてもらうために、掲載情報や口コミのどこから見直すとよいかを相談できます。</p>
-        <a class="button" href="#reserve" data-cta="consult">無料診断の相談日時を選ぶ <span class="arr" aria-hidden="true">↓</span></a>
+        <a class="button" href="#reserve" data-cta="consult">無料診断を申し込む <span class="arr" aria-hidden="true">↓</span></a>
       </div>
       <div class="consult-support">
         <ol class="topics">
@@ -285,10 +285,10 @@
 
   <section class="section faq-section" id="faq" aria-labelledby="faq-title">
     <div class="wrap">
-      <p class="section-label">予約する前に</p>
+      <p class="section-label">申し込む前に</p>
       <h2 id="faq-title">よくある質問</h2>
       <div class="faq-list">
-        <details><summary>予約すると、すぐに診断結果が出ますか？</summary><p>このページで行うのは、口コミ365本部とのオンライン相談の予約です。診断の実施方法や結果のお知らせ方法は、本部へご確認ください。</p></details>
+        <details><summary>申し込むと、すぐに診断結果が出ますか？</summary><p>いいえ。お申し込み後、口コミ365本部からご連絡し、オンライン相談の日程を調整します。</p></details>
         <details><summary>料金はいくらですか？</summary><p>導入・利用は有料です。対象プラン、初期費用、月額費用、税込・税別、最低契約期間などの適用条件は、本部担当者にご確認ください。</p></details>
         <details><summary>お店では何をする必要がありますか？</summary><p>たとえば、お客様への案内、返信文面の確認、営業時間などの情報更新があります。どこまでを店舗で行うか、どんなサポートがあるかは本部にご確認ください。</p></details>
         <details><summary>どんな業種が相談できますか？</summary><p>飲食店や美容室に限りません。宿泊施設、ジム、スクールなど、Googleマップを活用する事業者向けです。ご自身の業種や拠点数での利用条件は、本部にご確認ください。</p></details>
@@ -300,45 +300,42 @@
   <section class="reserve" id="reserve" aria-labelledby="reserve-title">
     <div class="wrap reserve-grid">
       <div>
-        <p class="section-label">口コミ365本部の予約カレンダー</p>
-        <h2 id="reserve-title" tabindex="-1">無料診断について本部に相談</h2>
-        <ol class="steps"><li>カレンダーで日時を選ぶ</li><li>必要事項を入力し、予約を確定する</li><li>予約後の案内を確認し、本部担当者と相談する</li></ol>
+        <p class="section-label">無料診断のお申し込み</p>
+        <h2 id="reserve-title" tabindex="-1">お店のGoogleマップを無料診断</h2>
+        <ol class="steps"><li>フォームを送信する</li><li>口コミ365本部から連絡が届く</li><li>日時を調整してオンラインで相談する</li></ol>
         <dl class="identity"><div><dt>紹介：</dt><dd>Spady（井上博史）</dd></div><div><dt>相談・サービス説明：</dt><dd>口コミ365本部</dd></div></dl>
       </div>
-      <div>
-        <div id="bookingSuccess" class="status" tabindex="-1" role="status" hidden><strong>ご予約ありがとうございます。</strong><p>予約日時と参加方法は、予約画面の案内や本部からの確認メールでご確認ください。</p></div>
-        <div class="booking-card">
-          <div class="booking-head">
-            <h3>ご都合のよい日時を選択</h3>
-            <div class="referral-hint" id="referralHint">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8m-8 4h8m-8 4h5"/></svg>
-              <div><strong>備考欄（ご相談内容）の記載について</strong><p>診断時にスムーズにご案内できるよう、<b>「Spady（井上博史）紹介」</b>は削除せず、そのまま送信してください。</p></div>
-            </div>
+      <div class="booking-card">
+        <div class="booking-head">
+          <h3>無料診断のお申し込み</h3>
+          <p>店舗・施設の情報とご連絡先を入力してください。</p>
+        </div>
+        <div id="applicationSuccess" class="status application-result" tabindex="-1" role="status" hidden><strong>お申し込みを受け付けました。</strong><p>後日、口コミ365本部から日程調整のご連絡があります。</p></div>
+        <form id="diagnosisForm" class="diagnosis-form" data-mode="preview" action="/api/kuchikomi365/diagnosis" method="post">
+          <p id="applicationPreview" class="application-preview" hidden>確認用プレビューです。実際のお客様の情報は入力しないでください。</p>
+          <label><span>店舗・施設名（必須）</span><input name="store" maxlength="120" autocomplete="organization" required></label>
+          <label><span>ご担当者名（必須）</span><input name="name" maxlength="100" autocomplete="name" required></label>
+          <div class="diagnosis-contact">
+            <label><span>メールアドレス（必須）</span><input name="email" type="email" maxlength="200" autocomplete="email" required></label>
+            <label><span>電話番号（任意）</span><input name="phone" type="tel" maxlength="32" autocomplete="tel"></label>
           </div>
-          <div class="frame-slot" id="hubspotMeetings">
-            <p class="lp-booking-language">予約フォームの表示言語は口コミ365本部の設定に従います。</p>
-            <iframe id="bookingFrame" aria-describedby="referralHint" title="口コミ365本部の相談予約カレンダー" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" data-src="https://meetings-na2.hubspot.com/kuchikomi365/metalinemeo?embed=true&amp;consultation_details=Spady%EF%BC%88%E4%BA%95%E4%B8%8A%E5%8D%9A%E5%8F%B2%EF%BC%89%E7%B4%B9%E4%BB%8B"></iframe>
-          </div>
-          <div class="booking-foot booking-controls">
-            <p class="booking-scope">予約はオンライン相談です。サービスの導入は任意で、ご希望の方には有料プランの内容と料金をご案内します。</p>
-            <p>予約情報は口コミ365本部（イエロ株式会社）が運営する予約フォームに入力します。送信前に、フォームに表示される案内・同意事項をご確認ください。</p>
-            <details class="booking-privacy" id="booking-privacy">
-              <summary>予約情報の取り扱い</summary>
-              <p>入力した内容は、イエロ株式会社が相談対応やサービスの提供などに利用します。このLP（Spady）は予約フォームの入力内容を取得しません。広告計測への同意は予約とは別で、同意しなくても予約できます。</p>
-              <p>イエロ株式会社の公表方針では、法令上の例外などを除き、本人の同意なしに個人情報を第三者に提供しません。この説明は要点で、予約フォーム側に表示される同意事項もご確認ください。</p>
-            </details>
-            <details class="booking-privacy spady-policy" id="spady-privacy">
-              <summary>Spadyのプライバシーポリシー</summary>
-              <p><strong>運営者：</strong>この紹介ページはSpady（代表：井上博史）が運営します。相談予約フォームは口コミ365本部（イエロ株式会社）が運営し、Spadyはこのページからフォームの入力内容を取得しません。</p>
-              <p><strong>サイトの配信と広告計測：</strong>サイトの配信・保護のため、ホスティングサービスがIPアドレスやアクセス日時などを処理する場合があります。Metaによる広告計測を有効にした場合は、同意いただいた方に限り、閲覧やボタン操作などの情報を広告効果の把握に利用します。予約フォームに入力した氏名・メールアドレス・電話番号・ご相談内容は広告計測に送りません。</p>
-              <p><strong>紹介経由の予約管理：</strong>メールの専用リンクからこのページを開き、埋め込みフォームで予約が完了した場合、Spadyは送信IDと検知日時を記録し、送付先と照合することがあります。フォームの入力内容は取得しません。</p>
-              <p><strong>計測の選択：</strong>広告計測への同意は任意で、同意しなくても予約できます。計測が有効な場合、選択内容はブラウザーに保存され、ページ下部の「広告計測の設定を変更」から見直せます。</p>
-              <p><strong>外部サービス：</strong>予約にはHubSpotを使用します。ページ内の動画を再生するとYouTubeのプレーヤーが読み込まれます。それぞれのサービスによる情報の取り扱いには、各提供元の方針が適用されます。</p>
-              <p><strong>お問い合わせ：</strong>Spadyによる情報の取り扱いについては、info@spady.netまでご連絡ください。</p>
-            </details>
-            <button class="retry-booking" id="retryBooking" type="button" hidden>カレンダーを再読み込み</button>
-          </div>
-          <noscript><div class="booking-foot"><p>予約にはJavaScriptが必要です。有効にしてこのページを再読み込みしてください。</p><style>.frame-slot{display:none}</style></div></noscript>
+          <div hidden><label>Website<input name="website" autocomplete="off" tabindex="-1"></label></div>
+          <label class="application-consent"><input name="consent" type="checkbox" value="yes" required><span>診断のご案内と日程調整のため、入力した情報をSpadyが口コミ365本部（イエロ株式会社）へ共有することに同意します。</span></label>
+          <a id="formPrivacy" href="#booking-privacy">送信前に申込情報の取り扱いをご確認ください。</a>
+          <button class="button" id="applicationSubmit" type="submit" disabled>無料診断を申し込む</button>
+          <p class="application-note">お申し込みにより契約や支払いは発生しません。</p>
+          <p id="applicationTested" class="application-preview" role="status" tabindex="-1" hidden>プレビューでは送信されません。フォームの表示と入力を確認できます。</p>
+          <p id="applicationError" class="application-error" role="alert" tabindex="-1" hidden>送信を確認できませんでした。入力内容を確認し、時間をおいて再度お試しください。</p>
+          <noscript><p>このフォームを利用するにはJavaScriptを有効にしてください。</p></noscript>
+        </form>
+        <div class="booking-foot booking-controls">
+          <p class="booking-scope">日程は送信後に調整します。この時点では予約は確定しません。</p>
+          <details class="booking-privacy" id="booking-privacy">
+            <summary>申込情報の取り扱い</summary>
+            <p>入力情報は、Spadyが受付・紹介管理に利用し、診断のご案内と日程調整のため、同意いただいたうえで口コミ365本部（イエロ株式会社）へ共有します。入力情報は広告計測に送りません。</p>
+            <p>計測の同意は任意です。メールの専用リンクから申し込んだ場合、Spadyは申込情報と送信先を照合することがあります。</p>
+            <p><a href="/privacy/">Spadyのプライバシーポリシー</a></p>
+          </details>
         </div>
       </div>
     </div>
@@ -355,14 +352,14 @@
 <footer class="footer has-floating">
   <div class="wrap">
     <p><strong>紹介窓口：Spady（井上博史）</strong><br>このページはSpadyの紹介ページです。サービス提供・ご相談は口コミ365本部（イエロ株式会社）が担当します。</p>
-    <p><a id="footerPrivacy" href="#booking-privacy">予約情報の取り扱い</a></p>
+    <p><a id="footerPrivacy" href="#booking-privacy">申込情報の取り扱い</a></p>
     <button class="consent-reset" type="button" id="resetMeta" hidden>広告計測の設定を変更</button>
   </div>
 </footer>
 <div class="mobile-cta" id="mobileCta" hidden>
   <div class="wrap">
     <p class="hero-ai-question" id="sticky-ai-question"><span aria-hidden="true">✦</span>うちのお店、AIにおすすめされる？</p>
-    <a class="button" href="#reserve" data-cta="sticky" aria-describedby="sticky-ai-question">無料診断の相談日時を選ぶ <span class="arr" aria-hidden="true">↓</span></a>
+    <a class="button" href="#reserve" data-cta="sticky" aria-describedby="sticky-ai-question">無料診断を申し込む <span class="arr" aria-hidden="true">↓</span></a>
   </div>
 </div>
 </body>

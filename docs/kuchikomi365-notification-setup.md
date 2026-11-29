@@ -1,4 +1,5 @@
 # 口コミ365 予約検知通知の設定（公開前）
+> 旧HubSpot版の資料です。新LPでは使用していません。[診断フォームの現行資料](kuchikomi365-diagnosis-preview.md)を参照。
 
 通知先は `info@spady.net` に設定済みです。
 
