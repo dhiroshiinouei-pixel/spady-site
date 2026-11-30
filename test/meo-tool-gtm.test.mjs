@@ -6,11 +6,12 @@ const SOURCE = readFileSync(new URL('../public/meo-tool/form.js', import.meta.ur
 function run(source, scenario) {
   const nodes=new Map(), scripts=[], pushed=[], calls=[];
   function el(id){
-    if (!nodes.has(id)) nodes.set(id,{hidden:true,disabled:true,handlers:{},focus(){},scrollIntoView(){},setAttribute(){},removeAttribute(){},reset(){},reportValidity(){return true},addEventListener(e,h){this.handlers[e]=h;}});
+    if (!nodes.has(id)) nodes.set(id,{hidden:true,disabled:true,handlers:{},focus(){},scrollIntoView(){},setAttribute(){},removeAttribute(){},reset(){this.resetCalled=true;},remove(){this.removed=true;},reportValidity(){return true},addEventListener(e,h){this.handlers[e]=h;}});
     return nodes.get(id);
   }
   const window={};
-  const doc={getElementById:el,querySelectorAll:()=>[],createElement:()=>({}),head:{append(s){scripts.push(s.src);pushed.push(...(window.dataLayer||[]))}}};
+  let noFormAtLoad=false;
+  const doc={getElementById:el,querySelectorAll:()=>[],createElement:()=>({}),head:{append(s){noFormAtLoad=el('diagnosisForm').removed===true && el('diagnosisForm').resetCalled===true;scripts.push(s.src);pushed.push(...(window.dataLayer||[]))}}};
   const fetch=async(url,o)=>{calls.push([url,o.method||'GET']);return {ok: scenario.http!==false,json: async()=>o.method?{ok: scenario.ok!==false}:{ready:true}}};
   const ls={getItem(){return null},setItem(){},removeItem(){}};
   const location={origin: scenario.origin||'https://spady.net',search:scenario.search||'',reload(){}};
@@ -29,6 +30,7 @@ function run(source, scenario) {
     const expected=scenario.emit?['gtm.js','k365_diagnosis_accepted']:[];
     if(JSON.stringify(names)!==JSON.stringify(expected) || scripts.length!==Number(!!scenario.emit)) throw Error(scenario.name+': got '+JSON.stringify(names)+'; want '+JSON.stringify(expected));
     if (scenario.emit) {
+      if (!noFormAtLoad) throw Error('Contact inputs must be cleared and detached before loading the container');
       if(!scripts[0].endsWith('GTM-NV5VRH3G') || pushed[1]?.event !== expected[1] || Object.keys(pushed[1]).join()!=='event') throw Error('GTM script or minimal payload mismatch');
       if(calls.filter(([u,m])=>m==='POST').length!==1 || el('applicationSuccess').hidden) throw Error('duplicate or success UI absent');
     }

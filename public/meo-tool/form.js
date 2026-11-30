@@ -25,7 +25,7 @@
   function reportAcceptedLead() {
     if (!trackingAvailable || consent !== 'yes') return;
     try {
-      // This container is loaded only after acceptance, when the inputs are cleared.
+      // This container is loaded only after acceptance, when the inputs are cleared and detached.
       const queue = window.dataLayer = window.dataLayer || [];
       queue.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
       queue.push({ event: 'k365_diagnosis_accepted' });
@@ -134,6 +134,7 @@
     phase = 'accepted';
     form.reset();
     form.hidden = true;
+    form.remove();
     success.hidden = false;
     success.focus();
     reportAcceptedLead();
