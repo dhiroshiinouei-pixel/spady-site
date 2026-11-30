@@ -117,3 +117,23 @@ test('LINE sends copy-ready text only to the fixed personal account after sheet 
   assert.match(actual.messages[1].text,/架空のお店[\s\S]*0115550100/);
   assert.doesNotMatch(opts.payload,/secret@example|SECRET PERSON|sp_Abcdef/);
 });
+
+test('the signed Google write and redirect lookup have independent deadlines',async t=>{
+  let writeSignal, call=0;
+  t.mock.method(globalThis,'fetch',async (target, options)=>{
+    call++;
+    if(call===1){
+      writeSignal=options.signal;
+      return new Response(null,{status:302,headers:{Location:'https://script.googleusercontent.com/macros/echo?x=1'}});
+    }
+    // A write may use almost all of its time budget. That does not spend
+    // the separate budget for a safe GET of the receipt.
+    assert.notEqual(options.signal,writeSignal);
+    assert.equal(options.signal.aborted,false);
+    return Response.json({ok:true,id:resultId,request_key:key});
+  });
+  const result=await onRequestPost({request:req(),env});
+  assert.equal(result.status,200);
+  assert.deepEqual(await result.json(),{ok:true});
+  assert.equal(call,2);
+});

@@ -61,16 +61,16 @@ export async function onRequestPost({request, env}) {
   const timestamp = String(Date.now());
   try {
     const digest = await signature(env.K365_SHEETS_SECRET,timestamp,payload);
-    const signal = AbortSignal.timeout(15000);
     const first = await fetch(env.K365_SHEETS_WEBAPP,{
       method:'POST',headers:{'Content-Type':'application/json'},redirect:'manual',
-      body:JSON.stringify({timestamp,payload,digest}),signal,
+      body:JSON.stringify({timestamp,payload,digest}),signal:AbortSignal.timeout(15000),
     });
     let response=first;
     if (first.status === 302 || first.status === 303) {
       const redirect=first.headers.get('Location') || '';
       if (!/^https:\/\/script\.googleusercontent\.com\/macros\/echo\?/.test(redirect)) return reply(502);
-      response=await fetch(redirect,{method:'GET',redirect:'error',signal});
+      // A slow write must not consume the time allotted to retrieving its receipt.
+      response=await fetch(redirect,{method:'GET',redirect:'error',signal:AbortSignal.timeout(15000)});
     }
     if (!response.ok) return reply(502);
     const ack=await response.json();
