@@ -25,6 +25,8 @@ test('Pages sends only a signed, valid application and requires matching Google 
       return new Response(null,{status:302,headers:{Location:redirect}});
     }
     assert.equal(options.method,'GET'); assert.equal(options.body,undefined);
+    if (options.redirect === 'error') throw new TypeError('unsupported redirect mode in deployed Worker');
+    assert.equal(options.redirect,'manual');
     return Response.json(ack);
   });
   assert.deepEqual(await onRequestGet({request:new Request(url),env}).json(),{ready:true});

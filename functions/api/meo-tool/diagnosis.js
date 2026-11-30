@@ -89,7 +89,9 @@ async function storeReceipt(env,data,diagnostic=false) {
       const redirect=first.headers.get('Location') || '';
       if(!/^https:\/\/script\.googleusercontent\.com\/macros\/echo\?/.test(redirect)) return fail();
       stage='receipt_fetch';
-      response=await fetch(redirect,{method:'GET',redirect:'error',signal:AbortSignal.timeout(15000)});
+      // Pages compatibility may reject redirect:'error' before sending.
+      // No further redirect is followed: any non-2xx receipt is rejected below.
+      response=await fetch(redirect,{method:'GET',redirect:'manual',signal:AbortSignal.timeout(15000)});
     }
     stage='receipt_http';
     if(!response.ok) return fail();
