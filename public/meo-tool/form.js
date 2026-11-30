@@ -15,6 +15,35 @@
   const outreachId = refs.length === 1 && /^sp_[A-Za-z0-9_-]{24}$/.test(refs[0]) ? refs[0] : '';
   let phase = 'idle';
 
+  // The email outreach identifiers must never reach ad platforms.
+  const canMeasure = !preview && refs.length === 0;
+  const measurement = get('adMeasurementChoice');
+  const consentKey = 'spady_k365_meta_consent';
+  if (canMeasure) {
+    get('adMeasurementSettings').hidden = false;
+    try { measurement.checked = localStorage.getItem(consentKey) === 'yes'; } catch (_) {}
+    measurement.addEventListener('change', () => {
+      try { localStorage.setItem(consentKey, measurement.checked ? 'yes' : 'no'); } catch (_) {}
+      if (!measurement.checked && typeof window.fbq === 'function') {
+        try { window.fbq('consent', 'revoke'); } catch (_) {}
+      }
+    });
+  }
+
+  function reportAcceptedLead() {
+    if (!canMeasure || !measurement.checked) return;
+    try {
+      // The form has already been cleared and detached when the container loads.
+      const queue = window.dataLayer = window.dataLayer || [];
+      queue.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      queue.push({ event: 'k365_diagnosis_accepted' });
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NV5VRH3G';
+      document.head.append(tag);
+    } catch (_) { /* Tracking cannot affect the accepted application. */ }
+  }
+
   document.querySelectorAll('[data-cta]').forEach(link => {
     link.addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -86,5 +115,6 @@
     form.remove();
     success.hidden = false;
     success.focus();
+    reportAcceptedLead();
   });
 })();
