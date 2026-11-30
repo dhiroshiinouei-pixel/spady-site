@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="canonical" href="https://spady.net/meo-tool2/">
   <meta property="og:url" content="https://spady.net/meo-tool2/">
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'; form-action 'self'; frame-src https://www.youtube-nocookie.com">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#f7930e">
   <title>訪日客の多い飲食店のAI搭載型MEO｜口コミ365・Spady</title>
@@ -13,11 +13,12 @@
   <meta property="og:title" content="訪日客の多い飲食店のAI搭載型MEO｜口コミ365・Spady">
   <meta property="og:description" content="英語の検索順位を追い、外国語の口コミから味・接客の評価を分析。口コミ365の機能と渋谷の飲食店の導入事例を紹介します。自店のGoogleマップを無料で診断できます。">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="./editorial.css?v=7a030334a355">
+  <link rel="stylesheet" href="./editorial.css?v=c394fb32f67e">
   <link rel="stylesheet" href="./product-demo.css?v=434cc2e2a063">
   <link rel="stylesheet" href="./diagnosis-form.1ac1c3462e46.css">
   <script defer src="./hero-motion.js"></script>
-  <script defer src="./language.js?v=e670e74241c9"></script>
+  <script defer src="./video.js?v=396d1799fc7c"></script>
+  <script defer src="./language.js?v=281616f71566"></script>
   <script defer src="/meo-tool/form.js?v=k365-path-1"></script>
 </head>
 <body>
@@ -161,7 +162,9 @@
 
 <div class="video-block" id="video">
         <div class="video-screen" id="videoScreen">
-          <a class="video-play" href="https://www.youtube.com/watch?v=PYlKfw8bIQY" target="_blank" rel="noopener noreferrer"><img src="./video-PYlKfw8bIQY.jpg" width="1280" height="720" loading="lazy" alt=""><span class="video-play-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 10 7-10 7z"/></svg></span><strong>口コミ365の紹介動画をYouTubeで見る</strong></a>
+          <button class="video-play" id="introVideoPlay" type="button" aria-controls="introVideoFrame" hidden><img src="./video-PYlKfw8bIQY.jpg" width="1280" height="720" loading="lazy" alt=""><span class="video-play-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 10 7-10 7z"/></svg></span><strong>口コミ365の紹介動画を再生する</strong></button>
+          <iframe id="introVideoFrame" data-src="https://www.youtube-nocookie.com/embed/PYlKfw8bIQY" title="口コミ365の紹介動画" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen hidden></iframe>
+          <noscript><iframe src="https://www.youtube-nocookie.com/embed/PYlKfw8bIQY?playsinline=1" title="口コミ365の紹介動画" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></noscript>
         </div>
         <p>口コミ365公式チャンネル</p>
       </div>

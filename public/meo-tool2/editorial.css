@@ -166,9 +166,9 @@ details[open] > summary::after { content:"−"; }
 .byline img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; }
 .byline small, .byline strong { display: block; }
 .byline small, .video-block > p { color: var(--muted); font-size: .77rem; }
-.video-screen { aspect-ratio: 16/9; border-radius: 13px; overflow: hidden; background: #1c244b; }
-.video-play, .video-screen iframe { width: 100%; height: 100%; border: 0; }
-.video-play { position: relative; display: block; text-decoration: none; background: #101324; color: white; }
+.video-screen { position: relative; aspect-ratio: 16/9; min-height: 200px; border-radius: 13px; overflow: hidden; background: #1c244b; }
+.video-play, .video-screen iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+.video-play { cursor: pointer; padding: 0; background: #101324; color: white; }
 .video-play img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .video-play-icon { position: absolute; bottom: 7%; right: 4%; display: grid; place-items: center; width: clamp(36px,4vw,52px); height: clamp(36px,4vw,52px); border: 2px solid #fff; border-radius: 50%; background: #12203ee8; color: white; box-shadow: 0 3px 12px #0007; }
 .video-play strong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
