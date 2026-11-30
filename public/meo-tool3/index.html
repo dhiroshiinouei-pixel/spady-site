@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; frame-src 'none'; media-src 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; frame-src https://www.youtube-nocookie.com; media-src 'self'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#20342d">
   <meta name="format-detection" content="telephone=no,email=no,address=no">
@@ -15,8 +15,8 @@
   <meta property="og:description" content="地名や設備名で探したとき、自館はGoogleマップでどう見えるか。宿泊施設の導入事例をもとに、検索順位、客室写真、外国語の口コミへの対応を紹介します。無料診断はページ内で申し込めます。">
   <meta property="og:image" content="https://spady.net/meo-tool3/photos/stay-entrance.webp">
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./lodging.css?v=8bb2b0cd4ec1"><link rel="stylesheet" href="./form.css?v=71e9b1a57fd9"><link rel="stylesheet" href="./movie.css?v=0caddc60f52f">
-  <script src="./form-locale.js?v=012af2848d22" defer></script><script src="./language.js?v=7243f83010a5" defer></script><script src="./hero-motion.js?v=d4a8ef0986bd" defer></script><script src="./movie.js?v=5eb374fa3d3f" defer></script>
+  <link rel="stylesheet" href="./lodging.css?v=15177c9308b3"><link rel="stylesheet" href="./form.css?v=71e9b1a57fd9"><link rel="stylesheet" href="./movie.css?v=f4bcecaa2f20">
+  <script src="./form-locale.js?v=012af2848d22" defer></script><script src="./language.js?v=d24c6a5769d8" defer></script><script src="./hero-motion.js?v=d4a8ef0986bd" defer></script><script src="./movie.js?v=6ab43ceb2371" defer></script>
   <script src="/meo-tool/form.js?v=k365-path-1" defer></script>
 </head>
 <body>
@@ -36,14 +36,13 @@
       <h1 id="hero-title"><span>「地名＋旅館」で、</span><em>宿は見つかりますか。</em></h1>
       <p class="intro">初めて泊まる方は、駅名や宿のタイプから候補を探します。無料診断では、自館の検索順位、客室写真、外国語の口コミへの返信を担当者と一緒に確認できます。</p>
       <div class="hero-actions"><a class="button primary" id="hero-cta" href="#reserve" data-cta="hero">宿のGoogleマップを無料診断</a><a class="text-link" href="#case">宿泊施設の実績を見る</a></div>
-    </div><figure class="hero-scene">
+    </div><div class="hero-scene" aria-hidden="true">
       <div class="phone-perspective" aria-hidden="true"><div class="handset"><div class="phone-back"><i></i><b></b></div><div class="phone-face">
         <div class="phone-status"><span>9:41</span><i></i><span>▮▮▮</span></div>
         <div class="map-screen"><div class="map-terrain"></div><span class="map-query" lang="en"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg> Ryokan near station</span><div class="map-location"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg></div></div>
         <div class="phone-listing"><i class="handle"></i><span class="listing-type" lang="en">RYOKAN</span><strong lang="en">Ryokan</strong><img src="./photos/stay-room.webp" alt="" width="1104" height="736"><div class="phone-line" lang="en"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="1.5"/><path d="m8 13 2-5 4-1 2 5 3 1m-8-4-1 6 3 2 2 5m-6-7-3 6"/></svg> Station access</div><div class="phone-line" lang="en"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg> Check-in 15:00</div></div>
         <div class="home-indicator"></div></div></div></div>
-      <figcaption>山形・銀山温泉／スマホの画面はイメージです</figcaption>
-    </figure></div>
+    </div></div>
   </section>
   <section class="case" id="case" aria-labelledby="case-title"><div class="wrap">
     <div class="case-layout">
@@ -72,35 +71,24 @@
       <article><p class="field-label">外国語の口コミと返信</p><h3>返信には、その滞在に合う言葉を。</h3><p>外国語で届いた感想を読み、AIの返信案を確認します。設備の案内や当日の対応はスタッフが確かめ、宿の言葉に整えてから返信します。</p></article>
     </div><figure class="service-photo"><img src="./photos/stay-detail.webp" alt="宿の格子戸を開けて迎える和装の女性" width="1120" height="700" loading="lazy"><figcaption>玄関でのお迎えを写したイメージ写真</figcaption></figure></div>
   </div></section>
-  <section class="section stay-film" id="movie" aria-labelledby="movie-title">
-    <div class="wrap stay-film-grid">
-      <div class="stay-film-heading">
-        <p class="eyebrow">Spadyの宿泊施設向け解説</p>
-        <h2 id="movie-title">宿泊施設での使い方</h2>
-        <p>地図に載せる目印、客室設備の伝え方、宿泊後の口コミへの返信を、案内例で紹介します。</p>
+  <section class="section official-movie" id="movie" aria-labelledby="movie-title">
+    <div class="wrap">
+      <div class="official-movie-heading">
+        <p class="eyebrow">口コミ365公式チャンネル</p>
+        <h2 id="movie-title">公式動画で見る口コミ365</h2>
       </div>
-      <figure class="stay-film-player">
-        <video id="stayGuideVideo" controls playsinline preload="metadata" width="960" height="540" poster="./media/stay-guide-poster.webp" aria-labelledby="movie-title" aria-describedby="stay-film-info">
-          <source src="./media/stay-guide.mp4" type="video/mp4">
-          <track kind="captions" src="./media/stay-ja.vtt" srclang="ja" label="日本語" default>
-          <track kind="captions" src="./media/stay-en.vtt" srclang="en" label="English">
-          <track kind="captions" src="./media/stay-zh-hans.vtt" srclang="zh-Hans" label="简体中文">
-          <track kind="captions" src="./media/stay-zh-hant.vtt" srclang="zh-Hant" label="繁體中文">
-          この下の「動画の内容を文字で読む」から解説を読めます。
-        </video>
-        <figcaption id="stay-film-info">30秒・音声なし・字幕付き。案内図とやり取りは説明用の例です。</figcaption>
-      </figure>
-      <details class="stay-film-summary">
-        <summary>動画の内容を文字で読む</summary>
-        <ol>
-          <li><strong>玄関までの目印</strong><p>地図で玄関の位置を確かめ、橋や街灯など近くの目印を案内します。夜に着く方には、灯りがついた入口の写真も役立ちます。</p></li>
-          <li><strong>客室ごとの設備</strong><p>寝具の種類と数が分かる写真を添えます。浴室は客室内にあるか、共用かも記しておきます。</p></li>
-          <li><strong>口コミへの返信</strong><p>チェックアウト後は皆さまに、多言語で任意のアンケートをご案内します。口コミに返信するときは、スタッフが下書きを確認し、宿泊客が触れた体験に合わせてお礼を伝えます。</p></li>
-        </ol>
-      </details>
-      <figure class="stay-film-reference">
-        <img src="./video-PYlKfw8bIQY.jpg" width="1280" height="720" alt="" decoding="async" loading="lazy">
-        <figcaption><small>参考資料｜口コミ365公式チャンネルの動画サムネイル</small><span>ヒカル・入江社長が高評価した口コミ365とは？</span></figcaption>
+      <figure class="official-movie-figure">
+        <div class="official-player" id="officialMoviePlayer">
+          <img id="officialMoviePoster" src="./video-PYlKfw8bIQY.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
+          <button class="official-play" id="officialMoviePlay" type="button" aria-label="口コミ365の公式動画を再生" hidden>
+            <span aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M11 6.5c0-.6.6-1 1.2-.6l15 9.5a.8.8 0 0 1 0 1.3l-15 9.4c-.6.4-1.2 0-1.2-.6z" fill="currentColor"/></svg></span>
+          </button>
+        </div>
+        <figcaption class="official-movie-foot">
+          <span id="officialMovieName">ヒカル・入江社長が高評価した口コミ365とは？</span>
+          <button id="officialMovieRetry" class="official-retry" type="button" hidden>プレーヤーを読み込み直す</button>
+        </figcaption>
+        <noscript><p>動画を見るにはJavaScriptを有効にしてください。</p></noscript>
       </figure>
     </div>
   </section>

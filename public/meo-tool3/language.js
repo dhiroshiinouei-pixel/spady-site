@@ -3,25 +3,11 @@
 
   // English, Simplified Chinese and Traditional Chinese. Japanese comes from the HTML.
   const translations = {
-    "Spadyの宿泊施設向け解説": ["A Spady guide for hosts", "Spady 住宿经营指南", "Spady 旅宿經營指南"],
-    "宿泊施設での使い方": ["How to use it at your property", "住宿设施如何使用", "旅宿如何運用"],
-    "地図に載せる目印、客室設備の伝え方、宿泊後の口コミへの返信を、案内例で紹介します。": ["See examples of landmarks to add to a map, room details to share and ways to reply to guests after their stay.", "通过示例，了解如何在地图上标注地标、介绍客房设施，并回复住客离店后的评价。", "透過範例，了解如何在地圖上標示地標、介紹客房設備，以及回覆旅客退房後的評論。"],
-    "この下の「動画の内容を文字で読む」から解説を読めます。": ["You can read the guide in the text summary below.", "您可以在下方展开文字版说明。", "您可以在下方展開文字版說明。"],
-    "30秒・音声なし・字幕付き。案内図とやり取りは説明用の例です。": ["30 seconds, with captions and no audio. The map and messages are examples.", "时长30秒，无声，有字幕。地图与对话均为说明用的示例。", "片長 30 秒，無聲音，有字幕。地圖與對話均為說明用的範例。"],
-    "動画の内容を文字で読む": ["Read the text summary", "阅读视频文字摘要", "閱讀影片文字摘要"],
-    "玄関までの目印": ["Landmarks near the entrance", "入口附近的地标", "入口附近的地標"],
-    "地図で玄関の位置を確かめ、橋や街灯など近くの目印を案内します。夜に着く方には、灯りがついた入口の写真も役立ちます。": ["Check the entrance pin and point out a nearby bridge or streetlamp. A photo of the lit entrance helps guests arriving after dark.", "确认地图上的入口位置，标明附近的桥或路灯等地标。附上亮灯后的入口照片，方便夜间抵达的住客辨认。", "確認地圖上的入口位置，標示附近的橋或路燈等地標。附上亮燈後的入口照片，方便夜間抵達的旅客辨認。"],
-    "客室ごとの設備": ["Details for each room", "各房型的设施", "各房型的設備"],
-    "寝具の種類と数が分かる写真を添えます。浴室は客室内にあるか、共用かも記しておきます。": ["Use photos that show the type and number of beds or futons. Say whether the bathroom is private or shared.", "用照片展示床或日式床铺的类型和数量，并注明浴室是客房专用还是共用。", "用照片呈現床或日式床鋪的種類和數量，也註明浴室是房內獨立使用或與其他房客共用。"],
-    "口コミへの返信": ["Replying to reviews", "回复住客评价", "回覆旅客評論"],
-    "チェックアウト後は皆さまに、多言語で任意のアンケートをご案内します。口コミに返信するときは、スタッフが下書きを確認し、宿泊客が触れた体験に合わせてお礼を伝えます。": ["Invite all guests to an optional survey in their language after checkout. Before posting a reply, staff check the draft and thank the guest for something they mentioned.", "退房后，邀请所有住客用熟悉的语言自愿填写问卷。回复评价前，由员工检查草稿，针对住客提到的具体体验致谢。", "退房後，邀請所有旅客以熟悉的語言自由填寫問卷。回覆評論前，由員工確認草稿，針對旅客提到的具體體驗致謝。"],
-    "参考資料｜口コミ365公式チャンネルの動画サムネイル": ["Reference image from the official Kuchikomi365 channel", "参考图片｜口コミ365 官方频道的视频封面", "參考圖片｜口コミ365 官方頻道的影片封面"],
+    "口コミ365公式チャンネル": ["Official Kuchikomi365 channel", "口コミ365 官方频道", "口コミ365 官方頻道"],
+    "公式動画で見る口コミ365": ["Meet Kuchikomi365 in the official video", "观看口コミ365官方介绍视频", "觀看口コミ365官方介紹影片"],
+    "口コミ365の公式動画を再生": ["Play the official Kuchikomi365 video", "播放口コミ365官方视频", "播放口コミ365官方影片"],
     "ヒカル・入江社長が高評価した口コミ365とは？": ["What is Kuchikomi365, the service praised by Hikaru and company president Irie?", "Hikaru 和入江社长好评的口コミ365是什么？", "Hikaru 和入江社長讚譽的口コミ365 是什麼？"],
-    "全業種で導入1万店舗を突破（口コミ365本部公表）。": [
-      "Kuchikomi365 reports use at more than 10,000 business locations across all industries.",
-      "据口コミ365团队公布，各行业已有超过1万家门店使用该服务。",
-      "依口コミ365團隊公布的數據，各行業使用這項服務的據點已超過1萬個。"
-    ],
+    "プレーヤーを読み込み直す": ["Reload the player", "重新加载播放器", "重新載入播放器"],
     "ホテル・旅館のGoogleマップ集客と口コミ対策｜口コミ365 無料診断": [
       "Google Maps and guest reviews for hotels and ryokan — free Kuchikomi365 assessment",
       "酒店与日式旅馆的 Google 地图获客与评价管理｜口コミ365 免费诊断",
@@ -111,11 +97,6 @@
       "See the case study",
       "查看住宿业案例",
       "查看旅宿案例"
-    ],
-    "山形・銀山温泉／スマホの画面はイメージです": [
-      "Ginzan Onsen, Yamagata. The phone shows an example search.",
-      "山形县银山温泉。手机中的搜索画面为示意图。",
-      "山形縣銀山溫泉。手機中的搜尋畫面為示意圖。"
     ],
     "宿泊施設の導入事例": [
       "Lodging case study",
