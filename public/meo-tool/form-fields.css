@@ -10,3 +10,12 @@
 
 .diagnosis-phone small { display: block; margin-top: 6px; }
 .diagnosis-form .diagnosis-sharing .application-consent { padding: 0; width: auto; }
+
+.hero-referral{font-size:.875rem;line-height:1.65;margin:0 0 1rem}
+.case-caption{font-size:.875rem;line-height:1.65;margin:1rem 0 0}
+.qualification-plan,.qualification-roles li{padding:clamp(1rem,3vw,1.6rem);border:1px solid #e3dcee;border-radius:1rem;background:#fff;min-width:0}
+.qualification-plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:center;background:#f8f5ff;margin:1rem 0}
+.qualification-plan p,.qualification-roles p{margin:.45rem 0 0;line-height:1.7}
+.qualification-plan .qualification-price{font-size:clamp(1.25rem,3vw,1.8rem);font-weight:800;color:#392360}
+.qualification-roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding:0;margin:1rem 0 1.5rem;list-style:none}
+@media(max-width:650px){.qualification-plan,.qualification-roles{grid-template-columns:1fr}}

@@ -1,6 +1,8 @@
 // Only a dedicated Spady-owned Google Sheet. Never send to HQ or advertising systems.
 const MAX = 16384;
-const FIELDS = new Map([['store',120],['name',100],['last_name',49],['first_name',49],['consultation',1000],['location',100],['store_count',20],['email',200],['phone',32],['consent',3],['website',80],['outreach_ref',27],['request_key',36]]);
+const FIELDS = new Map([['store',120],['name',100],['last_name',49],['first_name',49],['consultation',1000],['location',100],['store_count',20],['email',200],['phone',32],['consent',3],['website',80],['outreach_ref',27],['request_key',36],['lp_source',12],['lead_channel',12]]);
+const LP_SOURCES = new Set(['general','restaurant','lodging','salon']);
+const LEAD_CHANNELS = new Set(['outreach','email','meta_ads','google_ads','other_paid','unattributed']);
 const DETAILS = ['last_name','first_name','consultation','location','store_count'];
 const STORE_COUNTS = new Set(['','1店舗','2店舗','3〜5店舗','6〜10店舗','11店舗以上']);
 const REF = /^sp_[A-Za-z0-9_-]{24}$/;
@@ -65,6 +67,8 @@ export async function onRequestPost({request, env}) {
         value.length > FIELDS.get(key) || (key === 'consultation' ? /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/ : /[\x00-\x1f\x7f]/).test(value)) return reply(400);
     data[key] = (key === 'consultation' ? value.replace(/\r\n?/g, '\n') : value).trim();
   }
+  const attributed = Object.hasOwn(data,'lp_source') || Object.hasOwn(data,'lead_channel');
+  if (attributed && (!LP_SOURCES.has(data.lp_source) || !LEAD_CHANNELS.has(data.lead_channel))) return reply(400);
   const extended = DETAILS.some(k => Object.hasOwn(data,k));
   if (extended) {
     if (Object.hasOwn(data,'name') || !data.last_name || !data.first_name || !data.consultation ||
@@ -78,6 +82,8 @@ export async function onRequestPost({request, env}) {
       (data.outreach_ref && !REF.test(data.outreach_ref))) return reply(400);
   return storeReceipt(env,{store:data.store,name:data.name,email:data.email,phone:data.phone,consent:'yes',
     ref:data.outreach_ref||'',request_key:data.request_key,
+    ...(attributed && env.K365_SHEETS_ATTRIBUTION === 'true'
+      ? {lp_source:data.lp_source,lead_channel:data.outreach_ref ? 'outreach' : data.lead_channel} : {}),
     ...(extended ? Object.fromEntries(DETAILS.map(k => [k,data[k] || ''])) : {})});
 }
 async function storeReceipt(env,data,diagnostic=false) {

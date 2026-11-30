@@ -3,6 +3,15 @@
 
   // English, Simplified Chinese, Traditional Chinese. Values sent to intake stay in their original format.
   const copy = {
+    "お困りごと（必須）": ["Main topic (required)", "主要咨询主题（必填）", "主要諮詢主題（必填）"],
+    "口コミ返信をチームで続けたい": ["Share responsibility for review replies", "让团队持续回复评价", "讓團隊持續回覆評論"],
+    "複数店舗の情報更新を揃えたい": ["Keep listings consistent across locations", "统一多家门店的信息更新", "統一多間門市的資訊更新"],
+    "Googleマップの見え方を確認したい": ["Check visibility on Google Maps", "检查在 Google 地图上的展示情况", "查看在 Google 地圖上的曝光情形"],
+    "料金・利用条件を知りたい": ["Understand pricing and terms", "了解费用与使用条件", "了解費用與使用條件"],
+    "どこから始めるか相談したい": ["Discuss where to start", "咨询从哪里开始", "諮詢從哪裡開始"],
+    "補足（任意）": ["Additional details (optional)", "补充说明（选填）", "補充說明（選填）"],
+    "受付はSpady（井上博史）。お申し込み後、口コミ365本部（イエロ株式会社）が無料のオンライン診断の日程をご連絡します。": ["Spady (Hiroshi Inoue) handles your application. Kuchikomi365 HQ (イエロ株式会社) will contact you to schedule the free online assessment.", "由 Spady（井上博史）受理申请。提交后，口コミ365总部（イエロ株式会社）会联系您安排免费在线诊断。", "由 Spady（井上博史）受理申請。提交後，口コミ365總部（イエロ株式会社）會聯絡您安排免費線上健檢。"],
+
     "オンライン無料診断": ["Free online assessment", "免费在线诊断", "免費線上診斷"],
     "サロンのGoogleマップを無料で診断": ["A free Google Maps assessment for your salon", "免费诊断沙龙的 Google 地图资料", "免費診斷沙龍的 Google 地圖商家資料"],
     "見つけてほしい地域と、予約を増やしたいメニューをお聞かせください。Googleマップの検索順位や、初めてのお客様に口コミから何が伝わるかを、口コミ365本部の担当者と相談できます。": ["Tell us where you’d like clients to find you and which service you’d like them to book. Talk with the Kuchikomi365 team about where your salon appears on Google Maps and what a first-time client can learn from your reviews.", "您希望哪个地区的顾客找到您的沙龙？希望哪个项目获得更多预约？您可以和口コミ365 团队讨论沙龙在 Google 地图上的搜索排名，以及新顾客能从评价中了解什么。", "您希望哪個地區的顧客找到您的沙龍？希望哪項服務能獲得更多預約？您可以和口コミ365 團隊討論沙龍在 Google 地圖上的搜尋排名，以及新顧客能從評論中了解什麼。"],

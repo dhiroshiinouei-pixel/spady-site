@@ -2,6 +2,13 @@
   'use strict';
 
   const translations = {
+    topicLabel: ["What would you like to discuss? (required)", "您想咨询什么？（必填）", "您想諮詢什麼？（必填）"],
+    topicListing: ["Maps listing and directions", "地图信息与交通路线", "地圖資訊與交通路線"],
+    topicReviews: ["Review replies, including in other languages", "评价回复（含外语）", "評論回覆（含外語）"],
+    topicMultiple: ["Multiple-property operations and costs", "多家设施的运营与费用", "多個旅宿據點的營運與費用"],
+    topicOther: ["Other or help getting started", "其他／咨询如何开始", "其他／諮詢如何開始"],
+    topicNote: ["Additional details (optional)", "补充说明（可选）", "補充說明（選填）"],
+    topicNoteHint: ["For example: guests struggle to find the night entrance, or the name of the property you want reviewed.", "例如：有客人反映夜间入口难找，或填写您想诊断的住宿设施名称。", "例如：有旅客反映夜間入口難找，或填寫您想診斷的旅宿據點名稱。"],
     // English, Simplified Chinese, Traditional Chinese. Japanese is the original HTML.
     title: ['A free Google Maps assessment for your property', '免费诊断您住宿设施的 Google 地图信息', '免費診斷您住宿設施的 Google 地圖資訊'],
     lead: ['Which searches bring up your property? What comes up most often in guest reviews? Look at your Google Maps listing with a Kuchikomi365 adviser to decide what to improve.', '旅客搜索哪些词能找到您的酒店或旅馆？住客在评价中最常提到什么？您可以与口コミ365顾问一起查看 Google 地图，找出值得改进的地方。', '旅客搜尋哪些關鍵字能找到您的旅宿？住客在評論中最常提到什麼？您可以和口コミ365顧問一起檢視 Google 地圖，找出值得改善的地方。'],
@@ -23,8 +30,6 @@
     email: ['Email address (required)', '电子邮箱（必填）', '電子郵件（必填）'],
     phone: ['Phone number (required)', '电话号码（必填）', '電話號碼（必填）'],
     phoneNote: ['An adviser will call to schedule your assessment.', '负责人将致电与您商定诊断时间。', '專員會致電與您約定診斷時間。'],
-    question: ['What would you like to discuss? (required)', '您想咨询什么问题？（必填）', '您想諮詢什麼問題？（必填）'],
-    questionHint: ['For example, guests have trouble finding our hotel when they search for the station name and “hotel”. What should we update first?', '例如，旅客用“车站名＋酒店”搜索时，很难找到我们。我们应该先改进哪些信息？', '例如，旅客搜尋「車站名＋飯店」時，很難找到我們。想請教該先改善哪些資訊。'],
     location: ['Property location (optional)', '设施所在地（选填）', '設施所在地（選填）'],
     locationHint: ['Prefecture in Japan, or country or region elsewhere', '日本国内请填写都道府县，海外请填写国家或地区', '日本境內請填都道府縣，海外請填國家或地區'],
     count: ['Properties you operate (optional)', '运营的住宿设施数量（选填）', '經營的住宿設施數量（選填）'],

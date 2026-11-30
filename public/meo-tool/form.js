@@ -11,27 +11,50 @@
   const reserveTitle = get('reserve-title');
   const success = get('applicationSuccess');
   const sticky = get('mobileCta');
-  const refs = new URLSearchParams(location.search).getAll('ref');
+  const params = new URLSearchParams(location.search);
+  const refs = params.getAll('ref');
   const outreachId = refs.length === 1 && /^sp_[A-Za-z0-9_-]{24}$/.test(refs[0]) ? refs[0] : '';
+  const path = location.pathname.replace(/\/$/, '');
+  const lp = new Map([['/meo-tool','general'],['/meo-tool2','restaurant'],['/meo-tool3','lodging'],['/meo-tool4','salon']]).get(path);
+  const fbclid = params.get('fbclid') || '';
+  const safeMetaClick = !fbclid.startsWith('sp_') && /^[A-Za-z0-9_-]{10,300}$/.test(fbclid);
+  const source = (params.get('utm_source') || '').toLowerCase();
+  const medium = (params.get('utm_medium') || '').toLowerCase();
+  const paid = /^(cpc|ppc|paid|paid[-_](social|search))$/.test(medium);
+  const leadChannel = refs.length ? 'outreach' :
+    paid && /^(facebook|instagram|meta|fb|ig)$/.test(source) ? 'meta_ads' :
+    paid && source === 'google' ? 'google_ads' : paid ? 'other_paid' :
+    medium === 'email' ? 'email' : 'unattributed';
   let phase = 'idle';
 
-  // The email outreach identifiers must never reach ad platforms.
-  const canMeasure = !preview && /^\/meo-tool\/?$/.test(location.pathname) && refs.length === 0;
-  const measurement = get('adMeasurementChoice');
-  const consentKey = 'spady_k365_meta_consent';
-  if (canMeasure) {
-    get('adMeasurementSettings').hidden = false;
-    try { measurement.checked = localStorage.getItem(consentKey) === 'yes'; } catch (_) {}
-    measurement.addEventListener('change', () => {
-      try { localStorage.setItem(consentKey, measurement.checked ? 'yes' : 'no'); } catch (_) {}
-      if (!measurement.checked && typeof window.fbq === 'function') {
-        try { window.fbq('consent', 'revoke'); } catch (_) {}
+  function canReportAcceptedLead() {
+    // Destination GTM rules currently authorize only the general LP, never outreach.
+    if (preview || lp !== 'general' || refs.length || window.navigator?.globalPrivacyControl === true) return false;
+    try {
+      const site = localStorage.getItem('spady_cookie_consent');
+      const legacy = localStorage.getItem('spady_k365_meta_consent');
+      if (site === 'denied' || legacy === 'no' || (site !== 'granted' && legacy !== 'yes')) return false;
+      // Some tags automatically use the page location and referrer. Do not include query/fragment data
+      // from the referring page; allow only the Meta click ID and language on the current URL.
+      if (document.referrer) {
+        const previous = new URL(document.referrer);
+        if (previous.search || previous.hash || previous.pathname !== '/') return false;
       }
-    });
+      if (location.search || (location.hash && location.hash !== '#reserve')) {
+        const clean = new URLSearchParams();
+        if (safeMetaClick) clean.set('fbclid', fbclid);
+        if (/^(ja|en|zh-Hans|zh-Hant)$/.test(params.get('lang') || '')) clean.set('lang', params.get('lang'));
+        window.history.replaceState(window.history.state, '', path + '/' +
+          (clean.size ? '?' + clean.toString() : '') + (location.hash === '#reserve' ? '#reserve' : ''));
+      }
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
   function reportAcceptedLead() {
-    if (!canMeasure || !measurement.checked) return;
+    if (!canReportAcceptedLead()) return;
     try {
       // The form has already been cleared and detached when the container loads.
       const queue = window.dataLayer = window.dataLayer || [];
@@ -84,6 +107,24 @@
       submit.disabled = false;
     }).catch(() => {});
 
+  if (preview && form.dataset?.commonPreview === 'true') {
+    form.hidden = false;
+    submit.disabled = false;
+    get('formUnavailable').hidden = true;
+    get('commonPreviewNote').hidden = false;
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      form.reset();
+      form.remove();
+      get('commonPreviewNote').hidden = true;
+      const result = get('commonPreviewSuccess');
+      result.hidden = false;
+      result.focus();
+    });
+    return;
+  }
+
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (!ready || phase !== 'idle' || !form.reportValidity()) return;
@@ -93,7 +134,14 @@
     form.setAttribute('aria-busy', 'true');
     try {
       const body = new FormData(form);
+      const note = String(body.get('consultation_note') || '').trim();
+      if (note) body.set('consultation', String(body.get('consultation') || '') + '\n' + note);
+      body.delete('consultation_note');
       body.set('request_key', requestKey);
+      if (lp) {
+        body.set('lp_source', lp);
+        body.set('lead_channel', leadChannel);
+      }
       if (outreachId) body.set('outreach_ref', outreachId);
       const response = await fetch('/api/meo-tool/diagnosis', {
         method: 'POST', body, headers: { Accept: 'application/json' },
