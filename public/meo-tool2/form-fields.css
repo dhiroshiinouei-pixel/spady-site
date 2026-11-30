@@ -1,0 +1,10 @@
+.booking-card { min-width: 0; padding: clamp(22px, 3.4vw, 48px); background: var(--white); border: 1px solid #d7dcea; border-radius: 14px; box-shadow: 0 6px 22px #14226912; }
+.booking-head h3 { font-family: var(--display); font-size: clamp(1.45rem, 2.3vw, 2.1rem); }
+.booking-head p, .booking-controls { font-size: .86rem; }
+.booking-head p { margin-top: 5px; color: var(--muted); }
+.booking-link { margin-top: 20px; }
+.booking-controls { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 12px; color: var(--muted); }
+.booking-privacy p { margin: 9px 0; }
+@media (max-width: 760px) {
+  .booking-card { padding: 20px 16px; }
+}
