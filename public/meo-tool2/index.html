@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="./editorial.css">
   <link rel="stylesheet" href="./product-demo.css">
-  <link rel="stylesheet" href="./form-fields.css">
+  <link rel="stylesheet" href="./diagnosis-form.1ac1c3462e46.css">
   <script defer src="./hero-motion.js"></script>
   <script defer src="./language.js"></script>
   <script defer src="/meo-tool/form.js?v=k365-path-1"></script>
@@ -193,27 +193,52 @@
         <div id="formUnavailable" class="status application-result"><p>フォーム受付の準備中です。無料診断をご希望の方は、Spadyへお問い合わせください。</p><p><a class="button" href="mailto:info@spady.net?subject=%E5%8F%A3%E3%82%B3%E3%83%9F365%E3%81%AE%E7%84%A1%E6%96%99%E8%A8%BA%E6%96%AD">Spadyにメールで相談する</a></p></div>
         <form id="diagnosisForm" class="diagnosis-form" data-mode="live" action="/api/meo-tool/diagnosis" enctype="multipart/form-data" hidden method="post">
 
-          <label><span>会社名・店舗名（必須）</span><small>個人事業主の方は店舗・施設名をご入力ください。</small><input name="store" maxlength="120" autocomplete="organization" required></label>
-          <div class="diagnosis-names">
-            <label><span>姓（必須）</span><input name="last_name" maxlength="49" autocomplete="family-name" required></label>
-            <label><span>名（必須）</span><input name="first_name" maxlength="49" autocomplete="given-name" required></label>
+          <div class="diagnosis-field">
+            <div><label for="diagnosis-store">会社名・店舗名（必須）</label></div>
+            <input id="diagnosis-store" name="store" maxlength="120" autocomplete="organization" aria-describedby="diagnosis-store-note" required>
+            <p class="field-hint" id="diagnosis-store-note">個人事業主の方は店舗・施設名をご入力ください。</p>
           </div>
-          <div class="diagnosis-contact">
-            <label><span>メールアドレス（必須）</span><input name="email" type="email" maxlength="200" autocomplete="email" required></label>
-            <div class="diagnosis-phone">
-              <label><span>電話番号（必須）</span><input name="phone" type="tel" maxlength="32" autocomplete="tel" required aria-describedby="diagnosis-phone-note"></label>
-              <small id="diagnosis-phone-note">口コミ365の担当者から、無料診断の日程調整のためにお電話します。</small>
+          <div class="diagnosis-row">
+            <div class="diagnosis-field">
+              <div><label for="diagnosis-last-name">姓（必須）</label></div>
+              <input id="diagnosis-last-name" name="last_name" maxlength="49" autocomplete="family-name" required>
+            </div>
+            <div class="diagnosis-field">
+              <div><label for="diagnosis-first-name">名（必須）</label></div>
+              <input id="diagnosis-first-name" name="first_name" maxlength="49" autocomplete="given-name" required>
             </div>
           </div>
-          <label><span>ご相談内容（必須）</span><small>例：英語での店の探され方や、外国語の口コミへの返信を相談したい</small><textarea name="consultation" rows="3" maxlength="1000" required></textarea></label>
-          <div class="diagnosis-contact">
-            <label><span>店舗所在地（任意）</span><small>都道府県、海外の場合は国・地域</small><input name="location" maxlength="100"></label>
-            <label><span>店舗数（任意）</span><select name="store_count">
-              <option value="">選択してください</option>
-              <option value="1店舗">1店舗</option><option value="2店舗">2店舗</option>
-              <option value="3〜5店舗">3〜5店舗</option><option value="6〜10店舗">6〜10店舗</option>
-              <option value="11店舗以上">11店舗以上</option>
-            </select></label>
+          <div class="diagnosis-row">
+            <div class="diagnosis-field">
+              <div><label for="diagnosis-email">メールアドレス（必須）</label></div>
+              <input id="diagnosis-email" name="email" type="email" maxlength="200" autocomplete="email" required>
+            </div>
+            <div class="diagnosis-field">
+              <div><label for="diagnosis-phone">電話番号（必須）</label></div>
+              <input id="diagnosis-phone" name="phone" type="tel" maxlength="32" autocomplete="tel" aria-describedby="diagnosis-phone-note" required>
+              <p class="field-hint" id="diagnosis-phone-note">口コミ365の担当者から、無料診断の日程調整のためにお電話します。</p>
+            </div>
+          </div>
+          <div class="diagnosis-field">
+            <div><label for="diagnosis-consultation">ご相談内容（必須）</label></div>
+            <textarea id="diagnosis-consultation" name="consultation" rows="3" maxlength="1000" aria-describedby="diagnosis-consultation-note" required></textarea>
+            <p class="field-hint" id="diagnosis-consultation-note">例：英語での店の探され方や、外国語の口コミへの返信を相談したい</p>
+          </div>
+          <div class="diagnosis-row">
+            <div class="diagnosis-field">
+              <div><label for="diagnosis-location">店舗所在地（任意）</label></div>
+              <input id="diagnosis-location" name="location" maxlength="100" aria-describedby="diagnosis-location-note">
+              <p class="field-hint" id="diagnosis-location-note">都道府県、海外の場合は国・地域</p>
+            </div>
+            <div class="diagnosis-field">
+              <div><label for="diagnosis-store-count">店舗数（任意）</label></div>
+              <select id="diagnosis-store-count" name="store_count">
+                <option value="">選択してください</option>
+                <option value="1店舗">1店舗</option><option value="2店舗">2店舗</option>
+                <option value="3〜5店舗">3〜5店舗</option><option value="6〜10店舗">6〜10店舗</option>
+                <option value="11店舗以上">11店舗以上</option>
+              </select>
+            </div>
           </div>
           <div hidden><label>Website<input name="website" autocomplete="off" tabindex="-1"></label></div>
           <div class="diagnosis-sharing">
