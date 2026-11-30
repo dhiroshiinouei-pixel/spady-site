@@ -3,19 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; frame-src 'none'; media-src 'self'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#f8f7f2">
-  <title>ホテル・旅館のGoogleマップ無料診断｜口コミ365・Spady</title>
-  <meta name="description" content="訪日旅行者に、駅からの道順や客室、チェックインの案内は伝わっていますか。ホテル・旅館のGoogleマップ掲載情報と宿泊後の口コミ対応を、口コミ365本部と無料で確認できます。">
+  <meta name="theme-color" content="#20342d">
+  <meta name="format-detection" content="telephone=no,email=no,address=no">
+  <title>ホテル・旅館のGoogleマップ集客と口コミ対策｜口コミ365 無料診断</title>
+  <meta name="description" content="地名や設備名で探したとき、自館はGoogleマップでどう見えるか。宿泊施設の導入事例をもとに、検索順位、客室写真、外国語の口コミへの対応を紹介します。無料診断はページ内で申し込めます。">
   <link rel="canonical" href="https://spady.net/meo-tool3/">
   <meta property="og:type" content="website"><meta property="og:url" content="https://spady.net/meo-tool3/">
-  <meta property="og:title" content="ホテル・旅館のGoogleマップ無料診断｜口コミ365・Spady">
-  <meta property="og:description" content="訪日旅行者に、駅からの道順や客室、チェックインの案内は伝わっていますか。ホテル・旅館のGoogleマップ掲載情報と宿泊後の口コミ対応を、口コミ365本部と無料で確認できます。">
-  <meta property="og:image" content="https://spady.net/meo-tool3/photos/exterior.webp">
+  <meta property="og:title" content="ホテル・旅館のGoogleマップ集客と口コミ対策｜口コミ365 無料診断">
+  <meta property="og:description" content="地名や設備名で探したとき、自館はGoogleマップでどう見えるか。宿泊施設の導入事例をもとに、検索順位、客室写真、外国語の口コミへの対応を紹介します。無料診断はページ内で申し込めます。">
+  <meta property="og:image" content="https://spady.net/meo-tool3/photos/stay-entrance.webp">
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./lodging.css"><link rel="stylesheet" href="./form.css">
-  <script src="./form-locale.js" defer></script><script src="./language.js" defer></script><script src="./hero-motion.js" defer></script>
+  <link rel="stylesheet" href="./lodging.css?v=8bb2b0cd4ec1"><link rel="stylesheet" href="./form.css?v=71e9b1a57fd9"><link rel="stylesheet" href="./movie.css?v=0caddc60f52f">
+  <script src="./form-locale.js?v=012af2848d22" defer></script><script src="./language.js?v=7243f83010a5" defer></script><script src="./hero-motion.js?v=d4a8ef0986bd" defer></script><script src="./movie.js?v=5eb374fa3d3f" defer></script>
   <script src="/meo-tool/form.js?v=k365-path-1" defer></script>
 </head>
 <body>
@@ -23,53 +24,94 @@
 <header class="mast"><div class="wrap mast-inner">
   <a class="brand" href="#main" aria-label="口コミ365 ページ先頭へ"><img src="./mark.svg" alt="" width="35" height="35"><span>口コミ<b>365</b></span></a>
   <span class="partner">Spady 紹介窓口</span>
-  <nav aria-label="ページ内メニュー"><a href="#journey">宿泊者の視点</a><a href="#case">導入事例</a><a href="#service">活用方法</a></nav>
+  <nav aria-label="ページ内メニュー"><a href="#case">宿泊施設の実績</a><a href="#service">機能と使い方</a><a href="#faq">よくあるご質問</a></nav>
   <div class="locale" hidden><i aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></i><select id="lpLanguage" aria-label="Language / 言語 / 語言"><option lang="ja" value="ja">日本語</option><option lang="en" value="en">English</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="zh-Hans" value="zh-Hans">简体中文</option></select></div>
   <a class="button nav-cta" href="#reserve" data-cta="header">無料診断を申し込む</a>
 </div></header>
 <main id="main">
-  <section class="hero" aria-labelledby="hero-title"><div class="wrap hero-grid">
-    <div class="hero-copy"><p class="eyebrow">訪日旅行者を迎えるホテル・旅館の方へ</p>
-      <h1 id="hero-title"><span>地図で伝える、</span><em>宿のおもてなし。</em></h1>
-      <p class="intro">最寄り駅からの道順、客室のしつらえ、到着時のご案内。海外からのお客様が予約前に知りたいことを、Googleマップで伝えませんか。</p>
-      <div class="hero-actions"><a class="button" id="hero-cta" href="#reserve" data-cta="hero"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg><span>宿のGoogleマップを無料診断</span></a><a class="text-link" href="#case">宿泊施設の事例を見る</a></div>
-    </div>
-    <figure class="hero-scene"><img class="hero-photo" src="./photos/exterior.webp" width="1600" height="900" alt="庭の小径と、夕暮れに灯る旅館の玄関" fetchpriority="high">
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-photo" src="./photos/stay-entrance.webp" alt="" width="1600" height="1000" fetchpriority="high">
+    <div class="wrap hero-grid"><div class="hero-copy">
+      <p class="eyebrow">訪日客を迎えるホテル・旅館の方へ</p>
+      <h1 id="hero-title"><span>「地名＋旅館」で、</span><em>宿は見つかりますか。</em></h1>
+      <p class="intro">初めて泊まる方は、駅名や宿のタイプから候補を探します。無料診断では、自館の検索順位、客室写真、外国語の口コミへの返信を担当者と一緒に確認できます。</p>
+      <div class="hero-actions"><a class="button primary" id="hero-cta" href="#reserve" data-cta="hero">宿のGoogleマップを無料診断</a><a class="text-link" href="#case">宿泊施設の実績を見る</a></div>
+    </div><figure class="hero-scene">
       <div class="phone-perspective" aria-hidden="true"><div class="handset"><div class="phone-back"><i></i><b></b></div><div class="phone-face">
         <div class="phone-status"><span>9:41</span><i></i><span>▮▮▮</span></div>
         <div class="map-screen"><div class="map-terrain"></div><span class="map-query" lang="en"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg> Ryokan near station</span><div class="map-location"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg></div></div>
-        <div class="phone-listing"><i class="handle"></i><span class="listing-type" lang="en">RYOKAN</span><strong lang="en">Garden Ryokan</strong><img src="./photos/room.webp" alt="" width="1104" height="736"><div class="phone-line" lang="en"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="1.5"/><path d="m8 13 2-5 4-1 2 5 3 1m-8-4-1 6 3 2 2 5m-6-7-3 6"/></svg> 6 min from station</div><div class="phone-line" lang="en"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg> Check-in 15:00</div></div>
+        <div class="phone-listing"><i class="handle"></i><span class="listing-type" lang="en">RYOKAN</span><strong lang="en">Ryokan</strong><img src="./photos/stay-room.webp" alt="" width="1104" height="736"><div class="phone-line" lang="en"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="1.5"/><path d="m8 13 2-5 4-1 2 5 3 1m-8-4-1 6 3 2 2 5m-6-7-3 6"/></svg> Station access</div><div class="phone-line" lang="en"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg> Check-in 15:00</div></div>
         <div class="home-indicator"></div></div></div></div>
-      <figcaption><span>写真・掲載画面はイメージです</span></figcaption>
-    </figure>
+      <figcaption>山形・銀山温泉／スマホの画面はイメージです</figcaption>
+    </figure></div>
+  </section>
+  <section class="case" id="case" aria-labelledby="case-title"><div class="wrap">
+    <div class="case-layout">
+      <div class="case-heading"><p class="eyebrow">宿泊施設の導入事例</p><h2 id="case-title"><span>郷音</span><span lang="en"> -G.O.A.T.-</span></h2><p>山梨県｜グランピング＆サウナ by ReZARD</p></div>
+      <div class="results"><dl><dt>導入4か月の口コミ増加数</dt><dd><b>+82</b><span>件</span></dd></dl><dl><dt>「山梨 サウナ」の検索順位</dt><dd aria-label="圏外から1位"><span>圏外</span><i aria-hidden="true">→</i><b data-copy="rank-number">1</b><span>位</span></dd></dl></div>
+    </div>
+    <div class="case-foot"><p>全業種で導入1万店舗を突破（口コミ365本部公表）。</p><details class="source-note"><summary>数字の出典と条件</summary><p>口コミ365公式サイト「導入事例」の「郷音 -G.O.A.T.- 山梨 グランピング＆サウナ by ReZARD」掲載値（2026年11月30日確認）。口コミは導入から4か月間の増加数、順位は「山梨 サウナ」で検索した際の本部公表値です。</p></details></div>
   </div></section>
-  <section class="case" id="case" aria-labelledby="case-title"><div class="wrap case-inner">
-    <div class="case-name"><p class="eyebrow">宿泊施設の導入事例</p><h2 id="case-title">郷音<span lang="en"> -G.O.A.T.-</span> 山梨</h2><p>グランピング＆サウナ by ReZARD</p></div>
-    <dl class="case-metric"><dt>導入4か月で増えた口コミ</dt><dd><b>+82</b><span>件</span></dd></dl>
-    <dl class="case-metric case-rank"><dt>「山梨 サウナ」の検索順位</dt><dd><span>圏外</span><i aria-hidden="true">⟶</i><b>1</b><span>位</span></dd></dl>
-    <div class="case-source"><a href="https://365kuchikomi.com/lp/#works" target="_blank" rel="noopener noreferrer"><span>本部の公開事例を見る</span><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H5v14h14v-4M13 4h7v7m0-7-10 10"/></svg></a><small>この施設での観測結果です。</small></div>
+  <section class="section journey" id="journey" aria-labelledby="journey-title"><div class="wrap">
+    <div class="section-head"><p class="eyebrow">予約前に見られる情報</p><h2 id="journey-title"><span>フロントで聞かれる、</span><wbr><span>三つの質問。</span></h2></div>
+    <div class="journey-layout">
+      <figure class="room-photo"><img src="./photos/stay-room.webp" alt="畳の和室に二組の布団が並ぶ客室" width="1200" height="750" loading="lazy"><figcaption>和室の寝具が分かる客室写真の例</figcaption></figure>
+      <div class="field-list">
+        <article><p class="field-label">立地とアクセス</p><h3>駅のどの出口から向かう？</h3><p>地図のピンが示す場所と、宿泊客が実際に入る玄関は同じでしょうか。駅の出口や送迎バスの乗り場まで書いておくと、初めての方も道順をたどれます。</p></article>
+        <article><p class="field-label">客室と設備</p><h3>ベッドの部屋？　お風呂は共用？</h3><p>和室と洋室、客室風呂と大浴場。写真に部屋タイプや設備名を添えると、旅行者が自分の希望と照らし合わせやすくなります。</p></article>
+        <article><p class="field-label">チェックイン</p><h3>夜の到着は何時まで？</h3><p>受付時間、夜間の入口、到着が遅れるときの連絡先。フロントでいつも答えている内容を、到着前にも確認できるようにします。</p></article>
+      </div>
+    </div>
   </div></section>
-  <section class="journey section" id="journey" aria-labelledby="journey-title"><div class="wrap">
-    <div class="section-head"><div><p class="eyebrow">宿泊者の視点</p><h2 id="journey-title">初めて泊まる人が、<wbr>知りたいこと。</h2></div><p>フロントでよく聞かれる質問を手がかりに、<wbr>予約前から到着までの案内を見直せます。</p></div>
-    <div class="journey-grid">
-      <article><figure><img src="./photos/exterior.webp" alt="庭の小径の先にある宿の入口" width="1600" height="900" loading="lazy"></figure><div class="journey-body"><p class="stage"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg><span>宿を探すとき</span></p><h3>駅から迷わず着ける？</h3><p>最寄り駅の出口、送迎バスの乗り場、夜の玄関写真。地図のピンと実際の入口を照らし合わせます。</p></div></article>
-      <article><figure><img src="./photos/room.webp" alt="庭に面した和モダンのツイン客室" width="1104" height="736" loading="lazy"></figure><div class="journey-body"><p class="stage"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V7m0 9h18v3m0-3v-5H3m3 0V8h5v3m3 0V8h4v3"/></svg><span>宿を比べるとき</span></p><h3>どんな部屋で過ごせる？</h3><p>ベッドか布団か、浴室は客室内か共用か。部屋タイプごとに写真と設備の説明をそろえます。</p></div></article>
-      <article><figure><img src="./photos/reception.webp" alt="フロントでチェックインの説明を受ける旅行者" width="1104" height="736" loading="lazy"></figure><div class="journey-body"><p class="stage"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="5"/><path d="m12 12 8 8 2-2m-6-2 2-2"/></svg><span>到着する前に</span></p><h3>遅い到着でも大丈夫？</h3><p>最終チェックイン時刻、玄関が閉まる時間、遅れるときの連絡先。到着前に迷いやすい点を案内します。</p></div></article>
-    </div><p class="photo-note">写真は宿泊シーンのイメージです。</p>
+  <aside class="consult"><div class="wrap consult-grid"><div><h2>まず、自館の掲載内容を確認しませんか。</h2><p>無料診断では、本部担当者と地図を見ながら、どの案内から直すか相談できます。</p></div><a class="button primary" href="#reserve" data-cta="audit">無料診断を申し込む</a></div></aside>
+  <section class="section service" id="service" aria-labelledby="service-title"><div class="wrap">
+    <div class="section-head"><p class="eyebrow">口コミ365の機能と使い方</p><h2 id="service-title"><span>宿を探すときから、</span><wbr><span>お帰りのあとまで。</span></h2></div>
+    <div class="service-layout"><div class="service-list">
+      <article><p class="field-label">検索順位の計測</p><h3>宿泊客の言葉で、順位を追う。</h3><p>地名と「旅館」「サウナ」など、自館に合う検索語を決めてGoogleマップでの順位を計測。掲載内容を見直した後も、同じ言葉で変化を確認できます。</p></article>
+      <article><p class="field-label">多言語アンケート</p><h3>チェックアウトの際に、ひと言。</h3><p>玄関は見つけやすかったか、部屋は写真の印象どおりだったか。聞きたいことをアンケートにして、フロントのQRコードやお礼のメールで案内します。回答も口コミの投稿も任意です。</p></article>
+      <article><p class="field-label">外国語の口コミと返信</p><h3>返信には、その滞在に合う言葉を。</h3><p>外国語で届いた感想を読み、AIの返信案を確認します。設備の案内や当日の対応はスタッフが確かめ、宿の言葉に整えてから返信します。</p></article>
+    </div><figure class="service-photo"><img src="./photos/stay-detail.webp" alt="宿の格子戸を開けて迎える和装の女性" width="1120" height="700" loading="lazy"><figcaption>玄関でのお迎えを写したイメージ写真</figcaption></figure></div>
   </div></section>
-  <section class="service section" id="service" aria-labelledby="service-title"><div class="wrap service-grid">
-    <div><p class="eyebrow">宿泊後の口コミ対応</p><h2 id="service-title"><span class="phrase">お見送りのあとも、</span><wbr><em>旅の声に耳を。</em></h2><p class="section-intro">口コミ365の多言語アンケートとAI返信案を、チェックアウト後の声かけに活用できます。</p>
-      <ul class="service-list"><li><span><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h3v3h-3zm6 0v3m-6 3h3v-2m3 2h1"/></svg></span><div><h3>宿泊の感想を聞く</h3><p>フロントのQRコードやお礼のメッセージで、皆さまに同じアンケートをご案内。回答や口コミの投稿は、お客様ご自身が選べます。</p></div></li><li><span><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H9l-5 4zm4 4h8m-8 4h5"/></svg></span><div><h3>その方の体験に合わせて返す</h3><p>外国語の口コミには、AIの下書きを参考に。スタッフが事実を確かめ、宿の言葉で返信します。</p></div></li></ul>
-    </div><figure class="reply-demo"><div class="demo-head"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H9l-5 4zm4 4h8m-8 4h5"/></svg><strong>宿泊後の口コミと返信</strong></div><div class="reply-body"><p class="reply-from">お客様の口コミ例</p><blockquote lang="en">“The photo of the entrance helped us find the inn after dark.”</blockquote><p class="translation">夜に着いたとき、玄関の写真が目印になりました。</p><div class="reply-answer"><p class="reply-from">宿からの返信例</p><p lang="en">Thank you for staying with us. We’re glad the entrance photo helped you find your way.</p></div></div><figcaption>画面・口コミ・返信は説明用のイメージです。</figcaption></figure>
-  </div></section>
-  <section class="section media-section" aria-labelledby="movie-title"><div class="wrap media-grid"><div><p class="eyebrow">口コミ365 公式動画</p><h2 id="movie-title">サービスを動画で見る</h2><p class="section-intro">アンケートや口コミ返信など、口コミ365のサービス内容を公式チャンネルでご紹介しています。</p></div>
-    <a class="movie" href="https://www.youtube.com/watch?v=PYlKfw8bIQY" target="_blank" rel="noopener noreferrer"><img src="./video-PYlKfw8bIQY.jpg" width="1280" height="720" decoding="async" alt=""><span><i aria-hidden="true">▶</i><strong>YouTubeで紹介動画を見る</strong><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H5v14h14v-4M13 4h7v7m0-7-10 10"/></svg></span></a>
-  </div></section>
-  <section class="section faq" id="faq" aria-labelledby="faq-title"><div class="wrap faq-grid"><div><p class="eyebrow">無料診断について</p><h2 id="faq-title">よくあるご質問</h2></div><div class="questions">
-    <details><summary>無料診断では何を相談できますか？</summary><p>宿のGoogleマップを見ながら、アクセス案内、客室や設備の写真、外国語の口コミへの対応など、気になる点を本部担当者とオンラインで確認できます。</p></details>
-    <details><summary>申し込むとその場で日程が決まりますか？</summary><p>お申し込み後、口コミ365本部からご連絡し、ご都合に合わせて日程を調整します。</p></details>
-    <details><summary>無料診断のあとに費用はかかりますか？</summary><p>お申し込みと診断は無料です。導入を希望される場合は、本部担当者が有料プランの料金と利用条件をご案内します。</p></details>
-  </div></div></section>
+  <section class="section stay-film" id="movie" aria-labelledby="movie-title">
+    <div class="wrap stay-film-grid">
+      <div class="stay-film-heading">
+        <p class="eyebrow">Spadyの宿泊施設向け解説</p>
+        <h2 id="movie-title">宿泊施設での使い方</h2>
+        <p>地図に載せる目印、客室設備の伝え方、宿泊後の口コミへの返信を、案内例で紹介します。</p>
+      </div>
+      <figure class="stay-film-player">
+        <video id="stayGuideVideo" controls playsinline preload="metadata" width="960" height="540" poster="./media/stay-guide-poster.webp" aria-labelledby="movie-title" aria-describedby="stay-film-info">
+          <source src="./media/stay-guide.mp4" type="video/mp4">
+          <track kind="captions" src="./media/stay-ja.vtt" srclang="ja" label="日本語" default>
+          <track kind="captions" src="./media/stay-en.vtt" srclang="en" label="English">
+          <track kind="captions" src="./media/stay-zh-hans.vtt" srclang="zh-Hans" label="简体中文">
+          <track kind="captions" src="./media/stay-zh-hant.vtt" srclang="zh-Hant" label="繁體中文">
+          この下の「動画の内容を文字で読む」から解説を読めます。
+        </video>
+        <figcaption id="stay-film-info">30秒・音声なし・字幕付き。案内図とやり取りは説明用の例です。</figcaption>
+      </figure>
+      <details class="stay-film-summary">
+        <summary>動画の内容を文字で読む</summary>
+        <ol>
+          <li><strong>玄関までの目印</strong><p>地図で玄関の位置を確かめ、橋や街灯など近くの目印を案内します。夜に着く方には、灯りがついた入口の写真も役立ちます。</p></li>
+          <li><strong>客室ごとの設備</strong><p>寝具の種類と数が分かる写真を添えます。浴室は客室内にあるか、共用かも記しておきます。</p></li>
+          <li><strong>口コミへの返信</strong><p>チェックアウト後は皆さまに、多言語で任意のアンケートをご案内します。口コミに返信するときは、スタッフが下書きを確認し、宿泊客が触れた体験に合わせてお礼を伝えます。</p></li>
+        </ol>
+      </details>
+      <figure class="stay-film-reference">
+        <img src="./video-PYlKfw8bIQY.jpg" width="1280" height="720" alt="" decoding="async" loading="lazy">
+        <figcaption><small>参考資料｜口コミ365公式チャンネルの動画サムネイル</small><span>ヒカル・入江社長が高評価した口コミ365とは？</span></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="section faq" id="faq" aria-labelledby="faq-title"><div class="wrap faq-grid"><div><p class="eyebrow">お申し込みの前に</p><h2 id="faq-title">よくあるご質問</h2></div>
+    <div class="questions">
+      <details><summary>診断の前に何を準備すればよいですか？</summary><p>施設名と気になっている点をフォームにご記入ください。「夜に入口が分かりにくいと言われた」など、宿泊客から実際に聞いたひと言でも相談できます。</p></details>
+      <details><summary>申し込むと、すぐに結果が届きますか？</summary><p>送信後、このページに受付完了が表示されます。その後、口コミ365本部がお電話で日程を調整し、オンラインで宿の掲載内容を一緒に確認します。</p></details>
+      <details><summary>相談やサービスの利用にいくらかかりますか？</summary><p>お申し込みとオンライン診断は無料です。導入をご希望の場合は、施設数やサポート内容に応じて、本部担当者が費用と契約条件をご案内します。</p></details>
+      <details><summary>複数の施設をまとめて相談できますか？</summary><p>申込欄で運営施設数を選び、ご相談内容に対象施設をご記入ください。ご希望に合わせて、本部担当者が診断の進め方をご案内します。</p></details>
+    </div></div>
+  </section>
   <section class="stay-reserve" id="reserve" aria-labelledby="reserve-title">
   <div class="stay-reserve-inner">
     <div class="stay-reserve-guide">
@@ -88,9 +130,9 @@
         <strong data-form-text="success">お申し込みを受け付けました。</strong>
         <p data-form-text="successDetail">後日、口コミ365本部から日程調整のご連絡があります。</p>
       </div>
-      <div id="formUnavailable" class="stay-form-status">
-        <p data-form-text="unavailable">現在フォームでの受付は準備中です。無料診断をご希望の方は、Spadyへお問い合わせください。</p>
-        <a href="mailto:info@spady.net?subject=%E5%8F%A3%E3%82%B3%E3%83%9F365%E3%81%AE%E7%84%A1%E6%96%99%E8%A8%BA%E6%96%AD" data-form-text="unavailableLink">Spadyにメールで相談する</a>
+      <div id="formUnavailable" class="stay-form-status" role="status">
+        <p data-form-text="unavailable">現在、このフォームではお申し込みを受け付けていません。時間をおいて、このページでもう一度ご確認ください。</p>
+        <noscript><p>フォームをご利用の際は、JavaScriptを有効にしてこのページを再読み込みしてください。</p></noscript>
       </div>
       <p class="stay-form-status" id="formPreviewNote" hidden data-form-text="preview">プレビューではフォームの入力項目をご確認いただけます。送信は無効です。</p>
       <form class="stay-diagnosis-form" id="diagnosisForm" data-mode="live" action="/api/meo-tool/diagnosis" enctype="multipart/form-data" hidden method="post">
@@ -120,17 +162,29 @@
         <button id="applicationSubmit" type="submit" disabled data-form-text="submit">無料診断を申し込む</button>
         <p class="stay-form-note" data-form-text="noCharge">お申し込みだけで契約やお支払いは発生しません。</p>
       </form>
-      <details id="booking-privacy" class="stay-form-privacy">
+      <details id="booking-privacy" class="stay-form-privacy" tabindex="-1">
         <summary data-form-text="privacyTitle">申込情報の取り扱い</summary>
         <p data-form-text="privacyUse">Spadyは入力情報を受付・紹介管理に利用します。ご同意のうえ、診断のご案内と日程調整に必要な情報を口コミ365本部（イエロ株式会社）に共有します。入力情報を広告計測に送ることはありません。</p>
         <p data-form-text="privacyReferral">メールの専用リンクから申し込んだ場合、Spadyは申込情報と送信先を照合することがあります。</p>
-        <a href="/privacy/" data-form-text="privacyLink">Spadyのプライバシーポリシー</a>
+        <dl class="stay-policy-info">
+          <dt data-form-text="privacyStorageTitle">申込情報の管理</dt>
+          <dd data-form-text="privacyStorage">Spadyは通信を暗号化し、申込情報を対応に必要な範囲で管理します。不要になった情報は、法令上の保存義務を考慮して削除・整理します。</dd>
+          <dt data-form-text="privacyRightsTitle">個人情報についてのお問い合わせ</dt>
+          <dd data-form-text="privacyRights">利用目的の確認、開示、訂正、削除、利用停止、第三者提供の停止などは、Spadyへご連絡ください。ご本人であることを確認したうえで、法令に従って対応します。</dd>
+          <dd class="stay-policy-contact"><span data-form-text="privacyContact">受付窓口　Spady（井上博史）</span><span dir="ltr" translate="no">info<span>@</span>spady.net</span></dd>
+        </dl>
       </details>
     </div>
   </div>
 </section>
 </main>
-<footer><div class="wrap footer-inner"><a class="brand" href="#main" aria-label="口コミ365 ページ先頭へ"><img src="./mark.svg" width="34" height="34" alt=""><span>口コミ<b>365</b></span></a><span class="partner">Spady 紹介窓口</span><a id="footerPrivacy" href="#booking-privacy">申込情報の取り扱い</a><small>© Spady</small></div></footer>
+<footer><div class="wrap footer-inner"><a class="brand" href="#main" aria-label="口コミ365 ページ先頭へ"><img src="./mark.svg" width="34" height="34" alt=""><span>口コミ<b>365</b></span></a><span class="partner">Spady 紹介窓口</span><a id="footerPrivacy" href="#booking-privacy">申込情報の取り扱い</a><small>© Spady</small></div><!-- Photo sources and license (checked 2026-11-30):
+  https://www.pakutaso.com/20180359086post-15697.html
+  https://www.pakutaso.com/20260828231post-58224.html
+  https://www.pakutaso.com/20220156001post-38680.html
+  https://www.pakutaso.com/userpolicy.html
+  Case data: https://365kuchikomi.com/lp/#works -->
+  <div class="wrap"><details class="photo-notes" id="photo-notes"><summary>写真について</summary><p>写真提供：ぱくたそ。銀山温泉の写真はカズキヒロ、和室とお迎えの写真はすしぱくが撮影。お迎えの場面のモデルはyumikoです。</p></details></div></footer>
 <div id="mobileCta" class="mobile-cta" hidden><a class="button" href="#reserve" data-cta="sticky"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg><span>無料診断を申し込む</span></a></div>
 </body>
 </html>

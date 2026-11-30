@@ -15,8 +15,7 @@
     intro: ['Enter your property and contact details.', '请填写住宿设施信息和联系方式。', '請填寫住宿設施資訊與聯絡方式。'],
     success: ['Your request has been received.', '您的申请已受理。', '已收到您的申請。'],
     successDetail: ['The Kuchikomi365 team will contact you to arrange a time.', '口コミ365团队稍后会联系您商定咨询时间。', '口コミ365團隊稍後會與您聯絡，安排諮詢時間。'],
-    unavailable: ['The form is currently unavailable. Please contact Spady to request a free assessment.', '表单目前暂不可用。如需免费诊断，请联系 Spady。', '表單目前暫時無法使用。如需免費診斷，請聯絡 Spady。'],
-    unavailableLink: ['Email Spady', '通过电子邮件联系 Spady', '以電子郵件聯絡 Spady'],
+    unavailable: ['This form is currently unavailable. Please return to this page and try again later.', '此表单暂时无法受理申请。请稍后返回本页再试。', '此表單暫時無法受理申請。請稍後回到本頁再試。'],
     preview: ['You can explore the form in this preview. Submissions are disabled.', '您可以在预览中查看表单。此处无法提交申请。', '您可以在預覽中查看表單。此處無法送出申請。'],
     property: ['Company or property name (required)', '公司或住宿设施名称（必填）', '公司或住宿設施名稱（必填）'],
     lastName: ['Family name (required)', '姓（必填）', '姓氏（必填）'],
@@ -43,7 +42,11 @@
     privacyTitle: ['How we handle your information', '申请信息的处理方式', '申請資料的處理方式'],
     privacyUse: ['Spady uses your information to process your request and manage referrals. With your consent, Spady shares the details needed for the assessment and scheduling with the Kuchikomi365 team at イエロ株式会社. Your form details are never sent to advertising measurement systems.', 'Spady 使用您填写的信息受理申请并管理推荐记录。经您同意，Spady 将诊断和预约所需的信息提供给口コミ365团队（イエロ株式会社）。表单中的信息不会发送给广告监测系统。', 'Spady 使用您填寫的資料受理申請並管理轉介紀錄。經您同意，Spady 會將診斷及預約所需的資訊提供給口コミ365團隊（イエロ株式會社）。表單中的資料不會傳送至廣告成效追蹤系統。'],
     privacyReferral: ['If you apply using a dedicated email link, Spady may match your application with the email recipient.', '如果您通过专用邮件链接申请，Spady 可能会将申请信息与邮件收件人进行核对。', '如果您透過專用郵件連結申請，Spady 可能會將申請資料與郵件收件人進行核對。'],
-    privacyLink: ['Spady privacy policy', 'Spady 隐私政策', 'Spady 隱私權政策']
+    privacyStorageTitle: ['How your information is stored', '申请信息的管理', '申請資料的管理'],
+    privacyStorage: ['Spady encrypts information in transit and keeps application details as needed to handle your request. When the details are no longer needed, Spady reviews and removes them subject to legal retention requirements.', 'Spady 对传输中的信息进行加密，并在受理申请所需的范围内管理信息。不再需要的信息将按照法定保存要求进行清理或删除。', 'Spady 會將傳輸中的資料加密，並在受理申請所需的範圍內管理資料。不再需要的資料會依照法定保存要求整理或刪除。'],
+    privacyRightsTitle: ['Questions about your personal information', '个人信息咨询', '個人資料諮詢'],
+    privacyRights: ['Contact Spady to ask how your information is used, request access, correction or deletion, or ask us to stop using or sharing it with third parties. We will verify your identity and respond in accordance with applicable law.', '您可以联系 Spady，询问个人信息的使用目的，申请查阅、更正或删除，也可以要求停止使用或停止向第三方提供。我们会在核实您的身份后依法处理。', '您可以聯絡 Spady，詢問個人資料的使用目的，申請查閱、更正或刪除，也可以要求停止使用或停止向第三方提供。我們會在核實您的身分後依法處理。'],
+    privacyContact: ['Contact: Spady (Hiroshi Inoue)', '联系窗口　Spady（井上博史）', '聯絡窗口　Spady（井上博史）']
   };
   const reserve = document.getElementById('reserve');
   if (!reserve) return;

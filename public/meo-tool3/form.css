@@ -102,7 +102,7 @@
 .stay-diagnosis-form .stay-form-consent span { font-size: .92rem; font-weight: 500; }
 .stay-form-consent input { flex: none; width: 1.2rem; height: 1.2rem; margin: .2rem 0 0; accent-color: var(--form-green); }
 .stay-form-card a { color: var(--form-green); text-decoration: underline; text-underline-offset: .18em; }
-.stay-form-card :is(#formPrivacy, .stay-form-privacy a) { width: fit-content; font-size: .9rem; line-height: 1.65; }
+.stay-form-card #formPrivacy { width: fit-content; font-size: .9rem; line-height: 1.65; }
 .stay-form-card #applicationSubmit {
   width: 100%;
   min-height: 3.2rem;
@@ -121,9 +121,15 @@
 .stay-form-card #applicationSubmit:disabled { background: #566c60; cursor: default; }
 .stay-form-card :focus-visible { outline: 3px solid #a94627; outline-offset: 3px; }
 .stay-form-note { margin-top: -.65rem !important; text-align: center; }
-.stay-form-privacy { margin-top: 1.5rem; border-top: 1px solid var(--form-line); color: var(--form-muted); }
+.stay-form-privacy { margin-top: 1.5rem; scroll-margin-top: 6rem; border-top: 1px solid var(--form-line); color: var(--form-muted); }
 .stay-form-privacy summary { color: var(--form-green); min-height: 2.75rem; padding-block: .85rem; cursor: pointer; font-size: .94rem; font-weight: 600; }
 .stay-form-privacy p, .stay-form-status p { margin-bottom: .65rem; font-size: .94rem; line-height: 1.75; }
+.stay-form-status p:last-child { margin-bottom: 0; }
+.stay-policy-info { margin: 1.15rem 0 0; font-size: .94rem; line-height: 1.75; }
+.stay-policy-info dt { margin: 1rem 0 .2rem; color: var(--form-ink); font-weight: 650; }
+.stay-policy-info dd { margin: 0; }
+.stay-policy-info .stay-policy-contact { margin-top: .7rem; }
+.stay-policy-contact > span { display: block; }
 .stay-form-status, .stay-form-error { margin-top: 1rem !important; padding: .9rem 1rem; background: #eef4ed; border-left: 3px solid var(--form-green); font-size: .94rem; line-height: 1.7; }
 .stay-form-status strong { display: block; margin-bottom: .3rem; }
 .stay-form-error { margin: 0 !important; color: #782e19; background: #fff0e9; border-color: #a94627; }
