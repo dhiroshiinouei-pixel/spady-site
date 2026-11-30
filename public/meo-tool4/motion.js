@@ -10,6 +10,6 @@
     if (!entries.some(entry => entry.isIntersecting)) return;
     observer.disconnect();
     if (motion.matches) device.classList.add('is-playing');
-  }, { threshold: 0.3 });
+  }, { threshold: 0.10 });
   observer.observe(device);
 })();

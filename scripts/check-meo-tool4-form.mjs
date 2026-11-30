@@ -68,10 +68,10 @@ const salonHeading = {
   'zh-Hans': '免费诊断沙龙的 Google 地图资料',
 };
 const consultationExample = {
-  ja: /カラーの最終受付/,
-  en: /last hair color appointment time/,
-  'zh-Hant': /染髮服務最晚可預約的時間/,
-  'zh-Hans': /染发项目最晚可预约的时间/,
+  ja: /「吉祥寺 白髪ぼかし」での順位/,
+  en: /gray blending in Kichijoji/,
+  'zh-Hant': /吉祥寺白髮融合染/,
+  'zh-Hans': /吉祥寺白发融合染/,
 };
 const successText = ['お申し込みを受け付けました。','Your application has been received.','已收到您的申請。','已收到您的申请。'];
 const sampleText = ['模擬送信が完了しました。','Simulated submission complete.','模擬送出已完成。','模拟提交已完成。'];
@@ -79,6 +79,9 @@ const types = {'.html': 'text/html; charset=utf-8','.css':'text/css','.js':'text
 
 async function scenario(origin, lang, {outreach = false, unavailable = false, savedLanguage = false} = {}) {
   const index = langs.indexOf(lang);
+  // Include single-location, multi-location and omitted optional counts in the acceptance/retry check.
+  const storeCount = ['1店舗', '', '3〜5店舗', '2店舗'][index];
+  const consultation = '吉祥寺 白髪ぼかしでの順位と、初めて来店する方に参考になる口コミについて相談したい。';
   const countBefore = rows.length;
   const context = await browser.newContext({ locale: 'ja-JP', serviceWorkers:'block', viewport:{ width: 1024, height: 800 }, reducedMotion:'reduce' });
   const routeErrors = [];
@@ -110,7 +113,8 @@ async function scenario(origin, lang, {outreach = false, unavailable = false, sa
         posts.push(data);
         assert.equal(data.email, 'owner@example.invalid');
         assert.equal(data.consent, 'yes');
-        assert.equal(data.store_count, '2店舗');
+        assert.equal(data.store_count, storeCount);
+        assert.equal(data.consultation, consultation);
         assert.equal(data.website, '');
         if (outreach) assert.equal(data.outreach_ref, 'sp_'+'z'.repeat(24)); else assert.equal(data.outreach_ref, undefined);
         const response = await onRequestPost({request,env});
@@ -179,8 +183,8 @@ async function scenario(origin, lang, {outreach = false, unavailable = false, sa
     await form.locator('[name=last_name]').fill('テスト');
     await form.locator('[name=first_name]').fill('担当');
     await form.locator('[name=email]').fill('owner@example.invalid');
-    await form.locator('[name=consultation]').fill('受付時間の掲載とシフトの引き継ぎ');
-    await form.locator('[name=store_count]').selectOption('2店舗');
+    await form.locator('[name=consultation]').fill(consultation);
+    await form.locator('[name=store_count]').selectOption(storeCount);
     await page.locator('#applicationSubmit').click();
     assert.equal(await form.locator('[name=phone]').evaluate(el => el.validity.valueMissing), true);
     await form.locator('[name=phone]').fill('0000000000');
@@ -196,7 +200,8 @@ async function scenario(origin, lang, {outreach = false, unavailable = false, sa
     assert.equal(await page.locator('#reserve-title').textContent(), salonHeading[second]);
     assert.match(await example.textContent(), consultationExample[second]);
     assert.equal(await form.locator('[name=email]').inputValue(), 'owner@example.invalid');
-    assert.equal(await form.locator('[name=store_count]').inputValue(), '2店舗');
+    assert.equal(await form.locator('[name=store_count]').inputValue(), storeCount);
+    assert.equal(await form.locator('[name=consultation]').inputValue(), consultation);
     assert.equal(await form.locator('[name=consent]').isChecked(), true);
     await select.selectOption(lang);
     await page.waitForFunction(expected => document.documentElement.lang === expected, lang);
