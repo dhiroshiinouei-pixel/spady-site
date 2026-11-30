@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const CONFIG = { metaPixelId: '' };
+  const GTM_ID = 'GTM-NV5VRH3G';
   const get = id => document.getElementById(id);
   const form = get('diagnosisForm');
   const submit = get('applicationSubmit');
@@ -17,54 +17,34 @@
   const consentKey = 'spady_k365_meta_consent';
   const refs = new URLSearchParams(location.search).getAll('ref');
   const outreachId = refs.length === 1 && /^sp_[A-Za-z0-9_-]{24}$/.test(refs[0]) ? refs[0] : '';
-  const validPixel = !preview && refs.length === 0 && /^\d{10,25}$/.test(CONFIG.metaPixelId);
-  const steps = { view: 'K365_DiagnosisSectionView', cta: 'K365_DiagnosisCTAClick' };
-  let metaEnabled = false;
+  // The email outreach identifiers must never reach ad platforms.
+  const trackingAvailable = !preview && refs.length === 0;
   let consent = null;
-  let seenReserve = false;
   let phase = 'idle';
 
-  const safeMeta = (...args) => {
-    if (consent !== 'yes' || !metaEnabled || typeof window.fbq !== 'function') return;
-    try { window.fbq(...args); } catch (_) { /* Tracking cannot block booking. */ }
-  };
-  function trackStep(type, args = {}) {
-    safeMeta('trackCustom', steps[type], args);
-  }
-  function enableMeta() {
-    if (metaEnabled || !validPixel || consent !== 'yes') return;
-    if (!window.fbq) {
-      const q = function (...args) {
-        if (q.callMethod) q.callMethod.apply(q, args);
-        else q.queue.push(args);
-      };
-      window.fbq = q;
-      window._fbq = q;
-      q.push = q;
-      q.loaded = true;
-      q.version = '2.0';
-      q.queue = [];
+  function reportAcceptedLead() {
+    if (!trackingAvailable || consent !== 'yes') return;
+    try {
+      // This container is loaded only after acceptance, when the inputs are cleared.
+      const queue = window.dataLayer = window.dataLayer || [];
+      queue.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      queue.push({ event: 'k365_diagnosis_accepted' });
       const tag = document.createElement('script');
       tag.async = true;
-      tag.src = 'https://connect.facebook.net/en_US/fbevents.js';
+      tag.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
       document.head.append(tag);
-    }
-    metaEnabled = true;
-    safeMeta('init', CONFIG.metaPixelId);
-    safeMeta('track', 'PageView');
+    } catch (_) { /* Tracking must not affect the accepted application. */ }
   }
-  if (validPixel) {
+  if (trackingAvailable) {
     try { consent = localStorage.getItem(consentKey); } catch (_) {}
     panel.hidden = consent === 'yes' || consent === 'no';
     reset.hidden = !panel.hidden;
-    enableMeta();
   }
   function chooseConsent(value) {
     consent = value;
     try { localStorage.setItem(consentKey, value); } catch (_) {}
     panel.hidden = true;
     reset.hidden = false;
-    enableMeta();
     get('hero-cta').focus({ preventScroll: true });
   }
   get('acceptMeta').addEventListener('click', () => chooseConsent('yes'));
@@ -77,13 +57,12 @@
     location.reload();
   });
   function safeRevoke() {
-    if (!metaEnabled || typeof window.fbq !== 'function') return;
+    if (typeof window.fbq !== 'function') return;
     try { window.fbq('consent', 'revoke'); } catch (_) {}
   }
 
   document.querySelectorAll('[data-cta]').forEach(link => {
     link.addEventListener('click', event => {
-      trackStep('cta', { placement: link.dataset.cta });
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       if (location.hash !== '#reserve') history.pushState(null, '', '#reserve');
@@ -107,10 +86,6 @@
     new IntersectionObserver(([hit]) => {
       inReserve = hit.isIntersecting;
       sync();
-      if (hit.isIntersecting && !seenReserve) {
-        seenReserve = true;
-        trackStep('view');
-      }
     }).observe(reserve);
     new IntersectionObserver(([hit]) => {
       inConsent = hit.isIntersecting;
@@ -161,6 +136,6 @@
     form.hidden = true;
     success.hidden = false;
     success.focus();
-    safeMeta('track', 'Lead', { content_name: 'K365 diagnosis request' });
+    reportAcceptedLead();
   });
 })();

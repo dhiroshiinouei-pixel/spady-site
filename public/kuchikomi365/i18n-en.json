@@ -315,5 +315,6 @@
   "11店舗以上": "11 or more locations",
   "口コミ365の担当者から、無料診断の日程調整のためにお電話します。": "A Kuchikomi365 representative will call you to arrange your free assessment.",
   "日程調整に必要な情報を、Spadyから口コミ365の運営元（イエロ株式会社）へ共有することに同意します。": "I agree that Spady may share the information needed to schedule my assessment with the company that operates Kuchikomi365 (イエロ株式会社).",
-  "お申し込みだけで契約やお支払いは発生しません。": "Submitting this request does not create a contract or require payment."
+  "お申し込みだけで契約やお支払いは発生しません。": "Submitting this request does not create a contract or require payment.",
+  "同意した場合のみ、無料診断の申込完了をMeta Pixelで計測します。同意しなくてもお申し込みいただけます。": "If you consent, we use Meta Pixel to measure completed free assessment requests. You can apply without consenting."
 }
