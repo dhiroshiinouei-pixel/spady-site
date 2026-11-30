@@ -7,3 +7,6 @@
 }
 .diagnosis-form textarea { resize: vertical; }
 .diagnosis-form :is(select,textarea):focus-visible { outline: 3px solid #6545c9; outline-offset: 3px; }
+
+.diagnosis-phone small { display: block; margin-top: 6px; }
+.diagnosis-form .diagnosis-sharing .application-consent { padding: 0; width: auto; }

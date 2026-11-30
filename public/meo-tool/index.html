@@ -327,7 +327,10 @@
           </div>
           <div class="diagnosis-contact">
             <label><span>メールアドレス（必須）</span><input name="email" type="email" maxlength="200" autocomplete="email" required></label>
-            <label><span>電話番号（必須）</span><input name="phone" type="tel" maxlength="32" autocomplete="tel" required></label>
+            <div class="diagnosis-phone">
+              <label><span>電話番号（必須）</span><input name="phone" type="tel" maxlength="32" autocomplete="tel" required aria-describedby="diagnosis-phone-note"></label>
+              <small id="diagnosis-phone-note">口コミ365の担当者から、無料診断の日程調整のためにお電話します。</small>
+            </div>
           </div>
           <label><span>ご相談内容（必須）</span><small>例：Googleマップでの見え方や、口コミへの返信について相談したい</small><textarea name="consultation" rows="3" maxlength="1000" required></textarea></label>
           <div class="diagnosis-contact">
@@ -341,12 +344,11 @@
           </div>
           <div hidden><label>Website<input name="website" autocomplete="off" tabindex="-1"></label></div>
           <div class="diagnosis-sharing">
-            <p id="diagnosis-sharing">無料診断の日程調整のため、入力内容はSpadyから口コミ365本部（イエロ株式会社）にお伝えします。</p>
-            <label class="application-consent"><input name="consent" type="checkbox" value="yes" required aria-describedby="diagnosis-sharing"><span>上記の情報共有に同意する</span></label>
+            <label class="application-consent"><input name="consent" type="checkbox" value="yes" required><span>日程調整に必要な情報を、Spadyから口コミ365の運営元（イエロ株式会社）へ共有することに同意します。</span></label>
           </div>
           <a id="formPrivacy" href="#booking-privacy">送信前に申込情報の取り扱いをご確認ください。</a>
           <button class="button" id="applicationSubmit" type="submit" disabled>無料診断を申し込む</button>
-          <p class="application-note">お申し込みにより契約や支払いは発生しません。</p>
+          <p class="application-note">お申し込みだけで契約やお支払いは発生しません。</p>
 
           <p id="applicationError" class="application-error" role="alert" tabindex="-1" hidden>送信を確認できませんでした。入力内容を確認し、時間をおいて再度お試しください。</p>
           <noscript><p>このフォームを利用するにはJavaScriptを有効にしてください。</p></noscript>
