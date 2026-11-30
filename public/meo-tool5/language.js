@@ -2,16 +2,16 @@
   'use strict';
   const copy = {
   "meta.title": [
-    "接骨院・整骨院・整体院のGoogle マップ無料診断｜口コミ365・Spady",
-    "Free Google Maps listing review for judo therapy and seitai practices | Kuchikomi365 & Spady",
-    "接骨院、整骨院與整體院的 Google 地圖商家資料免費健檢｜口コミ365・Spady",
-    "接骨院、整骨院与整体院的 Google 地图商家资料免费评估｜口コミ365・Spady"
+    "接骨院・整体院オーナー向けAI搭載型MEOシステム｜口コミ365・Spady",
+    "AI-powered Google Maps marketing for judo therapy and seitai practice owners | Kuchikomi365 & Spady",
+    "接骨院與整體院經營者適用的 AI 地圖行銷系統｜口コミ365・Spady",
+    "面向接骨院和整体院经营者的 AI 地图营销系统｜口コミ365・Spady"
   ],
   "meta.description": [
-    "複数院を運営する院長・エリア責任者へ。土曜や祝日の受付時間、初めての方向けの施術案内、交代時の口コミ返信を、口コミ365本部と見直す無料診断です。",
-    "A free listing review for directors and area managers. Check special hours, first-visit information and how reception teams hand over Google reviews.",
-    "為管理多間院所的院長及區域主管提供免費健檢，一起檢視特殊受理時間、初訪說明與櫃檯交班時的評論回覆流程。",
-    "为管理多家院所的院长及区域负责人提供免费评估，一起查看特殊接待时间、初访说明和前台交班时的评价回复流程。"
+    "接骨院・整骨院・整体院のオーナーへ。口コミ365は、Google マップの検索順位計測、口コミ返信、店舗評価の分析をまとめて支援するAI搭載型MEOシステムです。自院の掲載状況を無料で診断できます。",
+    "For judo therapy and seitai practice owners. Track Google Maps rankings, draft review replies and analyse visitor feedback with Kuchikomi365. Get a free review of your listing.",
+    "口コミ365 為接骨院、整骨院與整體院經營者整合 Google 地圖排名追蹤、評論回覆及評價分析。可申請免費商家資料健檢。",
+    "口コミ365 为接骨院、整骨院和整体院经营者整合 Google 地图排名跟踪、评价回复及评分分析。可申请免费商家资料评估。"
   ],
   "skip": [
     "本文へ移動",
@@ -62,34 +62,34 @@
     "免费评估"
   ],
   "hero.tag": [
-    "接骨院・整骨院・整体院向け",
-    "For judo therapy and seitai practices",
-    "適用於接骨院、整骨院與整體院",
-    "适用于接骨院、整骨院与整体院"
+    "接骨院・整骨院・整体院のオーナーへ",
+    "For judo therapy and seitai practice owners",
+    "給接骨院、整骨院與整體院的經營者",
+    "面向接骨院、整骨院和整体院经营者"
   ],
   "hero.a": [
-    "各院の受付案内を、",
-    "Your front desk,",
-    "讓每間院所的接待資訊",
-    "让每家院所的接待信息"
+    "AIが検索順位も口コミも",
+    "Maps rankings, reviews",
+    "搜尋排名、評論與商家評價，",
+    "搜索排名、评价与门店评分，"
   ],
   "hero.b": [
-    "Google マップへ。",
-    "on Google Maps.",
-    "在 Google 地圖上一目了然。",
-    "在 Google 地图上一目了然。"
+    "店舗評価もまとめて改善。",
+    "and ratings, with AI.",
+    "用 AI 一起改善。",
+    "用 AI 一起改善。"
   ],
   "hero.lead": [
-    "複数の院やスタッフをまとめる院長・エリア責任者へ。受付時間の例外、初回の所要時間、交代時の口コミ返信を、口コミ365本部と一緒に見直せます。",
-    "For directors and area managers overseeing several locations or teams. Review special hours, first-visit times and how your receptionists hand over unanswered reviews with Kuchikomi365.",
-    "給管理多間院所或多位員工的院長及區域主管。與口コミ365 團隊一起檢視特殊受理時間、初訪所需時間及交班時待回覆的評論。",
-    "面向管理多家院所或多位员工的院长及区域负责人。与口コミ365 团队一起查看特殊接待时间、初访所需时间以及交班时待回复的评价。"
+    "口コミ365は、Google マップでの集客を支えるAI搭載型MEOシステムです。院ごとの検索順位と来院者の声を把握し、来院数と売上の向上に役立てられます。",
+    "Kuchikomi365 helps owners reach local visitors on Google Maps and grow bookings and revenue. See how each practice ranks and what visitors say about their experience.",
+    "口コミ365 是協助院所爭取更多來客、提升營收的 AI 地圖行銷系統。經營者可以逐一查看各院所的地區搜尋排名與來訪者的意見。",
+    "口コミ365 是帮助院所争取更多来访者、提升营收的 AI 地图营销系统。经营者可以逐一查看各院所的本地搜索排名和来访者的意见。"
   ],
   "hero.cta": [
-    "無料診断を申し込む",
-    "Request a free review",
-    "申請免費健檢",
-    "申请免费评估"
+    "自院の無料診断を申し込む",
+    "Request my free listing review",
+    "申請院所免費健檢",
+    "申请院所免费评估"
   ],
   "hero.alt": [
     "接骨院の受付で、院長とスタッフが引き継ぎの内容を確認する様子",
@@ -102,30 +102,6 @@
     "Illustration of a clinic handover",
     "院內交班情境示意",
     "院内交班情景示意"
-  ],
-  "guide.label": [
-    "無料診断で確認すること",
-    "What the review covers",
-    "健檢重點",
-    "评估重点"
-  ],
-  "guide.hours": [
-    "休日の受付",
-    "Special hours",
-    "特殊受理時間",
-    "特殊接待时间"
-  ],
-  "guide.visit": [
-    "初回の案内",
-    "First-visit details",
-    "初訪服務說明",
-    "初访服务说明"
-  ],
-  "guide.shift": [
-    "口コミの返信",
-    "Review handovers",
-    "評論回覆交班",
-    "评价回复交接"
   ],
   "clinics.k": [
     "院種別の活用例",
@@ -140,10 +116,10 @@
     "初次到访的人，出发前想知道什么？"
   ],
   "clinics.intro": [
-    "Google マップから予約ページまで、院ごとの案内がそろっているかを確認します。",
-    "Check that each location gives the same information on Google Maps and on its booking page.",
-    "逐一核對各院所的 Google 地圖與預約頁面，讓兩處說明一致。",
-    "逐一核对各院所的 Google 地图与预约页面，让两处说明一致。"
+    "検索で自院を見つけた方が、そのまま来院を検討できるように。受付時間や施術内容を、Google マップと予約ページで分かりやすく案内する例です。",
+    "Once visitors find you on Maps, clear details help them decide whether to book. See how to present hours and services on your listing and booking page.",
+    "當來訪者在地圖上找到院所，清楚的接待時間及服務說明能幫助他們決定是否預約。以下是商家資料與預約頁可採用的寫法。",
+    "当来访者在地图上找到院所，清楚的接待时间和服务说明能帮助他们决定是否预约。以下是商家资料和预约页可采用的写法。"
   ],
   "bone.tag": [
     "接骨院・整骨院",
@@ -343,41 +319,17 @@
     "一則關於週六初訪受理的評論。請午班櫃檯在下午2點前向院長確認截止時間，更新資訊後回覆。",
     "一条关于周六初访接待的评价。请午班前台在下午2点前向院长确认截止时间，更新信息后回复。"
   ],
-  "proof.k": [
-    "口コミ365の機能と事例",
-    "Features and published results",
-    "口コミ365 功能與案例",
-    "口コミ365 功能与案例"
-  ],
-  "proof.t": [
-    "各院の掲載内容を、まとめて見直す。",
-    "Review listings across your locations.",
-    "一起檢視各院所的商家資訊。",
-    "一起查看各院所的商家信息。"
-  ],
-  "proof.p": [
-    "口コミ365は複数拠点の管理に対応。営業時間の修正やサービス内容の整理を提案し、担当者が各院の実際の受付と照らし合わせて反映できます。",
-    "Kuchikomi365 supports multi-location management and suggests updates to business hours and services. Staff can check those suggestions against local practice before applying them.",
-    "口コミ365 支援多據點管理，可針對營業時間及服務說明提出修改建議，再由人員依各院所實際情況更新。",
-    "口コミ365 支持多网点管理，可针对营业时间及服务说明提出修改建议，再由工作人员根据各院实际情况更新。"
-  ],
   "proof.features": [
     "公式の機能一覧",
     "Official feature list",
     "官方功能列表",
     "官方功能列表"
   ],
-  "proof.release": [
-    "運営会社の機能発表",
-    "Operator’s feature announcement",
-    "營運公司功能公告",
-    "运营公司功能公告"
-  ],
   "case.k": [
-    "歯科医院の導入事例",
-    "Published dental practice case",
-    "牙科診所導入案例",
-    "牙科诊所使用案例"
+    "本部公表の導入事例｜歯科医院",
+    "Published case · Dental practice",
+    "總部公布案例・牙科診所",
+    "总部公布案例・牙科诊所"
   ],
   "case.stat": [
     "件増加",
@@ -386,10 +338,10 @@
     "条新增评价"
   ],
   "case.when": [
-    "導入4か月での口コミ数の変化",
-    "Change in review count over four months",
-    "導入四個月的評論數變化",
-    "使用四个月后的评价数量变化"
+    "導入から4か月間の実績",
+    "Four months after adoption",
+    "導入後四個月的成果",
+    "使用四个月后的成效"
   ],
   "case.link": [
     "本部公表の事例を見る",
@@ -432,6 +384,114 @@
     "Privacy policy",
     "隱私權政策",
     "隐私政策"
+  ],
+  "hero.example": [
+    "AI口コミ分析の例",
+    "Example of AI review analysis",
+    "AI 評論分析示例",
+    "AI 评价分析示例"
+  ],
+  "hero.quote": [
+    "「初回の所要時間を、予約前に知りたかったです」",
+    "“I wish I’d known how long my first visit would take before I booked.”",
+    "「希望預約前就知道第一次來要花多久。」",
+    "“希望预约前就知道第一次来要花多久。”"
+  ],
+  "hero.topic": [
+    "改善の手がかり",
+    "What to review",
+    "可改善之處",
+    "可改进之处"
+  ],
+  "hero.insight": [
+    "初回の案内",
+    "First-visit information",
+    "初訪說明",
+    "初访说明"
+  ],
+  "hero.more": [
+    "機能を見る",
+    "Explore features",
+    "查看功能",
+    "查看功能"
+  ],
+  "feature.nav": [
+    "主な機能",
+    "Features",
+    "主要功能",
+    "主要功能"
+  ],
+  "feature.k": [
+    "口コミ365の主な機能",
+    "How Kuchikomi365 helps",
+    "口コミ365 的主要功能",
+    "口コミ365 的主要功能"
+  ],
+  "feature.title": [
+    "自院はどう見つかり、どう評価されている？",
+    "How do people find and rate your practice?",
+    "來訪者如何找到院所，又如何評價？",
+    "来访者如何找到院所，又如何评价？"
+  ],
+  "feature.rank": [
+    "地域検索の順位を追う",
+    "Track local search rankings",
+    "追蹤地區搜尋排名",
+    "跟踪本地搜索排名"
+  ],
+  "feature.rankp": [
+    "「吉祥寺 整体」などの検索語を指定すると、Google マップでの順位を毎日計測。地域や院ごとに、検索結果での見え方を確認できます。",
+    "Track Google Maps rankings daily for terms such as “seitai in Kichijoji”. See how each practice appears in local searches.",
+    "指定「吉祥寺 整體」等關鍵字後，系統每天追蹤 Google 地圖排名，方便檢視各院所在當地搜尋結果中的位置。",
+    "指定“吉祥寺 整体”等关键词后，系统每天跟踪 Google 地图排名，方便查看各院所在本地搜索结果中的位置。"
+  ],
+  "feature.reply": [
+    "口コミ返信をAIが支援",
+    "Draft replies with AI",
+    "由 AI 協助回覆評論",
+    "使用 AI 起草评价回复"
+  ],
+  "feature.replyp": [
+    "新着口コミを一覧で確認し、AIが提案した返信案をスタッフが整えて投稿。複数院を運営していても、各院に届いた声を確認できます。",
+    "Read incoming reviews in one place. Staff edit the suggested reply before posting, and owners can keep up with feedback across locations.",
+    "集中查看新評論，由工作人員調整 AI 建議的回覆後再發布。即使經營多間院所，也能掌握各據點收到的意見。",
+    "集中查看新评价，由工作人员调整 AI 建议的回复后再发布。即使经营多家院所，也能了解各网点收到的意见。"
+  ],
+  "feature.rating": [
+    "院の評価を項目別に分析",
+    "Understand visitor ratings",
+    "按項目分析院所評價",
+    "按项目分析院所评价"
+  ],
+  "feature.ratingp": [
+    "AIが口コミの内容を項目別に整理。受付や説明について、喜ばれた点と改善を求める声を読み取り、次に見直すことを決められます。",
+    "AI groups review comments by topic. See what visitors appreciate about reception or explanations, and where they want clearer information.",
+    "AI 依主題整理評論。看看來訪者對接待與說明的哪些部分感到滿意、哪些希望改善，再決定下一步。",
+    "AI 按主题整理评价。了解来访者对接待和说明的哪些部分感到满意、哪些希望改进，再决定下一步。"
+  ],
+  "case.count": [
+    "Google の口コミ",
+    "Google reviews",
+    "Google 評論",
+    "Google 评价"
+  ],
+  "case.rank": [
+    "「表参道 歯科」の検索順位",
+    "Maps ranking for “Omotesando dentist”",
+    "「表參道 牙科」搜尋排名",
+    "“表参道 牙科”搜索排名"
+  ],
+  "case.range": [
+    "圏外から",
+    "Previously unranked",
+    "從榜外升至",
+    "从榜外升至"
+  ],
+  "case.place": [
+    "12位",
+    "12th",
+    "第12名",
+    "第12名"
   ]
 };
   const locales = ['ja', 'en', 'zh-Hant', 'zh-Hans'];

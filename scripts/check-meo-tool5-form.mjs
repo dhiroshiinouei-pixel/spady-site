@@ -67,7 +67,12 @@ const clinicHeading = {
   "zh-Hans": "免费查看贵院的 Google 地图资料",
   "zh-Hant": "免費檢視貴院的 Google 地圖商家資訊"
 };
-const consultationExample = {ja:/各院の祝日の受付時間/, en:/holiday hours for each clinic/, 'zh-Hans':/各院区的假日接待时间/, 'zh-Hant':/各院所的假日受理時間/};
+const consultationExample = {
+  ja: /「吉祥寺 整体」での自院の順位.*口コミへの返信/,
+  en: /rank for ‘Kichijoji seitai’.*replying to reviews/,
+  'zh-Hans': /吉祥寺 整体.*排名.*回复评价/,
+  'zh-Hant': /吉祥寺 整體.*搜尋排名.*回覆評論/,
+};
 const successText = ['お申し込みを受け付けました。','Your application has been received.','已收到您的申請。','已收到您的申请。'];
 const sampleText = ['模擬送信が完了しました。','Simulated submission complete.','模擬送出已完成。','模拟提交已完成。'];
 const types = {'.html': 'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.jpeg':'image/jpeg','.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png','.woff2':'font/woff2','.ico':'image/x-icon','.json':'application/json'};
