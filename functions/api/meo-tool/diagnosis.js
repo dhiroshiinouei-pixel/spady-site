@@ -1,6 +1,8 @@
 // Only a dedicated Spady-owned Google Sheet. Never send to HQ or advertising systems.
-const MAX = 4096;
-const FIELDS = new Map([['store',120],['name',100],['email',200],['phone',32],['consent',3],['website',80],['outreach_ref',27],['request_key',36]]);
+const MAX = 16384;
+const FIELDS = new Map([['store',120],['name',100],['last_name',49],['first_name',49],['consultation',1000],['location',100],['store_count',20],['email',200],['phone',32],['consent',3],['website',80],['outreach_ref',27],['request_key',36]]);
+const DETAILS = ['last_name','first_name','consultation','location','store_count'];
+const STORE_COUNTS = new Set(['','1店舗','2店舗','3〜5店舗','6〜10店舗','11店舗以上']);
 const REF = /^sp_[A-Za-z0-9_-]{24}$/;
 const WEBAPP = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
 const KEY = /^[0-9a-f]{64}$/;
@@ -60,8 +62,14 @@ export async function onRequestPost({request, env}) {
   const data = Object.create(null);
   for (const [key, value] of form) {
     if (!FIELDS.has(key) || Object.hasOwn(data,key) || typeof value !== 'string' ||
-        value.length > FIELDS.get(key) || /[\x00-\x1f\x7f]/.test(value)) return reply(400);
-    data[key] = value.trim();
+        value.length > FIELDS.get(key) || (key === 'consultation' ? /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/ : /[\x00-\x1f\x7f]/).test(value)) return reply(400);
+    data[key] = (key === 'consultation' ? value.replace(/\r\n?/g, '\n') : value).trim();
+  }
+  const extended = DETAILS.some(k => Object.hasOwn(data,k));
+  if (extended) {
+    if (Object.hasOwn(data,'name') || !data.last_name || !data.first_name || !data.consultation ||
+        !STORE_COUNTS.has(data.store_count || '')) return reply(400);
+    data.name = data.last_name + ' ' + data.first_name;
   }
   const digits = (data.phone || '').replace(/[^0-9]/g,'');
   if (!data.store || !data.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email || '') ||
@@ -69,7 +77,8 @@ export async function onRequestPost({request, env}) {
       data.consent !== 'yes' || data.website || !UUID.test(data.request_key || '') ||
       (data.outreach_ref && !REF.test(data.outreach_ref))) return reply(400);
   return storeReceipt(env,{store:data.store,name:data.name,email:data.email,phone:data.phone,consent:'yes',
-    ref:data.outreach_ref||'',request_key:data.request_key});
+    ref:data.outreach_ref||'',request_key:data.request_key,
+    ...(extended ? Object.fromEntries(DETAILS.map(k => [k,data[k] || ''])) : {})});
 }
 async function storeReceipt(env,data,diagnostic=false) {
   const payload=JSON.stringify(data);

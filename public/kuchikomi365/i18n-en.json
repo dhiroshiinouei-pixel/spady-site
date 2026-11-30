@@ -297,5 +297,20 @@
  "送信前に申込情報の取り扱いをご確認ください。": "Please review how we handle application information before submitting.",
   "フォーム受付の準備中です。無料診断をご希望の方は、Spadyへお問い合わせください。": "The application form is being prepared. To request a free assessment, please contact Spady.",
   "Spadyにメールで相談する": "Email Spady",
-  "お申し込み後、口コミ365本部から日程調整のご連絡があります。": "The Kuchikomi365 team will contact you to arrange a time after you apply."
+  "お申し込み後、口コミ365本部から日程調整のご連絡があります。": "The Kuchikomi365 team will contact you to arrange a time after you apply.",
+  "会社名・店舗名（必須）": "Company or store name (required)",
+  "個人事業主の方は店舗・施設名をご入力ください。": "If you are a sole proprietor, enter your store or facility name.",
+  "姓（必須）": "Family name (required)",
+  "名（必須）": "Given name (required)",
+  "ご相談内容（必須）": "What would you like to discuss? (required)",
+  "例：Googleマップでの見え方や、口コミへの返信について相談したい": "For example: how my business appears on Google Maps or how to reply to reviews",
+  "店舗所在地（任意）": "Business location (optional)",
+  "都道府県、海外の場合は国・地域": "Japanese prefecture, or country/region if outside Japan",
+  "店舗数（任意）": "Number of locations (optional)",
+  "選択してください": "Select an option",
+  "1店舗": "1 location",
+  "2店舗": "2 locations",
+  "3〜5店舗": "3–5 locations",
+  "6〜10店舗": "6–10 locations",
+  "11店舗以上": "11 or more locations"
 }

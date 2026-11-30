@@ -49,8 +49,8 @@ test('Apps Script rejects fake signatures; stores literal input and deduplicates
   const rows=[];
   const script=readFileSync(new URL('../docs/k365-diagnosis-sheets.gs',import.meta.url),'utf8');
   const tab={getLastRow:()=>1+rows.length,getRange:(row,col)=>(
-    row===1?{getValues:()=>[ctx.headers]}:col===12?{
-      createTextFinder:v=>({matchEntireCell:()=>({findNext:()=>rows.some(a=>a[11]===v)?{getRow:()=>2}:null})})
+    row===1?{getValues:()=>[col===18?ctx.extraHeaders:ctx.headers]}:col===18?{getValues:()=>[Array.from({length:5},(_,i)=>String(rows[row-2][17+i]??'').replace(/^'/,''))]}:col===12?{
+      createTextFinder:v=>({matchEntireCell:()=>({findNext:()=>{const i=rows.findIndex(a=>a[11]===v);return i>=0?{getRow:()=>i+2}:null}})})
     }:{getValues:()=>[rows[row-2].slice(1,8).map(v=>String(v).replace(/^'/,''))]}
   ),appendRow:r=>rows.push(r)};
   const ctx=vm.createContext({
@@ -60,7 +60,7 @@ test('Apps Script rejects fake signatures; stores literal input and deduplicates
     LockService:{getScriptLock:()=>({tryLock:()=>true,releaseLock(){}})},
     SpreadsheetApp:{openById:()=>({getSheetByName:()=>tab}),flush(){}},
   });
-  vm.runInContext(script+'\nthis.headers=K365_HEADERS;this.receive=doPost;',ctx);
+  vm.runInContext(script+'\nthis.headers=K365_HEADERS;this.extraHeaders=K365_EXTRA_HEADERS;this.receive=doPost;',ctx);
   const submit=(over={},valid=true)=>{
     const payload=JSON.stringify({...data,ref:'',...over}),timestamp=String(Date.now());
     const digest=valid?createHmac('sha256',env.K365_SHEETS_SECRET).update(timestamp+'.'+payload).digest('hex'):'0'.repeat(64);
@@ -75,6 +75,15 @@ test('Apps Script rejects fake signatures; stores literal input and deduplicates
   assert.equal(submit().ok,true);
   assert.equal(submit({store:'different'}).ok,false);
   assert.equal(rows.length,1);
+  const more={name:'姓 名',last_name:'姓',first_name:'名',consultation:'=1+1\n複数行',location:'北海道',store_count:'2店舗',
+    request_key:'00000000-0000-4000-8000-000000000003'};
+  assert.equal(submit({...more,consultation:''}).ok,false);
+  assert.equal(submit(more).ok,true);
+  assert.deepEqual(Array.from(rows[1].slice(17)),["'姓","'名","'=1+1\n複数行","'北海道","'2店舗"]);
+  assert.equal(submit(more).ok,true);
+  assert.equal(submit({...more,consultation:'changed'}).ok,false);
+  assert.equal(rows.length,2);
+
 });
 test('Published route keeps requested phone, consent, prominent fallback and no HubSpot',()=>{
   const html=readFileSync(new URL('../public/meo-tool/index.html',import.meta.url),'utf8');
@@ -162,4 +171,27 @@ test('a paused deployment runs only an authenticated fixed-payload receipt check
   const checked=await onRequestPost({request:new Request(url,{method:'POST',headers:probeHeaders}),env:paused});
   assert.deepEqual(await checked.json(),{ok:false,stage:'receipt_fetch'});
   assert.equal(calls,2);
+});
+
+test('new form accepts split names, required multiline consultation and optional store details',async t=>{
+  const next={...data,last_name:'井上',first_name:'太郎',consultation:'口コミの整理\n返信も相談したい',location:'北海道',store_count:'3〜5店舗'};
+  delete next.name;
+  const payloads=[];
+  t.mock.method(globalThis,'fetch',async (_target,options)=>{
+    payloads.push(JSON.parse(JSON.parse(options.body).payload));
+    return Response.json({ok:true,id:resultId,request_key:key});
+  });
+  const html=readFileSync(new URL('../public/meo-tool/index.html',import.meta.url),'utf8');
+  for(const field of ['last_name','first_name','consultation']) assert.match(html,new RegExp('name="'+field+'"[^>]+required'));
+  assert.match(html,/<select name="store_count"/);
+  for(const invalid of [{consultation:'  '},{first_name:''},{store_count:'unlisted'},{location:'複数\n行'}]) {
+    assert.equal((await onRequestPost({request:req({...next,...invalid}),env})).status,400);
+  }
+  assert.equal(payloads.length,0);
+  assert.equal((await onRequestPost({request:req(next),env})).status,200);
+  assert.equal(payloads[0].name,'井上 太郎');
+  assert.equal(payloads[0].consultation,next.consultation);
+  assert.equal(payloads[0].location,'北海道');
+  assert.equal(payloads[0].store_count,'3〜5店舗');
+  assert.equal((await onRequestPost({request:req({...next,location:'',store_count:''}),env})).status,200);
 });

@@ -13,6 +13,7 @@
   <meta property="og:description" content="Googleマップの掲載情報や口コミ対応、何から整える？ まずは無料診断について口コミ365本部にご相談ください。">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="/kuchikomi365/design.css">
+  <link rel="stylesheet" href="./form-fields.css">
   <script defer src="/kuchikomi365/language.js"></script>
   <script defer src="./form.js"></script>
   <script defer src="/kuchikomi365/story.js"></script>
@@ -319,11 +320,24 @@
         <div id="formUnavailable" class="status application-result"><p>フォーム受付の準備中です。無料診断をご希望の方は、Spadyへお問い合わせください。</p><p><a class="button" href="mailto:info@spady.net?subject=%E5%8F%A3%E3%82%B3%E3%83%9F365%E3%81%AE%E7%84%A1%E6%96%99%E8%A8%BA%E6%96%AD">Spadyにメールで相談する</a></p></div>
         <form id="diagnosisForm" class="diagnosis-form" data-mode="live" action="/api/meo-tool/diagnosis" enctype="multipart/form-data" hidden method="post">
 
-          <label><span>店舗・施設名（必須）</span><input name="store" maxlength="120" autocomplete="organization" required></label>
-          <label><span>ご担当者名（必須）</span><input name="name" maxlength="100" autocomplete="name" required></label>
+          <label><span>会社名・店舗名（必須）</span><small>個人事業主の方は店舗・施設名をご入力ください。</small><input name="store" maxlength="120" autocomplete="organization" required></label>
+          <div class="diagnosis-names">
+            <label><span>姓（必須）</span><input name="last_name" maxlength="49" autocomplete="family-name" required></label>
+            <label><span>名（必須）</span><input name="first_name" maxlength="49" autocomplete="given-name" required></label>
+          </div>
           <div class="diagnosis-contact">
             <label><span>メールアドレス（必須）</span><input name="email" type="email" maxlength="200" autocomplete="email" required></label>
             <label><span>電話番号（必須）</span><input name="phone" type="tel" maxlength="32" autocomplete="tel" required></label>
+          </div>
+          <label><span>ご相談内容（必須）</span><small>例：Googleマップでの見え方や、口コミへの返信について相談したい</small><textarea name="consultation" rows="3" maxlength="1000" required></textarea></label>
+          <div class="diagnosis-contact">
+            <label><span>店舗所在地（任意）</span><small>都道府県、海外の場合は国・地域</small><input name="location" maxlength="100"></label>
+            <label><span>店舗数（任意）</span><select name="store_count">
+              <option value="">選択してください</option>
+              <option value="1店舗">1店舗</option><option value="2店舗">2店舗</option>
+              <option value="3〜5店舗">3〜5店舗</option><option value="6〜10店舗">6〜10店舗</option>
+              <option value="11店舗以上">11店舗以上</option>
+            </select></label>
           </div>
           <div hidden><label>Website<input name="website" autocomplete="off" tabindex="-1"></label></div>
           <div class="diagnosis-sharing">

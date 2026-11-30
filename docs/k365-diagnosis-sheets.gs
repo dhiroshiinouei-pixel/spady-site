@@ -1,6 +1,9 @@
 // Deploy as the workbook owner. No editor or link access to the workbook is required for applicants.
 const K365_TAB = '診断申込';
 const K365_HEADERS = ['受付日時（JST）','紹介ID','店舗・施設名','ご担当者名','メールアドレス','電話番号','本部共有の同意','送付識別ID','状況','本部への共有日','メモ','受付キー','LINE通知','通知試行回数','最終試行日時','LINE用紹介文','自動通知期限'];
+const K365_DETAILS = {last_name:49,first_name:49,consultation:1000,location:100,store_count:20};
+const K365_EXTRA_HEADERS = ['姓','名','ご相談内容','店舗所在地（都道府県・地域）','店舗数'];
+const K365_STORE_COUNTS = ['','1店舗','2店舗','3〜5店舗','6〜10店舗','11店舗以上'];
 const K365_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 function k365Json(body) {
   return ContentService.createTextOutput(JSON.stringify(body)).setMimeType(ContentService.MimeType.JSON);
@@ -17,7 +20,7 @@ function k365CopyText(id, store, phone) {
 function doPost(event) {
   try {
     const raw = event && event.postData && event.postData.contents;
-    if (!raw || raw.length > 6000) return k365Json({ok:false});
+    if (!raw || raw.length > 16000) return k365Json({ok:false});
     const envelope = JSON.parse(raw);
     const props = PropertiesService.getScriptProperties();
     const secret = props.getProperty('K365_SHEETS_SECRET');
@@ -32,27 +35,37 @@ function doPost(event) {
     if (diff) return k365Json({ok:false});
     const d = JSON.parse(envelope.payload);
     const limits = {store:120,name:100,email:200,phone:32,ref:27,request_key:36,consent:3};
+    const extended = Object.keys(K365_DETAILS).some(k => Object.prototype.hasOwnProperty.call(d,k));
+    if (extended) Object.assign(limits,K365_DETAILS);
     if (Object.keys(d).length !== Object.keys(limits).length ||
-        Object.keys(limits).some(k => typeof d[k] !== 'string' || d[k].length > limits[k] || /[\x00-\x1f\x7f]/.test(d[k])) ||
+        Object.keys(limits).some(k => typeof d[k] !== 'string' || d[k].length > limits[k] || (k === 'consultation' ? /[\x00-\x08\x0b-\x1f\x7f]/ : /[\x00-\x1f\x7f]/).test(d[k])) ||
         !d.store.trim() || !d.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) ||
         !/^[0-9+()\-\s]{6,32}$/.test(d.phone) || !/^\d{6,15}$/.test(d.phone.replace(/[^0-9]/g,'')) ||
         d.consent !== 'yes' || !K365_UUID.test(d.request_key) || (d.ref && !/^sp_[A-Za-z0-9_-]{24}$/.test(d.ref))) return k365Json({ok:false});
+    if (extended && (!d.last_name.trim() || !d.first_name.trim() || !d.consultation.trim() ||
+        d.name !== d.last_name + ' ' + d.first_name || !K365_STORE_COUNTS.includes(d.store_count))) return k365Json({ok:false});
+    const detailValues = extended ? Object.keys(K365_DETAILS).map(k => d[k]) : K365_EXTRA_HEADERS.map(()=>'');
     const lock = LockService.getScriptLock();
     if (!lock.tryLock(5000)) return k365Json({ok:false});
     try {
       const tab = SpreadsheetApp.openById(id).getSheetByName(K365_TAB);
       if (!tab || JSON.stringify(tab.getRange(1,1,1,K365_HEADERS.length).getValues()[0]) !== JSON.stringify(K365_HEADERS)) return k365Json({ok:false});
+      const extraStart = K365_HEADERS.length + 1;
+      if (extended && JSON.stringify(tab.getRange(1,extraStart,1,K365_EXTRA_HEADERS.length).getValues()[0]) !== JSON.stringify(K365_EXTRA_HEADERS)) return k365Json({ok:false});
       const last = tab.getLastRow();
       const old = last > 1 && tab.getRange(2,12,last-1,1).createTextFinder(d.request_key).matchEntireCell(true).findNext();
       if (old) {
         const prev = tab.getRange(old.getRow(),2,1,7).getValues()[0];
         const expectedValues = [d.store,d.name,d.email,d.phone,'同意済み',d.ref];
         if (prev.slice(1).some((v,i) => String(v) !== expectedValues[i])) return k365Json({ok:false});
+        const extra = tab.getRange(old.getRow(),extraStart,1,K365_EXTRA_HEADERS.length).getValues()[0];
+        if (extra.some((v,i) => String(v) !== detailValues[i])) return k365Json({ok:false});
         return k365Json({ok:true,id:prev[0],request_key:d.request_key});
       }
       const refId = 'SP-' + Utilities.getUuid();
       tab.appendRow([Utilities.formatDate(new Date(),'Asia/Tokyo','yyyy-MM-dd HH:mm:ss'),refId,k365SafeText(d.store),
-        k365SafeText(d.name),k365SafeText(d.email),k365SafeText(d.phone),'同意済み',d.ref,'新規','','',d.request_key,'待機',0,'',k365CopyText(refId,d.store,d.phone),Date.now()+20*60*60*1000]);
+        k365SafeText(d.name),k365SafeText(d.email),k365SafeText(d.phone),'同意済み',d.ref,'新規','','',d.request_key,'待機',0,'',k365CopyText(refId,d.store,d.phone),Date.now()+20*60*60*1000,
+        ...(extended ? detailValues.map(v => v ? k365SafeText(v) : '') : [])]);
       SpreadsheetApp.flush();
       return k365Json({ok:true,id:refId,request_key:d.request_key});
     } finally { lock.releaseLock(); }
