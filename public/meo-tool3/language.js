@@ -3,6 +3,27 @@
 
   // English, Simplified Chinese and Traditional Chinese. Japanese comes from the HTML.
   const translations = {
+    "ホテル・旅館の支配人・運営責任者へ": ["For hotel and ryokan owners and managers", "面向酒店与日式旅馆的经营者和运营负责人", "給飯店與日式旅館的經營者和營運主管"],
+    "フロントが忙しくても、": ["Even when the front desk is busy,", "即使前台忙碌，", "即使櫃檯忙碌，"],
+    "地図と口コミを整える。": ["keep your Maps listing and replies up to date.", "也能持续维护地图信息与评价。", "也能持續維護地圖資訊與評論。"],
+    "外国語の口コミ返信をAIで支援。入口やチェックインなど、到着前に知りたい情報も見直せます。": ["Use AI to assist with replies to reviews in other languages, and review information guests need before arrival, from the entrance to check-in.", "借助 AI 处理外语评价回复，并检查旅客抵达前所需的入口、入住等信息。", "用 AI 協助回覆外語評論，並檢視旅客抵達前所需的入口、入住等資訊。"],
+    "本部が公表した数値です。口コミは導入後4か月間の増加数、順位は「山梨 サウナ」の検索結果です。予約件数・売上を示す数字ではありません（2026年11月30日確認）。": ["Figures published by Kuchikomi365: new reviews in the first four months and the ranking for “山梨 サウナ” (Yamanashi sauna). These are not booking or revenue figures. Checked November 30, 2026.", "数据由口コミ365总部公布：上线后四个月的新增评价数，以及“山梨 サウナ”（山梨桑拿）的搜索排名。不代表预订量或营业额。查阅日期：2026年11月30日。", "資料由口コミ365總部公布：導入後四個月的新增評論數，以及「山梨 サウナ」（山梨三溫暖）的搜尋排名。不代表訂房量或營收。查閱日期：2026年11月30日。"],
+    "お申し込みとオンライン診断は無料です。導入をご希望の場合は、施設数に応じた料金と契約条件を本部担当者にご確認ください。": ["Requesting and attending the online assessment is free. If you wish to subscribe, confirm pricing for your property count and contract terms with Kuchikomi365.", "申请与线上诊断免费。如希望开通，请向口コミ365总部确认按设施数量计算的费用及合同条件。", "申請與線上診斷免費。如希望導入，請向口コミ365總部確認各據點費用及合約條件。"],
+    "料金とサポート": ["Pricing and support", "费用与支持", "費用與支援"],
+    "宿の運用を、誰がどこまで担当する？": ["Who does what day to day?", "日常运营由谁负责？", "日常營運由誰負責？"],
+    "Spadyが主にご紹介する有料プラン": ["Paid plan typically introduced by Spady", "Spady 主要介绍的付费方案", "Spady 主要介紹的付費方案"],
+    "月額33,000円（税込）": ["¥33,000/month (tax included)", "每月33,000日元（含税）", "每月33,000日圓（含稅）"],
+    "最低利用期間：3か月": ["Minimum term: 3 months", "最短使用期：3个月", "最短使用期：3個月"],
+    "初期費用の有無、対象施設数、追加費用は無料診断時に本部へご確認ください。": ["Ask Kuchikomi365 about any setup fee, number of properties covered and additional charges during the free assessment.", "请在免费诊断时向总部确认是否有初始费用、包含的设施数与额外费用。", "請在線上免費診斷時向總部確認是否有開辦費、涵蓋的設施數與額外費用。"],
+    "申込み・オンライン診断は無料。申込時に契約・支払いはありません。": ["The request and online assessment are free. No contract or payment is required when you apply.", "申请和线上诊断免费。提交申请时不签约、不付款。", "申請與線上診斷免費。送出申請時不簽約、不付款。"],
+    "本部が支援すること": ["Kuchikomi365 support", "总部提供的支持", "總部提供的支援"],
+    "イエロ株式会社が、宿泊客向けアンケートやAI返信の初期設定を支援します。オンライン無料診断では、Googleマップでの見え方を一緒に確認し、改善の優先順位を相談できます。": ["Yello Inc. supports the initial setup of the guest survey and AI reply settings. In the free online assessment, its team reviews your Google Maps listing with you and discusses what to improve first.", "Yello 株式会社协助设置住客问卷和 AI 回复。其团队会在线上免费诊断中与您查看 Google 地图信息，并讨论优先改善事项。", "Yello 株式會社協助設定住客問卷與 AI 回覆。團隊會在線上免費診斷中與您檢視 Google 地圖資訊，討論優先改善項目。"],
+    "AIが支援すること": ["What AI helps with", "AI 协助的事项", "AI 協助的事項"],
+    "AIが口コミ返信や最新情報の投稿を定期的に支援します。本部の担当者がすべての返信・投稿を代筆するサービスではありません。自動公開や確認の設定は導入前にご確認ください。": ["AI regularly assists with review replies and updates. This is not a service in which a person writes every reply and update for you. Confirm review and automatic publishing settings before subscribing.", "AI 定期协助回复评价和发布最新信息，并非由总部人员代写所有内容。开通前请确认人工核对与自动发布的设置。", "AI 定期協助回覆評論與發布最新資訊，並非由總部人員代寫所有內容。導入前請確認人工核對與自動發布的設定。"],
+    "施設側で行うこと": ["What your property handles", "住宿设施负责的事项", "旅宿據點負責的事項"],
+    "入口やチェックイン条件の変更、客室写真などは施設側で用意します。複数施設では更新の担当と確認の頻度を決め、施設ごとのばらつきを減らします。返信に事実誤認がないか確認し、管理画面で口コミや順位の変化を見て次の改善に生かします。宿泊予約サイトの口コミ返信・在庫や予約の管理は、この案内の対象外です。": ["Your team prepares accurate entrance and check-in details and room photos. If you run several properties, assign owners and set a review cadence for listing updates. Check replies for errors and use review and ranking trends to guide improvements. This offer does not cover OTA review replies, inventory, or booking management.", "由设施方准备准确的入口、入住规定及客房照片；多家设施可明确更新负责人和检查频率。核对回复内容，并参考评价与排名变化开展改善。本介绍不涵盖在线旅游平台的评价回复、库存或预订管理。", "由旅宿端準備正確的入口、入住規定與客房照片；多個據點可明確指定更新負責人與檢查頻率。核對回覆內容，並參考評論與排名變化著手改善。本介紹不包含訂房平台的評論回覆、房量或訂單管理。"],
+    "ご紹介・申込受付はSpady（井上博史）、無料診断・導入のご相談とサービス提供は口コミ365本部（イエロ株式会社）が担当します。": ["Spady (Hiroshi Inoue) introduces the service and receives your request. Kuchikomi365 (Yello Inc.) handles the free assessment, subscription questions, and service delivery.", "Spady（井上博史）负责介绍与接收申请。免费诊断、开通咨询与服务由口コミ365总部（Yello 株式会社）负责。", "Spady（井上博史）負責介紹與受理申請。免費診斷、導入諮詢與服務由口コミ365總部（Yello 株式會社）負責。"],
+    "料金": ["Pricing", "费用", "費用"],
     "全業種で導入1万店舗を突破（口コミ365本部公表）。": ["Kuchikomi365 reports adoption by over 10,000 business locations across all sectors.", "据口コミ365公布，各行业已有超过1万家门店使用该服务。", "據口コミ365公布，各行業已有超過1萬家據點採用此服務。"],
     "宿の評価をAI分析": ["AI review analysis", "AI 分析住客评价", "AI 分析住客評論"],
     "外国語の口コミにAI返信": ["AI replies across languages", "AI 多语言回复", "AI 多語回覆"],
@@ -72,26 +93,6 @@
       "申请免费诊断",
       "申請免費診斷"
     ],
-    "ホテル・旅館のオーナー様へ": [
-      "For hotel and ryokan owners",
-      "致酒店与日式旅馆业主",
-      "給飯店與日式旅館業主"
-    ],
-    "地図で見つかり、": [
-      "Help guests find you on Maps",
-      "让旅客在地图上找到您，",
-      "讓旅客在地圖上找到您，"
-    ],
-    "口コミで選ばれる宿へ。": [
-      "and choose you from your reviews.",
-      "从住客评价中选择您。",
-      "從住客評論中選擇您。"
-    ],
-    "宿泊予約と売上を伸ばすための、AI搭載型MEOシステム。": [
-      "AI tools for Google Maps to help grow bookings and revenue.",
-      "用 AI 优化 Google 地图推广，争取更多预订，提升营收。",
-      "用 AI 經營 Google 地圖，爭取更多訂房、提升營收。"
-    ],
     "宿のGoogleマップを無料診断": [
       "Get my free Maps assessment",
       "免费诊断我的地图信息",
@@ -146,11 +147,6 @@
       "Where the figures come from",
       "数据来源及统计范围",
       "數據來源與統計範圍"
-    ],
-    "口コミ365公式サイト「導入事例」の「郷音 -G.O.A.T.- 山梨 グランピング＆サウナ by ReZARD」掲載値（2026年11月30日確認）。口コミは導入から4か月間の増加数、順位は「山梨 サウナ」で検索した際の本部公表値です。": [
-      "The figures are from Kuchikomi365’s published case study on G.O.A.T. Glamping & Sauna by ReZARD in Yamanashi, checked on November 30, 2026. The review count is the increase during the first four months. The rank is the position reported by Kuchikomi365 for the Japanese search term meaning “Yamanashi sauna”.",
-      "数据取自口コミ365官网公布的山梨县郷音 -G.O.A.T.- ReZARD 豪华露营与桑拿案例，核对日期为2026年11月30日。评价数为开始使用服务后四个月内的增量，排名为团队公布的日文关键词“山梨 桑拿”的搜索结果。",
-      "數據取自口コミ365官網公布的山梨縣郷音 -G.O.A.T.- ReZARD 豪華露營與三溫暖案例，核對日期為2026年11月30日。評論數為採用服務後四個月內的增量，排名為團隊公布的日文關鍵字「山梨 三溫暖」的搜尋結果。"
     ],
     "予約前に見られる情報": [
       "What guests check before booking",
@@ -312,10 +308,10 @@
       "诊断前需要准备什么？",
       "診斷前需要準備什麼？"
     ],
-    "施設名と気になっている点をフォームにご記入ください。「夜に入口が分かりにくいと言われた」など、宿泊客から実際に聞いたひと言でも相談できます。": [
-      "Enter your property name and the issue you want to discuss. A guest’s comment, such as “We struggled to find the entrance at night”, is enough to start the conversation.",
-      "请在表单中填写旅馆名称和想咨询的问题。住客实际说过的一句话，例如“晚上入口不太好找”，也可以作为咨询的起点。",
-      "請在表單中填寫旅宿名稱和想諮詢的問題。旅客實際說過的一句話，例如「晚上不太容易找到入口」，也可以作為討論的起點。"
+    "施設名を入力し、相談したいことをお選びください。「夜に入口が分かりにくいと言われた」など、宿泊客から実際に聞いたひと言でも相談できます。": [
+      "Enter your property name and choose a topic. You may add a note such as “Guests struggle to find the entrance at night.”",
+      "请填写住宿设施名称并选择咨询主题。可补充住客反馈，例如“晚上入口不太好找”。",
+      "請填寫旅宿名稱並選擇諮詢主題。可補充旅客回饋，例如「晚上不太容易找到入口」。"
     ],
     "申し込むと、すぐに結果が届きますか？": [
       "When will the assessment take place?",
@@ -332,20 +328,15 @@
       "咨询和使用服务如何收费？",
       "諮詢和使用服務如何收費？"
     ],
-    "お申し込みとオンライン診断は無料です。導入をご希望の場合は、施設数やサポート内容に応じて、本部担当者が費用と契約条件をご案内します。": [
-      "The application and online assessment are free. If you want to use the service, the team will explain the fees and terms based on your number of properties and the support you need.",
-      "申请和在线诊断均免费。如有意使用服务，团队会根据住宿设施数量及所需支持，说明费用与合同条件。",
-      "申請與線上診斷均免費。如有意採用服務，團隊會依據旅宿數量和所需支援，說明費用與合約條件。"
-    ],
     "複数の施設をまとめて相談できますか？": [
       "Can we discuss several properties at once?",
       "可以同时咨询多家住宿设施吗？",
       "可以一次諮詢多間旅宿嗎？"
     ],
-    "申込欄で運営施設数を選び、ご相談内容に対象施設をご記入ください。ご希望に合わせて、本部担当者が診断の進め方をご案内します。": [
-      "Select how many properties you operate and list the ones you want to discuss in the form. The team will explain how the assessment can cover your needs.",
-      "请选择经营的住宿设施数量，并在咨询内容中列出希望诊断的设施。团队会根据您的需求说明如何进行诊断。",
-      "請選擇經營的旅宿數量，並在諮詢內容中列出希望診斷的旅宿。團隊會依您的需求說明診斷的進行方式。"
+    "申込欄で運営施設数を選び、対象施設は任意の補足欄にご記入いただけます。ご希望に合わせて、本部担当者が診断の進め方をご案内します。": [
+      "Select how many properties you operate. You can list the ones you want to discuss in the optional details field. The team will explain how the assessment can cover your needs.",
+      "请选择经营的住宿设施数量，可在补充说明栏列出希望诊断的设施。团队会根据您的需求说明如何进行诊断。",
+      "請選擇經營的旅宿數量，可在補充說明欄列出希望診斷的旅宿。團隊會依您的需求說明診斷的進行方式。"
     ],
     "写真について": [
       "Photo credits",

@@ -254,3 +254,22 @@ footer { background: #fff8eb; padding-block: 30px; }
   .brand-name { font-size: 1.22rem; }
   .mast-cta { padding-inline: .85em; }
 }
+
+/* Keep business decisions legible without changing the salon visual system. */
+.salon-operations, .salon-plan { padding-block: clamp(2.75rem, 7vw, 5.5rem); }
+.salon-operations { background: #fff8eb; }
+.salon-operations h2, .salon-plan h2 { max-width: 27ch; }
+.operation-grid, .plan-layout { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(1rem, 3vw, 2rem); }
+.operation-grid { margin-top: 1.5rem; }
+.operation-card, .plan-summary { border: 1px solid #eadcc7; border-radius: 1rem; padding: clamp(1.1rem, 3vw, 2rem); background: #fff; }
+.operation-card h3, .plan-roles h3 { margin-bottom: .45rem; font-size: 1.12rem; }
+.salon-plan { background: #fff2db; }
+.plan-roles { display: grid; align-content: center; gap: .95rem; }
+.plan-roles > div { padding: 0 0 .95rem; border-bottom: 1px solid #e1d1b9; }
+.plan-roles > div:last-child { border: 0; padding-bottom: 0; }
+.plan-name { margin-top: 1.1rem; font-weight: 720; }
+.plan-price { color: var(--navy); font-size: clamp(1.25rem, 3vw, 1.9rem); font-weight: 850; line-height: 1.35; margin-block: .3rem; }
+.plan-term { color: var(--ink); font-weight: 720; }
+.plan-cost { margin-block: .65rem 1rem; }
+@media (max-width: 760px) { .operation-grid, .plan-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 440px) { .footer-links { flex-wrap: wrap; } }

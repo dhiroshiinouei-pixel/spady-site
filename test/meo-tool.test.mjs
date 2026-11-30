@@ -53,7 +53,7 @@ test('Apps Script rejects fake signatures; stores literal input and deduplicates
   const rows=[], numbers=new Map();
   const script=readFileSync(new URL('../docs/k365-diagnosis-sheets.gs',import.meta.url),'utf8');
   const tab={getLastRow:()=>1+rows.length,getRange:(row,col,height,width)=>(
-    row===2&&col===2&&width===1?{getValues:()=>rows.slice(0,height).map(r=>[r[1]])}:row===1?{getValues:()=>[col===18?ctx.extraHeaders:ctx.headers]}:col===18?{getValues:()=>[Array.from({length:5},(_,i)=>String(rows[row-2][17+i]??'').replace(/^'/,''))]}:col===12?{
+    row===2&&col===2&&width===1?{getValues:()=>rows.slice(0,height).map(r=>[r[1]])}:row===1?{getValues:()=>[col===23?ctx.sourceHeaders:col===18?ctx.extraHeaders:ctx.headers]}:col===23?{getValues:()=>[rows[row-2].slice(22,24)]}:col===18?{getValues:()=>[Array.from({length:5},(_,i)=>String(rows[row-2][17+i]??'').replace(/^'/,''))]}:col===12?{
       createTextFinder:v=>({matchEntireCell:()=>({findNext:()=>{const i=rows.findIndex(a=>a[11]===v);return i>=0?{getRow:()=>i+2}:null}})})
     }:{getValues:()=>[rows[row-2].slice(1,8).map(v=>String(v).replace(/^'/,''))]}
   ),appendRow:r=>rows.push(r)};
@@ -64,7 +64,7 @@ test('Apps Script rejects fake signatures; stores literal input and deduplicates
     LockService:{getScriptLock:()=>({tryLock:()=>true,releaseLock(){}})},
     SpreadsheetApp:{openById:()=>({getSheetByName:()=>tab}),flush(){}},
   });
-  vm.runInContext(script+'\nthis.headers=K365_HEADERS;this.extraHeaders=K365_EXTRA_HEADERS;this.receive=doPost;',ctx);
+  vm.runInContext(script+'\nthis.headers=K365_HEADERS;this.extraHeaders=K365_EXTRA_HEADERS;this.sourceHeaders=["申込LP","流入区分"];this.receive=doPost;',ctx);
   const submit=(over={},valid=true)=>{
     const payload=JSON.stringify({...data,ref:'',...over}),timestamp=String(Date.now());
     const digest=valid?createHmac('sha256',env.K365_SHEETS_SECRET).update(timestamp+'.'+payload).digest('hex'):'0'.repeat(64);
@@ -95,6 +95,11 @@ test('Apps Script rejects fake signatures; stores literal input and deduplicates
   rows.push([null,'SP-050']);
   const fourth={...more,request_key:'00000000-0000-4000-8000-000000000005'};
   assert.equal(submit(fourth).id,'SP-051');
+  const fifth={...more,request_key:'00000000-0000-4000-8000-000000000006',lp_source:'lodging',lead_channel:'meta_ads'};
+  assert.equal(submit(fifth).id,'SP-052');
+  assert.deepEqual(Array.from(rows.at(-1).slice(22,24)),['lodging','meta_ads']);
+  assert.equal(submit(fifth).id,'SP-052');
+  assert.equal(submit({...fifth,lead_channel:'email'}).ok,false);
 });
 test('Published route keeps requested phone, consent, prominent fallback and no HubSpot',()=>{
   const html=readFileSync(new URL('../public/meo-tool/index.html',import.meta.url),'utf8');
@@ -264,4 +269,21 @@ test('LINE pairing saves a confirmed profile only once and does not turn on noti
   assert.equal(props.get('K365_LINE_OWNER_USER_ID'),id);
   assert.equal(props.has('K365_LINE_ENABLED'),false);
   assert.equal(props.has('K365_LINE_PAIRING_UNTIL'),false);
+});
+
+test('source metadata is allowlisted and forwarded only after the private sheet rollout is enabled',async t=>{
+  const seen=[];
+  t.mock.method(globalThis,'fetch',async (_url,options)=>{
+    seen.push(JSON.parse(JSON.parse(options.body).payload));
+    return Response.json({ok:true,id:resultId,request_key:key});
+  });
+  const src={...data,lp_source:'salon',lead_channel:'email'};
+  const enabled={...env,K365_SHEETS_ATTRIBUTION:'true'};
+  assert.equal((await onRequestPost({request:req(src),env})).status,200);
+  assert.equal(seen.at(-1).lp_source,undefined);
+  assert.equal((await onRequestPost({request:req(src),env:enabled})).status,200);
+  assert.equal(seen.at(-1).lp_source,'salon');
+  assert.equal(seen.at(-1).lead_channel,'email');
+  assert.equal((await onRequestPost({request:req({...src,lead_channel:'private@example.invalid'}),env:enabled})).status,400);
+  assert.equal(seen.length,2);
 });
