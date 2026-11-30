@@ -5,18 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="canonical" href="https://spady.net/meo-tool2/">
   <meta property="og:url" content="https://spady.net/meo-tool2/">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#f7930e">
-  <title>Googleマップの無料診断を相談｜口コミ365｜Spady紹介</title>
-  <meta name="description" content="GoogleマップやAI検索で店舗・施設の情報を届けたい事業者へ。口コミや掲載情報の無料診断について、口コミ365本部にオンラインで相談できます。紹介：Spady（井上博史）。">
-  <meta property="og:title" content="Googleマップの無料診断を相談｜口コミ365｜Spady紹介">
-  <meta property="og:description" content="Googleマップの掲載情報や口コミ対応、何から整える？ まずは無料診断について口コミ365本部にご相談ください。">
+  <title>訪日客を迎える飲食店のGoogleマップ無料診断｜口コミ365・Spady</title>
+  <meta name="description" content="海外からのお客様を迎える飲食店向けに、英語の地図検索の事例と多言語アンケート、口コミ返信を紹介。自店のメニューや営業時間の見え方を口コミ365本部に無料で相談できます。">
+  <meta property="og:title" content="訪日客を迎える飲食店のGoogleマップ無料診断｜口コミ365・Spady">
+  <meta property="og:description" content="英語の検索で、あなたのお店はどう見える？ 渋谷の飲食店の公開事例とともに、料理写真・店舗情報・外国語の口コミを見直すポイントを紹介します。">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="./editorial.css">
   <link rel="stylesheet" href="./product-demo.css">
   <link rel="stylesheet" href="./form-fields.css">
+  <script defer src="./hero-motion.js"></script>
   <script defer src="./language.js"></script>
-  <script defer src="./form.js"></script>
+  <script defer src="/meo-tool/form.js?v=k365-path-1"></script>
 </head>
 <body>
 
@@ -35,7 +37,7 @@
       <option value="zh-Hans" lang="zh-Hans">简体中文</option>
     </select>
 
-    <a class="button mast-cta" href="/meo-tool/#reserve" rel="noreferrer" data-cta="header">無料診断を申し込む</a>
+    <a class="button mast-cta" href="#reserve" data-cta="header">無料診断を申し込む</a>
   </div>
 </header>
 
@@ -43,50 +45,41 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="hero-kicker">口コミ365のGoogleマップ集客</p>
-        <h1 id="hero-title"><span class="hero-search-term">「六本木 焼肉」で、</span><span class="hero-question">お店は<em>何番目？</em></span></h1>
-        <p class="hero-intro">焼肉店「Queue 宮」の、導入前と2か月後を見比べてみてください。あなたのお店の掲載情報や口コミ対応も、無料診断で相談できます。</p>
-        <div class="hero-actions"><a class="button" href="/meo-tool/#reserve" rel="noreferrer" id="hero-cta" data-cta="hero">自分のお店を無料診断</a><p class="hero-note">本部担当者とオンラインで相談できます。</p></div>
+        <p class="hero-kicker">訪日客を迎える飲食店の方へ</p>
+        <h1 id="hero-title"><span class="hero-search-term">英語のマップ検索で、</span><span class="hero-question">お店は<em>何番目？</em></span></h1>
+        <p class="hero-intro">「shibuya halal yakiniku」で見つかった、渋谷の飲食店の実例です。あなたのお店のメニューや営業時間の見え方、外国語の口コミへの対応も、無料診断で相談できます。</p>
+        <div class="hero-actions"><a class="button" href="#reserve" id="hero-cta" data-cta="hero">自分のお店を無料診断</a><p class="hero-note">本部担当者とオンラインで相談できます。</p></div>
       </div>
-      <figure class="case-explorer" aria-label="六本木の焼肉店の検索順位と口コミの変化">
+      <figure class="case-explorer" aria-label="渋谷の飲食店の英語検索順位の変化">
         <div class="explorer-stage">
           <div class="explorer-night" aria-hidden="true"></div>
           <div class="explorer-handset" aria-hidden="true">
+            <div class="explorer-back"><i></i><i></i></div>
             <div class="explorer-glass">
               <div class="explorer-status"><span>9:41</span><i></i><b></b></div>
               <div class="explorer-map">
                 <img src="./roppongi-map.png" alt="" width="760" height="362">
-                <div class="explorer-search"><i></i><span>六本木 焼肉</span></div>
+                <div class="explorer-search"><i></i><span>shibuya halal yakiniku</span></div>
                 <div class="explorer-ring"></div><div class="explorer-pin"></div>
-                <div class="explorer-map-name">六本木</div>
+                <div class="explorer-map-name">渋谷</div>
               </div>
               <div class="explorer-sheet">
                 <div class="explorer-handle"></div>
-                <span class="explorer-category">焼肉店</span>
-                <strong>六本木 焼肉 Queue 宮</strong>
+                <span class="explorer-category">焼肉・ラーメン</span>
+                <strong>NARUTO -鳴門-</strong>
                 <div class="explorer-shop"><img src="/kuchikomi365/case-yakiniku.webp" width="512" height="512" alt=""></div>
               </div>
               <div class="explorer-home"></div>
             </div>
           </div>
           <div class="explorer-result">
-            <p class="explorer-shopname">六本木 焼肉 Queue 宮</p>
-            <span class="explorer-metric">検索順位</span>
-            <div class="explorer-after">
-              <strong class="explorer-position"><b>4</b><small>位</small></strong>
-              <p class="explorer-reviews"><span data-i18n-key="review-count-prefix">口コミ </span><strong>+40</strong> 件</p>
-            </div>
-            <div class="explorer-before">
-              <strong class="explorer-position explorer-outside">圏外</strong>
-              <p class="explorer-start">導入時点</p>
+            <p class="explorer-shopname">NARUTO -鳴門-</p>
+            <p class="explorer-history"><span>導入前</span> <strong>20</strong><span data-i18n-key="rank-suffix-20">位</span></p>
+            <div class="explorer-final">
+              <span class="explorer-metric">6か月後の検索順位</span>
+              <strong class="explorer-position"><b>3</b><small data-i18n-key="rank-suffix-3">位</small></strong>
             </div>
           </div>
-        </div>
-        <div class="explorer-controls">
-          <fieldset><legend class="explorer-sr">事例の期間を切り替える</legend>
-            <label><input type="radio" name="map-demo-period" value="before"><span>導入前</span></label>
-            <label><input type="radio" name="map-demo-period" value="after" checked><span>2か月後</span></label>
-          </fieldset>
         </div>
         <figcaption>本部公開事例・画面と写真はイメージ</figcaption>
       </figure>
@@ -97,64 +90,60 @@
 
   <section class="proof-section" id="cases" aria-labelledby="cases-title">
     <div class="wrap">
-      <div class="adoption"><div class="adoption-copy"><span>口コミ365本部の公表実績</span><h2 id="cases-title">導入店舗数</h2></div><p><b>10,000</b><strong>店舗突破</strong></p></div>
-      <h3 class="cases-heading">実際に導入したお店では、どう変わった？</h3>
-      <div class="case-grid"><article class="case-card">
-          <div class="case-photo"><img src="/kuchikomi365/case-glamping.webp" width="512" height="512" loading="lazy" alt="グランピング施設をイメージした、緑に囲まれた木造の宿泊棟"><span>宿泊・観光</span></div>
-          <div class="case-body"><h3>郷音 -G.O.A.T.-</h3><div class="case-period">導入から4か月</div>
-            <dl><div><dt>口コミの増加</dt><dd><b>+82</b><span>件</span></dd></div>
-            <div><dt>山梨 サウナ</dt><dd><small>圏外</small><i aria-hidden="true">→</i><b>1</b><span>位</span></dd></div></dl>
-          </div></article><article class="case-card">
-          <div class="case-photo"><img src="/kuchikomi365/case-yakiniku.webp" width="512" height="512" loading="lazy" alt="焼肉店をイメージした、焼き台のある落ち着いた店内"><span>飲食</span></div>
-          <div class="case-body"><h3>六本木 焼肉 Queue 宮</h3><div class="case-period">導入から2か月</div>
-            <dl><div><dt>口コミの増加</dt><dd><b>+40</b><span>件</span></dd></div>
-            <div><dt>六本木 焼肉</dt><dd><small>圏外</small><i aria-hidden="true">→</i><b>4</b><span>位</span></dd></div></dl>
-          </div></article><article class="case-card">
-          <div class="case-photo"><img src="/kuchikomi365/case-dental.webp" width="512" height="512" loading="lazy" alt="歯科クリニックをイメージした、自然光の入る診察室"><span>医療・歯科</span></div>
-          <div class="case-body"><h3>Mori Dental Clinic</h3><div class="case-period">導入から4か月</div>
-            <dl><div><dt>口コミの増加</dt><dd><b>+41</b><span>件</span></dd></div>
-            <div><dt>表参道 歯科</dt><dd><small>圏外</small><i aria-hidden="true">→</i><b>12</b><span>位</span></dd></div></dl>
-          </div></article></div>
-      <div class="case-source"><p>数値は各店舗の観測期間における個別の事例です。写真はイメージです。</p><a href="https://365kuchikomi.com/lp/#works">口コミ365本部の公開事例を見る</a></div>
+      <div class="adoption"><div class="adoption-copy"><span>口コミ365本部の公表実績・全業種合計</span><h2 id="cases-title">導入店舗数</h2></div><p><b>10,000</b><strong>店舗突破</strong></p></div>
+      <article class="restaurant-case" aria-labelledby="restaurant-case-title">
+        <div class="restaurant-photo"><img src="/kuchikomi365/case-yakiniku.webp" width="512" height="512" loading="lazy" alt="焼肉店の店内イメージ"><span>店内イメージ</span></div>
+        <div class="restaurant-evidence">
+          <p class="section-label">本部公開事例・渋谷の飲食店</p>
+          <h3 id="restaurant-case-title">HALAL WAGYU YAKINIKU RAMEN NARUTO -鳴門-</h3>
+          <p>同じ店でも、旅行者が入力する料理名によって検索順位が変わります。導入前と6か月後の記録です。</p>
+          <table><caption>Googleマップの検索順位</caption><thead><tr><th scope="col">英語の検索キーワード</th><th scope="col">導入前</th><th scope="col">導入6か月後</th></tr></thead><tbody>
+            <tr><th scope="row" lang="en">shibuya halal yakiniku</th><td>20位</td><td>3位</td></tr>
+            <tr><th scope="row" lang="en">shibuya halal wagyu</th><td>14位</td><td>3位</td></tr>
+            <tr><th scope="row" lang="en">shibuya halal tempura</th><td>15位</td><td>2位</td></tr>
+          </tbody></table>
+        </div>
+      </article>
+      <div class="case-source"><p>順位は本部が公表した個別店舗の観測結果です。</p><a href="https://365kuchikomi.com/lp/#works">口コミ365本部の公開事例を見る</a></div>
     </div>
   </section>
 
 
 
   <section class="section challenges" id="challenges" aria-labelledby="pain-title"><div class="wrap">
-    <div class="section-head"><p class="section-label">店舗運営のお悩み</p><h2 id="pain-title">営業しながらの口コミ対応、<br class="mobile-break">ここで困っていませんか？</h2></div>
-    <ul class="pain-grid"><li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4V4Zm4 4h8m-8 4h5"/></svg><h3>お客様に頼みにくい</h3><p>お会計が立て込むと、口コミをお願いするタイミングを逃してしまう。</p></li><li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3l2.5 5.5L21 11l-5.5 2.5L13 19l-2.5-5.5L5 11l5.5-2.5L13 3ZM5 16v6m-3-3h6"/></svg><h3>返信を考える時間がない</h3><p>感謝を伝えたいのに、毎回文章を考えるうちに返信がたまっていく。</p></li><li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 16v-3m6 3V9m6 7V6M4 10l5-4 4 1 6-5"/></svg><h3>順位の変化が分からない</h3><p>検索しても毎回見え方が違う。対策を始める手がかりが欲しい。</p></li></ul>
-    <div class="answer-line"><span aria-hidden="true">↓</span><p>口コミのご案内から効果の確認まで、<strong>口コミ365が一緒に支えます。</strong></p></div>
+    <div class="section-head"><p class="section-label">訪日客を迎える現場から</p><h2 id="pain-title">旅行者にお店のこと、<br class="mobile-break">伝わっていますか？</h2></div>
+    <ul class="pain-grid"><li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4V4Zm4 4h8m-8 4h5"/></svg><h3>料理名だけでは伝わらない</h3><p>日本語のメニュー名だけでは、どんな料理か想像しにくい。店頭でよく聞かれる質問を、来店前にも伝えたい。</p></li><li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3l2.5 5.5L21 11l-5.5 2.5L13 19l-2.5-5.5L5 11l5.5-2.5L13 3ZM5 16v6m-3-3h6"/></svg><h3>外国語の口コミに返せない</h3><p>英語で食事の感想をもらった。混み合う営業の合間に、内容を読み取り、お礼を返す時間が取れない。</p></li><li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 16v-3m6 3V9m6 7V6M4 10l5-4 4 1 6-5"/></svg><h3>英語での探され方が分からない</h3><p>店名なら見つかるけれど、地名と料理名で探したらどう見えるのか。どの検索語を確認すればよいか知りたい。</p></li></ul>
+    <div class="answer-line"><span aria-hidden="true">↓</span><p>まずは、<strong>来店前に知りたい情報と、食後に届く声</strong>から見直せます。</p></div>
   </div></section>
   <section class="section search-section" id="search-visibility" aria-labelledby="search-title"><div class="wrap">
-    <div class="section-head"><p class="section-label">AI検索とMEO</p><h2 id="search-title">お店探しの入口は、<em>地図とAIへ。</em></h2></div>
+    <div class="section-head"><p class="section-label">旅行者のお店探し</p><h2 id="search-title">英語で探すのは、<em>今夜食べたい一皿。</em></h2></div>
     <div class="search-layout">
-      <div class="search-examples"><div><span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg> マップ検索</span><p>「小樽　カフェ」</p></div><div><span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3l2.5 5.5L21 11l-5.5 2.5L13 19l-2.5-5.5L5 11l5.5-2.5L13 3ZM5 16v6m-3-3h6"/></svg> AIに質問</span><p>「小樽で夕方も開いているカフェは？」</p></div></div>
-      <div class="search-explainer"><h3>検索の仕方が違っても、<br>手がかりはお店の情報。</h3><p>地域名で探す人も、AIに希望を伝えて候補を探す人もいます。営業時間、サービス、口コミへの返信を整え、来店を考える人が判断できる情報を揃えましょう。</p><ul><li>所在地・営業時間</li><li>サービス・写真</li><li>口コミ・返信</li></ul></div>
+      <div class="search-examples"><div><span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg> マップ検索</span><p><span lang="en" class="query-example">shibuya ramen</span></p></div><div><span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3l2.5 5.5L21 11l-5.5 2.5L13 19l-2.5-5.5L5 11l5.5-2.5L13 3ZM5 16v6m-3-3h6"/></svg> AIに質問</span><p><span lang="en" class="query-example">Where can I get ramen near Shibuya Station tonight?</span></p></div></div>
+      <div class="search-explainer"><h3>料理と場所が分かれば、<br>お店を候補に入れやすい。</h3><p>たとえば「渋谷のラーメン」と地図で探す人も、AIに「今夜、渋谷駅の近くでラーメンを食べたい」と聞く人もいます。料理の写真や価格、営業時間、地図上の入口は、初めて来る方が店を決める手がかりです。</p><ul><li>料理・価格</li><li>営業時間・入口</li><li>口コミ・返信</li></ul></div>
     </div>
   </div></section>
   <section class="cta-band" id="diagnosis" aria-labelledby="diagnosis-title"><div class="wrap band-grid">
-    <div><p class="band-label">オンライン無料診断</p><h2 id="diagnosis-title">うちのお店は、どう見えている？</h2><p>Googleマップでの見え方と、いま取り組める改善点を本部に相談できます。</p></div>
-    <a class="button" href="/meo-tool/#reserve" rel="noreferrer" data-cta="consult">Googleマップの無料診断を申し込む</a>
+    <div><p class="band-label">オンライン無料診断</p><h2 id="diagnosis-title">海外から来る方に、うちの店はどう見える？</h2><p>英語の検索キーワード、メニュー写真、外国語の口コミ対応など、気になる点を本部担当者とオンラインで確認できます。</p></div>
+    <a class="button" href="#reserve" data-cta="consult">Googleマップの無料診断を申し込む</a>
   </div></section>
 
 
   <section class="section feature-section" id="features" aria-labelledby="features-title"><div class="wrap">
-    <div class="section-head"><p class="section-label">口コミ365の機能</p><h2 id="features-title">声を集めて、返信して、<em>数字で振り返る。</em></h2></div>
-      <ul class="feature-index" aria-label="口コミ365の主な機能"><li><a href="#survey"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v4h-3v3h4"/></svg><span>QRアンケート</span></a></li>
+    <div class="section-head"><p class="section-label">口コミ365の機能</p><h2 id="features-title">旅先で届いた声を、<em>次の接客に生かす。</em></h2></div>
+      <ul class="feature-index" aria-label="口コミ365の主な機能"><li><a href="#survey"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v4h-3v3h4"/></svg><span>多言語アンケート</span></a></li>
 <li><a href="#reply"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4V4Zm4 4h8m-8 4h5"/></svg><span>AI口コミ返信</span></a></li>
 <li><a href="#ranking"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 16v-3m6 3V9m6 7V6M4 10l5-4 4 1 6-5"/></svg><span>検索順位計測</span></a></li>
 <li><a href="#updates"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16v10H4zM3 10l3-6h12l3 6M9 20v-6h6v6"/></svg><span>店舗情報管理</span></a></li>
 <li><a href="#search-visibility"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3l2.5 5.5L21 11l-5.5 2.5L13 19l-2.5-5.5L5 11l5.5-2.5L13 3ZM5 16v6m-3-3h6"/></svg><span>AI検索対策</span></a></li></ul>
     <div class="feature-grid">
-      <article id="survey"><figure class="feature-art"><img src="/kuchikomi365/table-survey.webp" width="840" height="560" loading="lazy" alt="木のテーブルの上に、ご利用アンケートのQRコード風の目印が載った案内POPが置かれている様子"></figure><div class="feature-copy"><span>QRアンケート</span><h3>お会計のあと、その場でご案内。</h3><p>お店に合わせた質問をつくり、QRコードやURLで共有。口コミを投稿するかどうかは、お客様自身が決めます。</p></div></article>
-      <article id="reply"><div class="feature-art demo-reply"><div class="message"><span>お客様の声</span><p>「初めてでも丁寧に案内してもらえました」</p></div><div class="message draft"><span>AIの返信案</span><p>ご来店ありがとうございます。担当スタッフにもお声を共有します。</p></div><small>返信のイメージ</small></div><div class="feature-copy"><span>AI口コミ返信</span><h3>白紙から書かずに、気持ちを返す。</h3><p>口コミの内容に合わせてAIが返信の下書きを作成。店舗スタッフが確認し、お店の言葉を添えて返信できます。</p></div></article>
-      <article id="ranking"><div class="feature-art demo-rank"><div class="chart-box"><span>検索順位の推移</span><div class="chart-drawing" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>表示イメージ</small></div></div><div class="feature-copy"><span>検索順位計測</span><h3>キーワードごとに、変化を確認。</h3><p>狙った地域やキーワードでの順位を確認。口コミ件数や掲載情報の更新とあわせて、次に見直す項目を考えられます。</p></div></article>
+      <article id="survey"><figure class="feature-art"><img src="/kuchikomi365/table-survey.webp" width="840" height="560" loading="lazy" alt="木のテーブルの上に、ご利用アンケートのQRコード風の目印が載った案内POPが置かれている様子"></figure><div class="feature-copy"><span>多言語アンケート</span><h3>会計後に、読みやすい言語で。</h3><p>テーブルやレジにQRコードを置き、食事の感想を多言語のアンケートで聞けます。口コミを投稿するかどうかは、お客様自身が決めます。</p></div></article>
+      <article id="reply"><div class="feature-art demo-reply"><div class="message"><span>お客様の声</span><p><span lang="en" class="guest-example">The English menu made ordering easy.</span></p></div><div class="message draft"><span>AIの返信案</span><p><span lang="en" class="guest-example">Thank you for visiting! We’re glad the menu helped.</span></p></div><small>返信のイメージ</small></div><div class="feature-copy"><span>AI口コミ返信</span><h3>外国語で届いた感想にも、お礼を。</h3><p>AIの返信案をもとに、書かれた料理や接客への感想を確認。実際の提供内容に合うよう、スタッフが言葉を整えてから返信できます。</p></div></article>
+      <article id="ranking"><div class="feature-art demo-rank"><div class="chart-box"><span>検索順位の推移</span><div class="chart-drawing" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>表示イメージ</small></div></div><div class="feature-copy"><span>検索順位計測</span><h3>地名と料理名で、順位を確認。</h3><p>「shibuya ramen」のような英語の検索語を指定し、順位の推移を確認できます。料理写真やメニューを更新した後も、同じ検索語で振り返れます。</p></div></article>
     </div>
-    <details class="service-more" id="updates"><summary>店舗情報管理・Instagram・LINE連携</summary><div><p>営業時間や投稿を管理し、Instagramの投稿をGoogleビジネスプロフィールに反映できます。来店後のお礼やご案内をLINEで配信する機能もあります。</p></div></details><p class="fine-print">使える機能やサポート範囲は、プラン・利用環境によって異なります。</p>
+    <details class="service-more" id="updates"><summary>店舗情報管理・Instagram・LINE連携</summary><div><p>季節の料理をInstagramで紹介したら、Googleビジネスプロフィールの最新情報にも反映できます。営業時間の管理や、来店後のお礼をLINEで配信する機能もあります。</p></div></details><p class="fine-print">使える機能やサポート範囲は、プラン・利用環境によって異なります。</p>
   </div></section>
-  <section class="usage" id="usage" aria-labelledby="usage-title"><div class="wrap usage-layout"><div><p class="section-label">使い方</p><h2 id="usage-title">店頭でのご案内は<br><em>この3ステップ。</em></h2></div>
-    <ol class="usage-steps"><li><span>01</span><div><h3>アンケートをつくる</h3><p>接客や設備など、お店で聞きたいことを決めます。</p></div></li><li><span>02</span><div><h3>QR・URLを用意する</h3><p>店頭のPOPにはQRコード、メッセージにはURLを使います。</p></div></li><li><span>03</span><div><h3>ご利用後に案内する</h3><p>すべてのお客様に同じ条件で、任意の回答をご案内します。</p></div></li></ol>
+  <section class="usage" id="usage" aria-labelledby="usage-title"><div class="wrap usage-layout"><div><p class="section-label">使い方</p><h2 id="usage-title">食後の感想を、<br><em>3ステップで。</em></h2></div>
+    <ol class="usage-steps"><li><span>01</span><div><h3>アンケートをつくる</h3><p>料理名が分かりやすかったか、注文で迷わなかったか。次の接客で生かせる質問を選びます。</p></div></li><li><span>02</span><div><h3>QR・URLを用意する</h3><p>テーブルやお会計用の案内にはQRコードを。お礼のメッセージから案内するときはURLを使います。</p></div></li><li><span>03</span><div><h3>ご利用後に案内する</h3><p>お会計のあと、お客様が都合のよい時間に答えられるようご案内します。投稿や回答は任意です。</p></div></li></ol>
   </div></section>
 
 
@@ -164,7 +153,7 @@
 
 <div class="video-block" id="video">
         <div class="video-screen" id="videoScreen">
-          <a class="video-play" href="https://www.youtube.com/watch?v=PYlKfw8bIQY" target="_blank" rel="noopener noreferrer"><img src="/kuchikomi365/workflow-hours.webp" width="512" height="512" loading="lazy" alt=""><span class="video-play-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 10 7-10 7z"/></svg></span><strong>口コミ365の紹介動画をYouTubeで見る</strong></a>
+          <a class="video-play" href="https://www.youtube.com/watch?v=PYlKfw8bIQY" target="_blank" rel="noopener noreferrer"><img src="./video-PYlKfw8bIQY.jpg" width="1280" height="720" loading="lazy" alt=""><span class="video-play-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 10 7-10 7z"/></svg></span><strong>口コミ365の紹介動画をYouTubeで見る</strong></a>
         </div>
         <p>口コミ365公式チャンネル</p>
       </div>
@@ -176,8 +165,8 @@
 <div class="faq-list">
         <details><summary>申し込むと、すぐに診断結果が出ますか？</summary><p>いいえ。お申し込み後、口コミ365本部からご連絡し、オンライン相談の日程を調整します。</p></details>
         <details><summary>料金はいくらですか？</summary><p>導入・利用は有料です。対象プラン、初期費用、月額費用、税込・税別、最低契約期間などの適用条件は、本部担当者にご確認ください。</p></details>
-        <details><summary>お店では何をする必要がありますか？</summary><p>たとえば、お客様への案内、返信文面の確認、営業時間などの情報更新があります。どこまでを店舗で行うか、どんなサポートがあるかは本部にご確認ください。</p></details>
-        <details id="industries"><summary>どんな業種が相談できますか？</summary><p>飲食店や美容室に限りません。宿泊施設、ジム、スクールなど、Googleマップを活用する事業者向けです。ご自身の業種や拠点数での利用条件は、本部にご確認ください。</p></details>
+        <details><summary>相談前に英語のメニューを用意する必要はありますか？</summary><p>いま掲載している情報と、お客様からよく聞かれることをもとに相談できます。メニューの翻訳・制作まで希望する場合は、対応範囲を本部担当者にご確認ください。</p></details>
+        <details id="industries"><summary>アンケートはどの言語に対応していますか？</summary><p>口コミ365本部では、英語・韓国語・中国語などの多言語アンケートを案内しています。使いたい言語やプランでの提供範囲は、無料診断でご相談いただけます。</p></details>
         <details><summary>口コミ数や検索順位は上がりますか？</summary><p>口コミ件数・評価・検索順位・来店数などの向上を保証するサービスではありません。投稿はお客様自身の判断です。高評価だけに絞って依頼したり、口コミ投稿と引き換えに特典を提供したりする運用は行わないでください。</p></details>
       </div>
     </div>
@@ -198,15 +187,51 @@
       <div class="booking-card">
         <div class="booking-head">
           <h3>無料診断のお申し込み</h3>
-          <p>店舗・施設名とご連絡先を入力します。</p>
+          <p id="formIntro" hidden>店舗・施設の情報とご連絡先を入力してください。</p>
         </div>
-        <a class="button booking-link" data-cta="application" href="/meo-tool/#reserve" rel="noreferrer">申込フォームへ進む</a>
+        <div id="applicationSuccess" class="status application-result" tabindex="-1" role="status" hidden><strong>お申し込みを受け付けました。</strong><p>後日、口コミ365本部から日程調整のご連絡があります。</p></div>
+        <div id="formUnavailable" class="status application-result"><p>フォーム受付の準備中です。無料診断をご希望の方は、Spadyへお問い合わせください。</p><p><a class="button" href="mailto:info@spady.net?subject=%E5%8F%A3%E3%82%B3%E3%83%9F365%E3%81%AE%E7%84%A1%E6%96%99%E8%A8%BA%E6%96%AD">Spadyにメールで相談する</a></p></div>
+        <form id="diagnosisForm" class="diagnosis-form" data-mode="live" action="/api/meo-tool/diagnosis" enctype="multipart/form-data" hidden method="post">
+
+          <label><span>会社名・店舗名（必須）</span><small>個人事業主の方は店舗・施設名をご入力ください。</small><input name="store" maxlength="120" autocomplete="organization" required></label>
+          <div class="diagnosis-names">
+            <label><span>姓（必須）</span><input name="last_name" maxlength="49" autocomplete="family-name" required></label>
+            <label><span>名（必須）</span><input name="first_name" maxlength="49" autocomplete="given-name" required></label>
+          </div>
+          <div class="diagnosis-contact">
+            <label><span>メールアドレス（必須）</span><input name="email" type="email" maxlength="200" autocomplete="email" required></label>
+            <div class="diagnosis-phone">
+              <label><span>電話番号（必須）</span><input name="phone" type="tel" maxlength="32" autocomplete="tel" required aria-describedby="diagnosis-phone-note"></label>
+              <small id="diagnosis-phone-note">口コミ365の担当者から、無料診断の日程調整のためにお電話します。</small>
+            </div>
+          </div>
+          <label><span>ご相談内容（必須）</span><small>例：英語での店の探され方や、外国語の口コミへの返信を相談したい</small><textarea name="consultation" rows="3" maxlength="1000" required></textarea></label>
+          <div class="diagnosis-contact">
+            <label><span>店舗所在地（任意）</span><small>都道府県、海外の場合は国・地域</small><input name="location" maxlength="100"></label>
+            <label><span>店舗数（任意）</span><select name="store_count">
+              <option value="">選択してください</option>
+              <option value="1店舗">1店舗</option><option value="2店舗">2店舗</option>
+              <option value="3〜5店舗">3〜5店舗</option><option value="6〜10店舗">6〜10店舗</option>
+              <option value="11店舗以上">11店舗以上</option>
+            </select></label>
+          </div>
+          <div hidden><label>Website<input name="website" autocomplete="off" tabindex="-1"></label></div>
+          <div class="diagnosis-sharing">
+            <label class="application-consent"><input name="consent" type="checkbox" value="yes" required><span>日程調整に必要な情報を、Spadyから口コミ365の運営元（イエロ株式会社）へ共有することに同意します。</span></label>
+          </div>
+          <a id="formPrivacy" href="#booking-privacy">送信前に申込情報の取り扱いをご確認ください。</a>
+          <button class="button" id="applicationSubmit" type="submit" disabled>無料診断を申し込む</button>
+          <p class="application-note">お申し込みだけで契約やお支払いは発生しません。</p>
+
+          <p id="applicationError" class="application-error" role="alert" tabindex="-1" hidden>送信を確認できませんでした。入力内容を確認し、時間をおいて再度お試しください。</p>
+          <noscript><p>このフォームを利用するにはJavaScriptを有効にしてください。</p></noscript>
+        </form>
         <div class="booking-foot booking-controls">
           <p class="booking-scope">お申し込み後、口コミ365本部から日程調整のご連絡があります。</p>
           <details class="booking-privacy" id="booking-privacy">
             <summary>申込情報の取り扱い</summary>
             <p>入力情報は、Spadyが受付・紹介管理に利用し、診断のご案内と日程調整のため、同意いただいたうえで口コミ365本部（イエロ株式会社）へ共有します。入力情報は広告計測に送りません。</p>
-            <p>計測の同意は任意です。メールの専用リンクから申し込んだ場合、Spadyは申込情報と送信先を照合することがあります。</p>
+            <p>メールの専用リンクから申し込んだ場合、Spadyは申込情報と送信先を照合することがあります。</p>
             <p><a href="/privacy/">Spadyのプライバシーポリシー</a></p>
           </details>
         </div>
@@ -221,6 +246,6 @@
     <div class="footer-tools"><a id="footerPrivacy" href="#booking-privacy">申込情報の取り扱い</a><a href="/privacy/">Spadyのプライバシーポリシー</a></div>
   </div>
 </footer>
-<div class="mobile-cta" id="mobileCta" hidden><div class="wrap"><a class="button" href="/meo-tool/#reserve" rel="noreferrer" data-cta="sticky">無料診断を申し込む</a></div></div>
+<div class="mobile-cta" id="mobileCta" hidden><div class="wrap"><a class="button" href="#reserve" data-cta="sticky">無料診断を申し込む</a></div></div>
 </body>
 </html>

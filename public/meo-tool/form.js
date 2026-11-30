@@ -16,7 +16,7 @@
   let phase = 'idle';
 
   // The email outreach identifiers must never reach ad platforms.
-  const canMeasure = !preview && refs.length === 0;
+  const canMeasure = !preview && /^\/meo-tool\/?$/.test(location.pathname) && refs.length === 0;
   const measurement = get('adMeasurementChoice');
   const consentKey = 'spady_k365_meta_consent';
   if (canMeasure) {
