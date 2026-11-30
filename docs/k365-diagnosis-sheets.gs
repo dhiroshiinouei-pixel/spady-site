@@ -8,6 +8,24 @@ const K365_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a
 function k365Json(body) {
   return ContentService.createTextOutput(JSON.stringify(body)).setMimeType(ContentService.MimeType.JSON);
 }
+// Called only under the intake lock, after checking the request key.
+function k365NextReferral(tab, last, props) {
+  const key = 'K365_REFERRAL_SEQUENCE';
+  const stored = Number(props.getProperty(key) || 0);
+  if (!Number.isSafeInteger(stored) || stored < 0 || stored >= 999999999) throw new Error('Invalid referral sequence');
+  let highest = stored;
+  if (last > 1) {
+    for (const [value] of tab.getRange(2,2,last-1,1).getValues()) {
+      const match = /^SP-((?!0+$)\d{3,9})$/.exec(String(value));
+      if (match) highest = Math.max(highest, Number(match[1]));
+    }
+  }
+  const next = highest + 1;
+  if (next > 999999999) throw new Error('Referral sequence exhausted');
+  // Reserve first; a failed append can skip a number but can never reuse one.
+  props.setProperty(key,String(next));
+  return 'SP-' + String(next).padStart(3,'0');
+}
 function k365SafeText(value) {
   // Force literal strings (including leading zero and plus sign in phone numbers).
   return "'" + value;
@@ -63,7 +81,7 @@ function doPost(event) {
         if (extra.some((v,i) => String(v) !== detailValues[i])) return k365Json({ok:false});
         return k365Json({ok:true,id:prev[0],request_key:d.request_key});
       }
-      const refId = 'SP-' + Utilities.getUuid();
+      const refId = k365NextReferral(tab,last,props);
       tab.appendRow([Utilities.formatDate(new Date(),'Asia/Tokyo','yyyy-MM-dd HH:mm:ss'),refId,k365SafeText(d.store),
         k365SafeText(d.name),k365SafeText(d.email),k365SafeText(d.phone),'同意済み',d.ref,'新規','','',d.request_key,'待機',0,'',k365CopyText(refId,d.store,d.phone),Date.now()+20*60*60*1000,
         ...(extended ? detailValues.map(v => v ? k365SafeText(v) : '') : [])]);
@@ -96,7 +114,7 @@ function notifyK365Owner() {
       if (state !== '待機') continue;
       const now=Date.now();
       const attempts=Number(count)||0;
-      if (!/^SP-[0-9a-f-]{36}$/.test(_id) || !K365_UUID.test(key) || consent !== '同意済み' ||
+      if (!/^SP-(?:(?!0+$)\d{3,9}|[0-9a-f-]{36})$/.test(_id) || !K365_UUID.test(key) || consent !== '同意済み' ||
           typeof store !== 'string' || !store.trim() || store.length > 120 || /[\x00-\x1f\x7f]/.test(store) ||
           typeof phone !== 'string' || !/^[0-9+()\-\s]{6,32}$/.test(phone) || !/^\d{6,15}$/.test(phone.replace(/[^0-9]/g,'')) ||
           !Number.isFinite(Number(expiry)) || Number(expiry) < now || attempts >= 3) {

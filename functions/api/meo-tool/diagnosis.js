@@ -107,7 +107,7 @@ async function storeReceipt(env,data,diagnostic=false) {
     stage='receipt_json';
     const ack=await response.json();
     stage='receipt_match';
-    if(ack?.ok!==true || ack.request_key!==data.request_key || !/^SP-[0-9a-f-]{36}$/.test(ack.id)) return fail();
+    if(ack?.ok!==true || ack.request_key!==data.request_key || !/^SP-(?:(?!0+$)\d{3,9}|[0-9a-f-]{36})$/.test(ack.id)) return fail();
     return reply(200,{ok:true});
   } catch {return fail();}
 }

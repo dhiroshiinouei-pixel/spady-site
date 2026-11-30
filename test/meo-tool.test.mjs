@@ -39,23 +39,27 @@ test('Pages sends only a signed, valid application and requires matching Google 
   assert.equal(called,0);
   assert.deepEqual(await (await onRequestPost({request:req(),env})).json(),{ok:true});
   assert.equal(called,2);
-  ack={...ack,request_key:'wrong'};
+  ack={...ack,id:'SP-001'};
+  assert.equal((await onRequestPost({request:req(),env})).status,200);
+  ack={...ack,id:'SP-000'};
+  assert.equal((await onRequestPost({request:req(),env})).status,502);
+  ack={...ack,request_key:'wrong',id:resultId};
   assert.equal((await onRequestPost({request:req(),env})).status,502);
   redirect='https://other.example/';
   assert.equal((await onRequestPost({request:req(),env})).status,502);
-  assert.equal(called,5);
+  assert.equal(called,9);
 });
 test('Apps Script rejects fake signatures; stores literal input and deduplicates retry',()=>{
-  const rows=[];
+  const rows=[], numbers=new Map();
   const script=readFileSync(new URL('../docs/k365-diagnosis-sheets.gs',import.meta.url),'utf8');
-  const tab={getLastRow:()=>1+rows.length,getRange:(row,col)=>(
-    row===1?{getValues:()=>[col===18?ctx.extraHeaders:ctx.headers]}:col===18?{getValues:()=>[Array.from({length:5},(_,i)=>String(rows[row-2][17+i]??'').replace(/^'/,''))]}:col===12?{
+  const tab={getLastRow:()=>1+rows.length,getRange:(row,col,height,width)=>(
+    row===2&&col===2&&width===1?{getValues:()=>rows.slice(0,height).map(r=>[r[1]])}:row===1?{getValues:()=>[col===18?ctx.extraHeaders:ctx.headers]}:col===18?{getValues:()=>[Array.from({length:5},(_,i)=>String(rows[row-2][17+i]??'').replace(/^'/,''))]}:col===12?{
       createTextFinder:v=>({matchEntireCell:()=>({findNext:()=>{const i=rows.findIndex(a=>a[11]===v);return i>=0?{getRow:()=>i+2}:null}})})
     }:{getValues:()=>[rows[row-2].slice(1,8).map(v=>String(v).replace(/^'/,''))]}
   ),appendRow:r=>rows.push(r)};
   const ctx=vm.createContext({
     ContentService:{createTextOutput:v=>({setMimeType:()=>JSON.parse(v)}),MimeType:{JSON:'json'}},
-    PropertiesService:{getScriptProperties:()=>({getProperty:k=>k.endsWith('ID')?'private-sheet':env.K365_SHEETS_SECRET})},
+    PropertiesService:{getScriptProperties:()=>({getProperty:k=>k==='K365_SHEET_ID'?'private-sheet':k==='K365_SHEETS_SECRET'?env.K365_SHEETS_SECRET:(numbers.get(k)||null),setProperty:(k,v)=>numbers.set(k,v)})},
     Utilities:{Charset:{UTF_8:'utf8'},computeHmacSha256Signature:(s,k)=>[...createHmac('sha256',k).update(s).digest()],getUuid:()=>resultId.slice(3),formatDate:()=>('2026-11-30 09:30:00')},
     LockService:{getScriptLock:()=>({tryLock:()=>true,releaseLock(){}})},
     SpreadsheetApp:{openById:()=>({getSheetByName:()=>tab}),flush(){}},
@@ -69,21 +73,28 @@ test('Apps Script rejects fake signatures; stores literal input and deduplicates
   assert.equal(submit({},false).ok,false);
   assert.equal(submit({consent:'no'}).ok,false);
   assert.equal(rows.length,0);
-  assert.deepEqual({...submit()},{ok:true,id:resultId,request_key:key});
+  assert.deepEqual({...submit()},{ok:true,id:'SP-001',request_key:key});
+  assert.equal(rows[0][1],'SP-001');
+  assert.match(rows[0][15],/紹介ID：SP-001/);
   assert.equal(rows[0][2],"'=1+1");
   assert.equal(rows[0][5],"'0115550100");
-  assert.equal(submit().ok,true);
+  assert.equal(submit().id,'SP-001');
   assert.equal(submit({store:'different'}).ok,false);
   assert.equal(rows.length,1);
   const more={name:'姓 名',last_name:'姓',first_name:'名',consultation:'=1+1\n複数行',location:'北海道',store_count:'2店舗',
     request_key:'00000000-0000-4000-8000-000000000003'};
   assert.equal(submit({...more,consultation:''}).ok,false);
-  assert.equal(submit(more).ok,true);
+  assert.equal(submit(more).id,'SP-002');
   assert.deepEqual(Array.from(rows[1].slice(17)),["'姓","'名","'=1+1\n複数行","'北海道","'2店舗"]);
   assert.equal(submit(more).ok,true);
   assert.equal(submit({...more,consultation:'changed'}).ok,false);
   assert.equal(rows.length,2);
-
+  rows.splice(1,1); // Removing the last row must not reuse its ID.
+  const third={...more,request_key:'00000000-0000-4000-8000-000000000004'};
+  assert.equal(submit(third).id,'SP-003');
+  rows.push([null,'SP-050']);
+  const fourth={...more,request_key:'00000000-0000-4000-8000-000000000005'};
+  assert.equal(submit(fourth).id,'SP-051');
 });
 test('Published route keeps requested phone, consent, prominent fallback and no HubSpot',()=>{
   const html=readFileSync(new URL('../public/meo-tool/index.html',import.meta.url),'utf8');
@@ -95,7 +106,7 @@ test('Published route keeps requested phone, consent, prominent fallback and no 
   assert.doesNotMatch(html,/hubspot|noindex/);
 });
 test('LINE sends copy-ready text only to the fixed personal account after sheet acceptance',()=>{
-  const rows=[['JST',resultId,'架空のお店','SECRET PERSON','secret@example.invalid','0115550100','同意済み','sp_Abcdefghijklmnopqrstuvw','新規','','',key,'待機',0,'','',Date.now()+100000]];
+  const rows=[['JST','SP-001','架空のお店','SECRET PERSON','secret@example.invalid','0115550100','同意済み','sp_Abcdefghijklmnopqrstuvw','新規','','',key,'待機',0,'','',Date.now()+100000]];
   const sent=[];
   let result=200, enabled='true', owner='U'+'a'.repeat(32);
   const tab={getLastRow:()=>2,getRange:(row,col)=>row===1?{getValues:()=>[ctx.headers]}:
@@ -125,6 +136,7 @@ test('LINE sends copy-ready text only to the fixed personal account after sheet 
   const actual=JSON.parse(opts.payload);
   assert.equal(actual.to,owner);
   assert.equal(actual.messages.length,2);
+  assert.match(actual.messages[1].text,/紹介ID：SP-001/);
   assert.match(actual.messages[1].text,/架空のお店[\s\S]*0115550100/);
   assert.doesNotMatch(opts.payload,/secret@example|SECRET PERSON|sp_Abcdef/);
 });

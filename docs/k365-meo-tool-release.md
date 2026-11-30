@@ -23,3 +23,6 @@ Googleが成功と同一受付キーを返した時だけ画面に申込受付�
 
 ## LINE通知の宛先を安全に登録する
 個人用LINEのBusiness IDを変更しない。専用チャネルの署名付きWebhookで、期限内の新しい1対1メッセージの設定コードと一致した場合だけ宛先を登録する。公開LPのフォームや別チャネルへの設定は変更しない。Pagesの一時シークレット K365_LINE_PAIRING_CONFIG（channelSecret, code, expires）と Apps Script の K365_LINE_PAIRING_UNTIL を同じ期限に設定し、Webhookを https://spady.net/api/meo-tool/line-pairing に向ける。受付用の既存署名でサーバー間を認証し、Messaging APIでプロファイルを確認してから非公開の宛先設定を更新する。設定コード・ユーザーID・署名はログに出さない。登録後はWebhookを停止し、一時シークレットを片付ける。宛先登録自体では通知を有効にしない。
+
+## 紹介IDの連番
+新規申込の紹介IDは SP-001、SP-002… と発行する。既存の紹介IDは変更しない。台帳・通知とも同じIDを使い、同じ受付キーで再送しても採番しない。受領側の互換から先に公開すること。受付用 Apps Script の K365_REFERRAL_SEQUENCE は削除・リセットしない。書込失敗で欠番が生じても再使用しない。
