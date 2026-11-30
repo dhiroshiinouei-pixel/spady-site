@@ -137,3 +137,27 @@ test('the signed Google write and redirect lookup have independent deadlines',as
   assert.deepEqual(await result.json(),{ok:true});
   assert.equal(call,2);
 });
+
+test('a paused deployment runs only an authenticated fixed-payload receipt check', async t=>{
+  const paused={...env,K365_SHEETS_ENABLED:'false'};
+  const stamp=String(Date.now());
+  const tag=createHmac('sha256',env.K365_SHEETS_SECRET).update('spady-k365-probe.v1.'+stamp).digest('hex');
+  const probeHeaders={Origin:'https://spady.net','x-spady-k365-probe':stamp+'.'+tag};
+  let calls=0;
+  t.mock.method(globalThis,'fetch', async (target, opts)=>{
+    calls++;
+    if(calls===1){
+      const p=JSON.parse(JSON.parse(opts.body).payload);
+      assert.equal(p.store,'Spady 受付診断テスト・転送禁止');
+      assert.equal(p.email,'qa@example.invalid');
+      return new Response(null,{status:302,headers:{Location:'https://script.googleusercontent.com/macros/echo?x=1'}});
+    }
+    throw new Error('must not reveal this upstream error');
+  });
+  assert.equal((await onRequestPost({request:req(),env:paused})).status,503);
+  assert.equal((await onRequestPost({request:new Request(url,{method:'POST',headers:{...probeHeaders,'x-spady-k365-probe':'wrong'}}),env:paused})).status,503);
+  assert.equal(calls,0);
+  const checked=await onRequestPost({request:new Request(url,{method:'POST',headers:probeHeaders}),env:paused});
+  assert.deepEqual(await checked.json(),{ok:false,stage:'receipt_fetch'});
+  assert.equal(calls,2);
+});

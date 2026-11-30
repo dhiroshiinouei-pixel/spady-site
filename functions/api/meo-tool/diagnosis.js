@@ -7,9 +7,9 @@ const KEY = /^[0-9a-f]{64}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const headers = { 'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff' };
 const reply = (status, body = {ok:false}) => Response.json(body,{status,headers});
-const configured = (request, env) => new URL(request.url).origin === 'https://spady.net' &&
-  env.K365_SHEETS_ENABLED === 'true' && WEBAPP.test(env.K365_SHEETS_WEBAPP || '') &&
-  KEY.test(env.K365_SHEETS_SECRET || '');
+const hasConnection = (request, env) => new URL(request.url).origin === 'https://spady.net' &&
+  WEBAPP.test(env.K365_SHEETS_WEBAPP || '') && KEY.test(env.K365_SHEETS_SECRET || '');
+const configured = (request, env) => env.K365_SHEETS_ENABLED === 'true' && hasConnection(request,env);
 export function onRequestGet({request, env}) {
   return reply(200, {ready: configured(request, env)});
 }
@@ -24,7 +24,21 @@ export async function onRequestPost({request, env}) {
   const origin = new URL(request.url).origin;
   if (request.headers.get('Origin') !== origin || (request.headers.get('Sec-Fetch-Site') || 'same-origin') !== 'same-origin') return reply(403);
   // The preview cannot receive customer data, even with production secrets.
-  if (!configured(request,env)) return reply(503);
+  if (!configured(request,env)) {
+    // Synthetic owner-only check; never accepts an applicant-provided payload while paused.
+    const check = request.headers.get('x-spady-k365-probe') || '';
+    const match = /^(\d{13})\.([0-9a-f]{64})$/.exec(check);
+    if (!hasConnection(request,env) || !match || Math.abs(Date.now()-Number(match[1])) > 90000 || request.body) return reply(503);
+    const expected = await signature(env.K365_SHEETS_SECRET,'spady-k365-probe.v1',match[1]);
+    let diff = 0;
+    for(let i=0;i<64;i++) diff |= expected.charCodeAt(i) ^ match[2].charCodeAt(i);
+    if (diff) return reply(503);
+    // The same signed diagnostic may safely be retried during its short validity.
+    const k = match[2];
+    const requestKey = `${k.slice(0,8)}-${k.slice(8,12)}-4${k.slice(13,16)}-8${k.slice(17,20)}-${k.slice(20,32)}`;
+    return storeReceipt(env,{store:'Spady 受付診断テスト・転送禁止',name:'Spady QA',email:'qa@example.invalid',
+      phone:'0000000000',consent:'yes',ref:'',request_key:requestKey},true);
+  }
   const type = request.headers.get('Content-Type') || '';
   if (!/^multipart\/form-data;/i.test(type)) return reply(415);
   if (Number(request.headers.get('Content-Length')) > MAX) return reply(413);
@@ -54,27 +68,35 @@ export async function onRequestPost({request, env}) {
       !/^[0-9+()\-\s]{6,32}$/.test(data.phone || '') || digits.length < 6 || digits.length > 15 ||
       data.consent !== 'yes' || data.website || !UUID.test(data.request_key || '') ||
       (data.outreach_ref && !REF.test(data.outreach_ref))) return reply(400);
-  const payload = JSON.stringify({
-    store:data.store,name:data.name,email:data.email,phone:data.phone,consent:'yes',
-    ref:data.outreach_ref||'',request_key:data.request_key,
-  });
-  const timestamp = String(Date.now());
+  return storeReceipt(env,{store:data.store,name:data.name,email:data.email,phone:data.phone,consent:'yes',
+    ref:data.outreach_ref||'',request_key:data.request_key});
+}
+async function storeReceipt(env,data,diagnostic=false) {
+  const payload=JSON.stringify(data);
+  const timestamp=String(Date.now());
+  let stage='write_fetch';
+  // Only an authenticated synthetic probe can see these fixed stage labels.
+  const fail=()=>diagnostic?reply(200,{ok:false,stage}):reply(502);
   try {
-    const digest = await signature(env.K365_SHEETS_SECRET,timestamp,payload);
-    const first = await fetch(env.K365_SHEETS_WEBAPP,{
+    const digest=await signature(env.K365_SHEETS_SECRET,timestamp,payload);
+    const first=await fetch(env.K365_SHEETS_WEBAPP,{
       method:'POST',headers:{'Content-Type':'application/json'},redirect:'manual',
       body:JSON.stringify({timestamp,payload,digest}),signal:AbortSignal.timeout(15000),
     });
     let response=first;
-    if (first.status === 302 || first.status === 303) {
+    if(first.status===302 || first.status===303) {
+      stage='redirect_target';
       const redirect=first.headers.get('Location') || '';
-      if (!/^https:\/\/script\.googleusercontent\.com\/macros\/echo\?/.test(redirect)) return reply(502);
-      // A slow write must not consume the time allotted to retrieving its receipt.
+      if(!/^https:\/\/script\.googleusercontent\.com\/macros\/echo\?/.test(redirect)) return fail();
+      stage='receipt_fetch';
       response=await fetch(redirect,{method:'GET',redirect:'error',signal:AbortSignal.timeout(15000)});
     }
-    if (!response.ok) return reply(502);
+    stage='receipt_http';
+    if(!response.ok) return fail();
+    stage='receipt_json';
     const ack=await response.json();
-    if (ack?.ok !== true || ack.request_key !== data.request_key || !/^SP-[0-9a-f-]{36}$/.test(ack.id)) return reply(502);
+    stage='receipt_match';
+    if(ack?.ok!==true || ack.request_key!==data.request_key || !/^SP-[0-9a-f-]{36}$/.test(ack.id)) return fail();
     return reply(200,{ok:true});
-  } catch { return reply(502); }
+  } catch {return fail();}
 }
