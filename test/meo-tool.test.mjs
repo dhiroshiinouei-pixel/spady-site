@@ -83,3 +83,37 @@ test('Published route keeps requested phone, consent, prominent fallback and no 
   assert.match(html,/ name="consent"[^>]+required/);
   assert.doesNotMatch(html,/hubspot|noindex/);
 });
+test('LINE sends copy-ready text only to the fixed personal account after sheet acceptance',()=>{
+  const rows=[['JST',resultId,'架空のお店','SECRET PERSON','secret@example.invalid','0115550100','同意済み','sp_Abcdefghijklmnopqrstuvw','新規','','',key,'待機',0,'','',Date.now()+100000]];
+  const sent=[];
+  let result=200, enabled='true', owner='U'+'a'.repeat(32);
+  const tab={getLastRow:()=>2,getRange:(row,col)=>row===1?{getValues:()=>[ctx.headers]}:
+    (row===2&&col===13?{
+      createTextFinder:()=>({matchEntireCell:()=>({findAll:()=>[{getRow:()=>2}]})}),
+      setValue:v=>{rows[0][12]=v},setValues:([vs])=>{rows[0].splice(12,3,...vs)}
+    }:{getValues:()=>[rows[0]]})};
+  const ctx=vm.createContext({
+    PropertiesService:{getScriptProperties:()=>({getProperty:k=>({
+      K365_LINE_ENABLED:enabled,K365_LINE_OWNER_USER_ID:owner,K365_LINE_ACCESS_TOKEN:'synthetic-token',K365_SHEET_ID:'private-sheet'
+    })[k]})},
+    SpreadsheetApp:{openById:()=>({getSheetByName:()=>tab})},
+    LockService:{getUserLock:()=>({tryLock:()=>true,releaseLock(){}})},
+    UrlFetchApp:{fetch:(url,options)=>{sent.push([url,options]);return {
+      getResponseCode:()=>result,getAllHeaders:()=>result===409?{'x-line-accepted-request-id':'test'}:{}
+    }}},
+  });
+  vm.runInContext(readFileSync(new URL('../docs/k365-diagnosis-sheets.gs',import.meta.url),'utf8')+'\nthis.headers=K365_HEADERS;this.run=notifyK365Owner;',ctx);
+  enabled='false'; ctx.run(); assert.equal(sent.length,0);
+  enabled='true'; owner='C'+'a'.repeat(32); ctx.run(); assert.equal(sent.length,0);
+  owner='U'+'a'.repeat(32); result=503; ctx.run(); assert.equal(sent.length,1); assert.equal(rows[0][12],'待機');
+  rows[0][14]=0; result=409; ctx.run(); assert.equal(sent.length,2); assert.equal(rows[0][12],'LINE受付済み');
+  ctx.run(); assert.equal(sent.length,2);
+  const [url,opts]=sent[0];
+  assert.equal(url,'https://api.line.me/v2/bot/message/push');
+  assert.equal(opts.headers['X-Line-Retry-Key'],key);
+  const actual=JSON.parse(opts.payload);
+  assert.equal(actual.to,owner);
+  assert.equal(actual.messages.length,2);
+  assert.match(actual.messages[1].text,/架空のお店[\s\S]*0115550100/);
+  assert.doesNotMatch(opts.payload,/secret@example|SECRET PERSON|sp_Abcdef/);
+});

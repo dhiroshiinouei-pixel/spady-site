@@ -1,6 +1,6 @@
 // Deploy as the workbook owner. No editor or link access to the workbook is required for applicants.
 const K365_TAB = '診断申込';
-const K365_HEADERS = ['受付日時（JST）','紹介ID','店舗・施設名','ご担当者名','メールアドレス','電話番号','本部共有の同意','送付識別ID','状況','本部への共有日','メモ','受付キー'];
+const K365_HEADERS = ['受付日時（JST）','紹介ID','店舗・施設名','ご担当者名','メールアドレス','電話番号','本部共有の同意','送付識別ID','状況','本部への共有日','メモ','受付キー','LINE通知','通知試行回数','最終試行日時','LINE用紹介文','自動通知期限'];
 const K365_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 function k365Json(body) {
   return ContentService.createTextOutput(JSON.stringify(body)).setMimeType(ContentService.MimeType.JSON);
@@ -8,6 +8,11 @@ function k365Json(body) {
 function k365SafeText(value) {
   // Force literal strings (including leading zero and plus sign in phone numbers).
   return "'" + value;
+}
+function k365CopyText(id, store, phone) {
+  return ['口コミ365の無料診断をご希望の店舗をご紹介します。','紹介：Spady（井上博史）','紹介ID：'+id,
+    '店舗・施設名：'+store,'電話番号：'+phone,'本部への情報共有：同意済み',
+    'お客様へのご連絡と日程調整をお願いいたします。'].join('\n');
 }
 function doPost(event) {
   try {
@@ -36,7 +41,7 @@ function doPost(event) {
     if (!lock.tryLock(5000)) return k365Json({ok:false});
     try {
       const tab = SpreadsheetApp.openById(id).getSheetByName(K365_TAB);
-      if (!tab || JSON.stringify(tab.getRange(1,1,1,12).getValues()[0]) !== JSON.stringify(K365_HEADERS)) return k365Json({ok:false});
+      if (!tab || JSON.stringify(tab.getRange(1,1,1,K365_HEADERS.length).getValues()[0]) !== JSON.stringify(K365_HEADERS)) return k365Json({ok:false});
       const last = tab.getLastRow();
       const old = last > 1 && tab.getRange(2,12,last-1,1).createTextFinder(d.request_key).matchEntireCell(true).findNext();
       if (old) {
@@ -47,9 +52,61 @@ function doPost(event) {
       }
       const refId = 'SP-' + Utilities.getUuid();
       tab.appendRow([Utilities.formatDate(new Date(),'Asia/Tokyo','yyyy-MM-dd HH:mm:ss'),refId,k365SafeText(d.store),
-        k365SafeText(d.name),k365SafeText(d.email),k365SafeText(d.phone),'同意済み',d.ref,'新規','','',d.request_key]);
+        k365SafeText(d.name),k365SafeText(d.email),k365SafeText(d.phone),'同意済み',d.ref,'新規','','',d.request_key,'待機',0,'',k365CopyText(refId,d.store,d.phone),Date.now()+20*60*60*1000]);
       SpreadsheetApp.flush();
       return k365Json({ok:true,id:refId,request_key:d.request_key});
     } finally { lock.releaseLock(); }
   } catch (_) { return k365Json({ok:false}); }
+}
+
+// Install a time trigger (every 1 minute). This is independent of application receipt.
+function notifyK365Owner() {
+  const props = PropertiesService.getScriptProperties();
+  if (props.getProperty('K365_LINE_ENABLED') !== 'true') return;
+  const owner = props.getProperty('K365_LINE_OWNER_USER_ID') || '';
+  const token = props.getProperty('K365_LINE_ACCESS_TOKEN') || '';
+  const sheetId = props.getProperty('K365_SHEET_ID');
+  // Never accept destinations from the public request or from the spreadsheet.
+  if (!/^U[0-9a-f]{32}$/.test(owner) || !token || !sheetId) return;
+  const lock = LockService.getUserLock();
+  if (!lock.tryLock(1000)) return;
+  try {
+    const tab = SpreadsheetApp.openById(sheetId).getSheetByName(K365_TAB);
+    if (!tab || JSON.stringify(tab.getRange(1,1,1,K365_HEADERS.length).getValues()[0]) !== JSON.stringify(K365_HEADERS)) return;
+    const last = tab.getLastRow();
+    if (last < 2) return;
+    const finder=tab.getRange(2,13,last-1,1).createTextFinder('待機').matchEntireCell(true);
+    for (const item of finder.findAll().slice(0,8)) {
+      const row=item.getRow(), vals=tab.getRange(row,1,1,K365_HEADERS.length).getValues()[0];
+      const [,_id,store,,,phone,consent,,,,,key,state,count,at,,expiry]=vals;
+      if (state !== '待機') continue;
+      const now=Date.now();
+      const attempts=Number(count)||0;
+      if (!/^SP-[0-9a-f-]{36}$/.test(_id) || !K365_UUID.test(key) || consent !== '同意済み' ||
+          typeof store !== 'string' || !store.trim() || store.length > 120 || /[\x00-\x1f\x7f]/.test(store) ||
+          typeof phone !== 'string' || !/^[0-9+()\-\s]{6,32}$/.test(phone) || !/^\d{6,15}$/.test(phone.replace(/[^0-9]/g,'')) ||
+          !Number.isFinite(Number(expiry)) || Number(expiry) < now || attempts >= 3) {
+        tab.getRange(row,13).setValue('手動確認'); continue;
+      }
+      if (now - Number(at || 0) < 60000) continue;
+      const outgoing={
+        to:owner,
+        messages:[{type:'text',text:'口コミ365の無料診断申込みが1件入りました。次のメッセージを確認して、必要に応じて本部のグループLINEへコピーしてください。'},
+          {type:'text',text:k365CopyText(_id,store,phone)}],
+      };
+      let delivered=false, retry=true;
+      try {
+        const response=UrlFetchApp.fetch('https://api.line.me/v2/bot/message/push',{
+          method:'post',contentType:'application/json',payload:JSON.stringify(outgoing),muteHttpExceptions:true,followRedirects:false,
+          headers:{Authorization:'Bearer '+token,'X-Line-Retry-Key':key},
+        });
+        const code=response.getResponseCode();
+        const headers=response.getAllHeaders();
+        delivered=code === 200 || (code === 409 && Object.keys(headers).some(k=>k.toLowerCase()==='x-line-accepted-request-id' && headers[k]));
+        retry=code>=500 || code===429;
+      } catch (_) { /* Keep the sheet entry; retry once the transient error has passed. */ }
+      const next=delivered?'LINE受付済み':retry&&attempts+1<3?'待機':'手動確認';
+      tab.getRange(row,13,1,3).setValues([[next,attempts+1,now]]);
+    }
+  } finally { lock.releaseLock(); }
 }
