@@ -20,3 +20,6 @@ Googleが成功と同一受付キーを返した時だけ画面に申込受付�
 
 ## フォーム項目を更新する場合
 受付停止は不要。台帳の追加列を用意し、既存の Apps Script ウェブアプリを同じ URL の新バージョンに更新してから、Pages のフォームを公開する。新旧の入口を受理する互換性がある。追加項目は台帳のみ。LINE用紹介文と広告イベントに追加しない。
+
+## LINE通知の宛先を安全に登録する
+個人用LINEのBusiness IDを変更しない。専用チャネルの署名付きWebhookで、期限内の新しい1対1メッセージの設定コードと一致した場合だけ宛先を登録する。公開LPのフォームや別チャネルへの設定は変更しない。Pagesの一時シークレット K365_LINE_PAIRING_CONFIG（channelSecret, code, expires）と Apps Script の K365_LINE_PAIRING_UNTIL を同じ期限に設定し、Webhookを https://spady.net/api/meo-tool/line-pairing に向ける。受付用の既存署名でサーバー間を認証し、Messaging APIでプロファイルを確認してから非公開の宛先設定を更新する。設定コード・ユーザーID・署名はログに出さない。登録後はWebhookを停止し、一時シークレットを片付ける。宛先登録自体では通知を有効にしない。

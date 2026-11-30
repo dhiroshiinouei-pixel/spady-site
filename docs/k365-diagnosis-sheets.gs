@@ -34,6 +34,7 @@ function doPost(event) {
     for (let i=0;i<64;i++) diff |= expected.charCodeAt(i) ^ envelope.digest.charCodeAt(i);
     if (diff) return k365Json({ok:false});
     const d = JSON.parse(envelope.payload);
+    if (d?.kind === 'line-owner-pair') return k365PairOwner(props,d);
     const limits = {store:120,name:100,email:200,phone:32,ref:27,request_key:36,consent:3};
     const extended = Object.keys(K365_DETAILS).some(k => Object.prototype.hasOwnProperty.call(d,k));
     if (extended) Object.assign(limits,K365_DETAILS);
@@ -122,4 +123,26 @@ function notifyK365Owner() {
       tab.getRange(row,13,1,3).setValues([[next,attempts+1,now]]);
     }
   } finally { lock.releaseLock(); }
+}
+
+function k365PairOwner(props,d) {
+  if (Object.keys(d).length !== 2 || !/^U[0-9a-f]{32}$/.test(d.owner || '') ||
+      props.getProperty('K365_LINE_ENABLED') === 'true') return k365Json({ok:false});
+  const until = Number(props.getProperty('K365_LINE_PAIRING_UNTIL'));
+  if (!Number.isSafeInteger(until) || until <= Date.now() || until - Date.now() > 1800000) return k365Json({ok:false});
+  const token=props.getProperty('K365_LINE_ACCESS_TOKEN');
+  if(!token) return k365Json({ok:false});
+  const lock=LockService.getScriptLock();
+  if(!lock.tryLock(5000)) return k365Json({ok:false});
+  try {
+    if(Number(props.getProperty('K365_LINE_PAIRING_UNTIL')) !== until ||
+       props.getProperty('K365_LINE_ENABLED') === 'true') return k365Json({ok:false});
+    const r=UrlFetchApp.fetch('https://api.line.me/v2/bot/profile/'+d.owner,{
+      method:'get',headers:{Authorization:'Bearer '+token},muteHttpExceptions:true,followRedirects:false,
+    });
+    if(r.getResponseCode()!==200 || JSON.parse(r.getContentText()).userId!==d.owner) return k365Json({ok:false});
+    props.setProperty('K365_LINE_OWNER_USER_ID',d.owner);
+    props.deleteProperty('K365_LINE_PAIRING_UNTIL');
+    return k365Json({ok:true,paired:true});
+  } finally {lock.releaseLock();}
 }

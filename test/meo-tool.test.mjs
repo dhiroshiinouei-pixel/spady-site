@@ -195,3 +195,61 @@ test('new form accepts split names, required multiline consultation and optional
   assert.equal(payloads[0].store_count,'3〜5店舗');
   assert.equal((await onRequestPost({request:req({...next,location:'',store_count:''}),env})).status,200);
 });
+
+test('LINE pairing accepts only a signed timely one-to-one message with the exact setup code', async t=>{
+  const {onRequestPost: pair}=await import('../functions/api/meo-tool/line-pairing.js');
+  const stamp=Date.now(), code='Spady通知テスト 72a667fa97a10a34', channelSecret='b'.repeat(32);
+  const cfg={...env,K365_LINE_PAIRING_CONFIG:JSON.stringify({channelSecret,code,expires:stamp+600000})};
+  const endpoint='https://spady.net/api/meo-tool/line-pairing';
+  const owner='U'+'c'.repeat(32);
+  const event={mode:'active',type:'message',timestamp:stamp,source:{type:'user',userId:owner},message:{type:'text',text:code}};
+  let calls=0;
+  t.mock.method(globalThis,'fetch',async (target, options)=>{
+    calls++;
+    assert.equal(target,env.K365_SHEETS_WEBAPP);
+    const {timestamp,payload,digest}=JSON.parse(options.body);
+    assert.deepEqual(JSON.parse(payload),{kind:'line-owner-pair',owner});
+    assert.equal(digest,createHmac('sha256',env.K365_SHEETS_SECRET).update(timestamp+'.'+payload).digest('hex'));
+    return Response.json({ok:true,paired:true});
+  });
+  const send=(events, sign=true, at=endpoint)=>{
+    const body=JSON.stringify({events});
+    return pair({request:new Request(at,{method:'POST',headers:{'x-line-signature':createHmac('sha256',sign?channelSecret:'wrong').update(body).digest('base64'),'content-type':'application/json'},body}),env:cfg});
+  };
+  assert.equal((await send([event],false)).status,403);
+  assert.equal((await send([event],true,'https://preview.example/api/meo-tool/line-pairing')).status,404);
+  assert.equal((await send([])).status,200);
+  assert.equal((await send([{...event,source:{type:'group',groupId:'C'+'a'.repeat(32),userId:owner}}])).status,200);
+  assert.equal((await send([{...event,message:{type:'text',text:'wrong'}}])).status,200);
+  assert.equal((await send([{...event,timestamp:stamp-1800000}])).status,200);
+  assert.equal(calls,0);
+  assert.equal((await send([event])).status,200);
+  assert.equal(calls,1);
+});
+
+test('LINE pairing saves a confirmed profile only once and does not turn on notifications',()=>{
+  const script=readFileSync(new URL('../docs/k365-diagnosis-sheets.gs',import.meta.url),'utf8');
+  const props=new Map([['K365_LINE_PAIRING_UNTIL',String(Date.now()+600000)],['K365_LINE_ACCESS_TOKEN','fake-test-token']]);
+  const api={getProperty:k=>props.get(k),setProperty:(k,v)=>props.set(k,v),deleteProperty:k=>props.delete(k)};
+  const id='U'+'a'.repeat(32);
+  let status=404;
+  let attempts=0;
+  const c=vm.createContext({
+    ContentService:{createTextOutput:v=>({setMimeType:()=>JSON.parse(v)}),MimeType:{JSON:'json'}},
+    LockService:{getScriptLock:()=>({tryLock:()=>true,releaseLock(){}})},
+    UrlFetchApp:{fetch:(url,opt)=>{attempts++;assert.equal(url,'https://api.line.me/v2/bot/profile/'+id);
+      assert.equal(opt.headers.Authorization,'Bearer fake-test-token');
+      return {getResponseCode:()=>status,getContentText:()=>JSON.stringify({userId:id})};}},
+  });
+  vm.runInContext(script+'\nthis.pair=k365PairOwner;',c);
+  assert.equal(c.pair(api,{kind:'line-owner-pair',owner:'C'+'a'.repeat(32)}).ok,false);
+  assert.equal(c.pair(api,{kind:'line-owner-pair',owner:id}).ok,false);
+  assert.equal(props.has('K365_LINE_OWNER_USER_ID'),false);
+  status=200;
+  assert.equal(c.pair(api,{kind:'line-owner-pair',owner:id}).paired,true);
+  assert.equal(c.pair(api,{kind:'line-owner-pair',owner:id}).ok,false);
+  assert.equal(attempts,2);
+  assert.equal(props.get('K365_LINE_OWNER_USER_ID'),id);
+  assert.equal(props.has('K365_LINE_ENABLED'),false);
+  assert.equal(props.has('K365_LINE_PAIRING_UNTIL'),false);
+});
