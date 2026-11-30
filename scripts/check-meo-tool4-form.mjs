@@ -61,6 +61,18 @@ const browser = await chromium.launch({
 const userAgentErrors = [];
 const results = [];
 const langs = ['ja','en','zh-Hant','zh-Hans'];
+const salonHeading = {
+  ja: 'サロンのGoogleマップを無料で診断',
+  en: 'A free Google Maps assessment for your salon',
+  'zh-Hant': '免費診斷沙龍的 Google 地圖商家資料',
+  'zh-Hans': '免费诊断沙龙的 Google 地图资料',
+};
+const consultationExample = {
+  ja: /カラーの最終受付/,
+  en: /last hair color appointment time/,
+  'zh-Hant': /染髮服務最晚可預約的時間/,
+  'zh-Hans': /染发项目最晚可预约的时间/,
+};
 const successText = ['お申し込みを受け付けました。','Your application has been received.','已收到您的申請。','已收到您的申请。'];
 const sampleText = ['模擬送信が完了しました。','Simulated submission complete.','模擬送出已完成。','模拟提交已完成。'];
 const types = {'.html': 'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.jpeg':'image/jpeg','.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png','.woff2':'font/woff2','.ico':'image/x-icon','.json':'application/json'};
@@ -158,6 +170,9 @@ async function scenario(origin, lang, {outreach = false, unavailable = false, sa
       await page.setViewportSize({width:1024,height:800});
     }
     const form = page.locator('#diagnosisForm');
+    const example = form.locator('label').filter({has: page.locator('[name=consultation]')}).locator('small');
+    assert.equal(await page.locator('#reserve-title').textContent(), salonHeading[lang]);
+    assert.match(await example.textContent(), consultationExample[lang]);
     await page.locator('#hero-cta').evaluate(a => a.click());
     assert.equal(new URL(page.url()).hash, '#reserve');
     await form.locator('[name=store]').fill('架空サロン（模擬専用）');
@@ -178,6 +193,8 @@ async function scenario(origin, lang, {outreach = false, unavailable = false, sa
     const second = langs[(index+1)%4];
     await select.selectOption(second);
     await page.waitForFunction(expected => document.documentElement.lang === expected, second);
+    assert.equal(await page.locator('#reserve-title').textContent(), salonHeading[second]);
+    assert.match(await example.textContent(), consultationExample[second]);
     assert.equal(await form.locator('[name=email]').inputValue(), 'owner@example.invalid');
     assert.equal(await form.locator('[name=store_count]').inputValue(), '2店舗');
     assert.equal(await form.locator('[name=consent]').isChecked(), true);
