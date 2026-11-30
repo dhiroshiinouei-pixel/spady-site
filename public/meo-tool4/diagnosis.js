@@ -23,8 +23,8 @@
     "後日、口コミ365本部から日程調整のご連絡があります。": ["Kuchikomi365 will contact you to arrange a time.", "口コミ365总部稍后会联系您安排时间。", "口コミ365 總部稍後會聯絡您安排時間。"],
     "模擬送信が完了しました。": ["Simulated submission complete.", "模拟提交已完成。", "模擬送出已完成。"],
     "プレビューのため、実際のお申し込みは受け付けていません。": ["This was a preview. No application was submitted.", "这是预览操作，未提交实际申请。", "這是預覽操作，未送出實際申請。"],
-    "フォーム受付の準備中です。無料診断をご希望の方は、Spadyへお問い合わせください。": ["The application form is being prepared. To request a free assessment, please contact Spady.", "申请表正在准备中。如希望获得免费诊断，请联系 Spady。", "申請表正在準備中。如希望獲得免費診斷，請聯絡 Spady。"],
-    "Spadyにメールで相談する": ["Email Spady", "给 Spady 发邮件", "寄信給 Spady"],
+    "フォームが表示されない場合は、時間をおいてこのページでもう一度お試しください。": ["If the form does not appear, please try this page again later.", "如果未显示表单，请稍后回到此页面重试。", "如果未顯示表單，請稍後回到本頁再試一次。"],
+    "受付についてのお問い合わせ": ["Questions about applying", "申请咨询", "申請諮詢"],
     "会社名・店舗名（必須）": ["Company or store name (required)", "公司或店名（必填）", "公司或店名（必填）"],
     "個人事業主の方はサロン名をご入力ください。": ["If you are a sole proprietor, enter your salon name.", "个体经营者请填写沙龙名称。", "自營業者請填寫沙龍名稱。"],
     "姓（必須）": ["Family name (required)", "姓（必填）", "姓（必填）"],
@@ -53,7 +53,11 @@
     "申込情報の取り扱い": ["How we handle application information", "申请信息的处理方式", "申請資訊的處理方式"],
     "入力情報は、Spadyが受付・紹介管理に利用し、診断のご案内と日程調整のため、同意いただいたうえで口コミ365本部（イエロ株式会社）へ共有します。入力情報は広告計測に送りません。": ["Spady uses your details to receive and manage referrals and shares them with the operator of Kuchikomi365 (イエロ株式会社) with your consent to arrange the assessment. We do not send form details to advertising services.", "Spady 使用您的信息受理申请及管理介绍。在您同意后，信息将提供给口コミ365总部（イエロ株式会社）以安排诊断。表单信息不会发送给广告服务。", "Spady 使用您的資訊受理申請及管理介紹。在您同意後，資訊將提供給口コミ365 總部（イエロ株式会社）以安排診斷。表單資訊不會傳送給廣告服務。"],
     "メールの専用リンクから申し込んだ場合、Spadyは申込情報と送信先を照合することがあります。": ["If you apply using a link sent by email, Spady may match your application with the message recipient.", "如果您通过专用邮件链接提交申请，Spady 可能会将申请信息与收件人进行核对。", "如果您透過專用電子郵件連結提出申請，Spady 可能會將申請資料與收件人核對。"],
-    "Spadyのプライバシーポリシー": ["Spady privacy policy", "Spady 隐私政策", "Spady 隱私政策"],
+    "申込情報の管理": ["How your information is stored", "申请信息的管理", "申請資料的管理"],
+    "Spadyは通信を暗号化し、申込情報を対応に必要な範囲で管理します。不要になった情報は、法令上の保存義務を考慮して削除・整理します。": ["Spady encrypts information in transit and keeps application details as needed to handle your request. When the details are no longer needed, Spady reviews and removes them subject to legal retention requirements.", "Spady 对传输中的信息进行加密，并在受理申请所需的范围内管理信息。不再需要的信息将按照法定保存要求进行清理或删除。", "Spady 會將傳輸中的資料加密，並在受理申請所需的範圍內管理資料。不再需要的資料會依照法定保存要求整理或刪除。"],
+    "個人情報についてのお問い合わせ": ["Questions about your personal information", "个人信息咨询", "個人資料諮詢"],
+    "利用目的の確認、開示、訂正、削除、利用停止、第三者提供の停止などは、Spadyへご連絡ください。ご本人であることを確認したうえで、法令に従って対応します。": ["Contact Spady to ask how your information is used, request access, correction or deletion, or ask us to stop using or sharing it with third parties. We will verify your identity and respond in accordance with applicable law.", "您可以联系 Spady，询问个人信息的使用目的，申请查阅、更正或删除，也可以要求停止使用或停止向第三方提供。我们会在核实您的身份后依法处理。", "您可以聯絡 Spady，詢問個人資料的使用目的，申請查閱、更正或刪除，也可以要求停止使用或停止向第三方提供。我們會在核實您的身分後依法處理。"],
+    "受付窓口　Spady（井上博史）": ["Contact at Spady: Hiroshi Inoue", "联系窗口　Spady（井上博史）", "聯絡窗口　Spady（井上博史）"],
   };
   const reserve = document.getElementById('reserve');
   const form = document.getElementById('diagnosisForm');

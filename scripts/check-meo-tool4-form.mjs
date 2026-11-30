@@ -75,6 +75,8 @@ const consultationExample = {
 };
 const successText = ['お申し込みを受け付けました。','Your application has been received.','已收到您的申請。','已收到您的申请。'];
 const sampleText = ['模擬送信が完了しました。','Simulated submission complete.','模擬送出已完成。','模拟提交已完成。'];
+const privacyTitle = ['個人情報についてのお問い合わせ', 'Questions about your personal information', '個人資料諮詢', '个人信息咨询'];
+const fallbackContact = ['受付についてのお問い合わせ', 'Questions about applying', '申請諮詢', '申请咨询'];
 const types = {'.html': 'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.jpeg':'image/jpeg','.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png','.woff2':'font/woff2','.ico':'image/x-icon','.json':'application/json'};
 
 async function scenario(origin, lang, {outreach = false, unavailable = false, savedLanguage = false} = {}) {
@@ -138,9 +140,20 @@ async function scenario(origin, lang, {outreach = false, unavailable = false, sa
     const search = new URLSearchParams(savedLanguage ? {} : {lang});
     if (outreach) search.set('ref', 'sp_' + 'z'.repeat(24));
     await page.goto(origin + '/meo-tool4/?' + search, {waitUntil:'load'});
+    const policy = page.locator('#booking-privacy');
+    const formLinks = await page.locator('#reserve a[href], footer a[href]').evaluateAll(links => links.map(link => link.getAttribute('href')));
+    assert.ok(formLinks.every(href => href.startsWith('#')));
+    await page.locator('#footerPrivacy').click();
+    assert.equal(new URL(page.url()).hash, '#booking-privacy');
+    assert.equal(await policy.evaluate(el => el.open), true);
+    assert.equal(await policy.locator('dt').last().innerText(), privacyTitle[index]);
+    assert.equal(await policy.locator('[translate=no]').innerText(), 'info@spady.net');
+    await policy.locator('summary').click();
     if (unavailable) {
       assert.deepEqual(calls, ['GET']);
       assert.equal(await page.locator('#formUnavailable').isVisible(), true);
+      assert.equal(await page.locator('#formUnavailable .policy-contact > span').first().innerText(), fallbackContact[index]);
+      assert.equal(await page.locator('#formUnavailable [translate=no]').innerText(), 'info@spady.net');
       assert.equal(await page.locator('#diagnosisForm').isVisible(), false);
       assert.equal(await page.locator('#applicationSuccess').isVisible(), false);
       return;
@@ -177,6 +190,10 @@ async function scenario(origin, lang, {outreach = false, unavailable = false, sa
     const example = form.locator('label').filter({has: page.locator('[name=consultation]')}).locator('small');
     assert.equal(await page.locator('#reserve-title').textContent(), salonHeading[lang]);
     assert.match(await example.textContent(), consultationExample[lang]);
+    await page.locator('#formPrivacy').click();
+    assert.equal(await policy.evaluate(el => el.open), true);
+    assert.equal(new URL(page.url()).pathname, '/meo-tool4/');
+    await policy.locator('summary').click();
     await page.locator('#hero-cta').evaluate(a => a.click());
     assert.equal(new URL(page.url()).hash, '#reserve');
     await form.locator('[name=store]').fill('架空サロン（模擬専用）');
@@ -249,7 +266,7 @@ try {
   for (const lang of langs) await scenario(live, lang, {outreach:lang==='ja'});
   for (const lang of langs) await scenario(preview, lang);
   await scenario(preview, 'zh-Hant', {savedLanguage:true});
-  await scenario(live, 'ja', {unavailable:true});
+  for (const lang of langs) await scenario(live, lang, {unavailable:true});
   assert.deepEqual(blocked, []);
   assert.deepEqual(userAgentErrors, []);
   console.log(JSON.stringify({results,readinessOff:true,externalNetworkRequests:0,realReceipts:0,realNotifications:0},null,2));

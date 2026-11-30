@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'; form-action 'self'; object-src 'none'; base-uri 'self'">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; form-action 'self'; object-src 'none'; base-uri 'self'">
+  <meta name="format-detection" content="telephone=no,email=no,address=no">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#ffbf55">
   <title data-i18n="meta.title">美容サロン向けAI搭載型MEO・無料診断｜口コミ365・Spady</title>
@@ -14,12 +15,14 @@
   <meta property="og:title" data-i18n-content="meta.title" content="美容サロン向けAI搭載型MEO・無料診断｜口コミ365・Spady">
   <meta property="og:description" data-i18n-content="meta.description" content="美容室・エステ・ネイルサロン向けのGoogleマップ無料診断。キーワードの順位計測、AIによる口コミ返信・評価の分析で、予約や来店につながる改善点を探せます。個人サロンも相談できます。">
   <meta property="og:image" content="https://spady.net/meo-tool4/assets/hero.webp">
-  <link rel="stylesheet" href="./style.css?v=2a258855ac9a">
-  <link rel="stylesheet" href="./diagnosis.css?v=df58f78a96d2">
-  <script defer src="./language.js?v=5518cd773063"></script>
+  <link rel="stylesheet" href="./style.css?v=d4b839ffb57d">
+  <link rel="stylesheet" href="./inline-video.css?v=8f31e01c9f62">
+  <link rel="stylesheet" href="./diagnosis.css?v=109cf9291f72">
+  <script defer src="./language.js?v=7916ec5bc004"></script>
+  <script defer src="./inline-video.js?v=a3bf5a33d4ca"></script>
   <script defer src="./motion.js?v=1629112ab604"></script>
   <script defer src="/meo-tool/form.js?v=k365-path-1"></script>
-  <script defer src="./diagnosis.js?v=0eaccc557a06"></script>
+  <script defer src="./diagnosis.js?v=7953db6d3a5c"></script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">本文へ移動</a>
@@ -46,23 +49,27 @@
       <p class="hero-intro" data-i18n="hero.intro">Googleマップで自店が何番目に見つかるかを計測。口コミで何が評価されたかをAIが分析し、次の接客やメニューの見せ方に生かせます。</p>
       <div class="hero-links"><a id="hero-cta" class="button primary" data-cta="hero" href="#reserve" data-i18n="hero.cta">無料診断を申し込む</a><a class="quiet-link" href="#case-study"><span data-i18n="hero.proof">導入事例を見る</span><i class="down-chevron" aria-hidden="true"></i></a></div>
     </div>
-    <figure class="hero-visual">
-      <div class="hero-scene">
-        <img class="hero-photo" src="./assets/hero.webp" width="1440" height="960" fetchpriority="high" alt="美容サロンでお客様と鏡を見ながら仕上がりを確認するスタッフ" data-i18n-alt="photo.hero">
+    <figure class="hero-visual" aria-labelledby="map-caption">
+      <div class="hero-scene" aria-hidden="true">
+        <img class="area-map" src="./assets/shibuya-map.svg" width="700" height="440" alt="" fetchpriority="high">
+        <div class="map-query"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg><b lang="ja">渋谷 ヘッドスパ</b></div>
+        <span class="map-spot spot-west"></span><span class="map-spot spot-east"></span>
+        <div class="map-place"><i class="map-pin"></i><span data-i18n="map.service">ヘッドスパ</span></div>
         <div class="phone-wrap"><div class="phone">
           <div class="screen">
-            <div class="phone-hardware" aria-hidden="true"><b></b><i></i></div>
-            <div class="phone-app"><span class="mini-logo" aria-hidden="true">✳</span><span data-i18n="phone.title">口コミ返信</span></div>
-            <div class="screen-message">
-              <small data-i18n="phone.guest">お客様の声</small><p data-i18n="phone.review">髪色を一緒に選んでもらえて安心しました。</p>
+            <div class="phone-hardware"></div>
+            <div class="phone-map"><img src="./assets/shibuya-map.svg" width="700" height="440" alt=""><i class="map-pin"></i></div>
+            <div class="place-sheet">
+              <span class="sheet-handle"></span>
+              <div class="sheet-copy"><small data-i18n="map.result">検索結果の例</small><b data-i18n="map.shop">ヘッドスパサロン</b></div>
+              <img class="shop-photo" src="./assets/hero.webp" width="1440" height="960" alt="">
+              <span class="sheet-meta" data-i18n="map.info">メニュー・口コミ</span>
             </div>
-            <div class="screen-message draft">
-              <small><svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="m10 1 2.5 6.5L19 10l-6.5 2.5L10 19l-2.5-6.5L1 10l6.5-2.5z"/></svg><span data-i18n="phone.ai">AIの返信案</span></small><p data-i18n="phone.response">一緒に髪色を選べてうれしかったです。またご相談ください。</p>
-            </div><span class="homebar" aria-hidden="true"></span>
+            <span class="homebar"></span>
           </div>
         </div></div>
       </div>
-      <figcaption data-i18n="hero.caption">スマホ画面は口コミ返信の説明用イメージです。</figcaption>
+      <figcaption id="map-caption" data-i18n="hero.caption">「渋谷 ヘッドスパ」の検索例。地図・店舗は説明用です。</figcaption>
     </figure>
   </div></section>
   <section class="salon-case" id="case-study" aria-labelledby="case-title">
@@ -70,7 +77,10 @@
       <div class="case-heading">
         <p class="section-label" data-i18n="case.kicker">本部公表のサロン事例</p>
         <h2 id="case-title" lang="en">ReZARD Head Spa</h2>
-        <a href="https://365kuchikomi.com/lp/#works" data-i18n="case.source">本部の掲載事例を見る</a>
+        <details class="source-note" id="case-source">
+          <summary data-i18n="case.source">数字の出典と条件</summary>
+          <p data-i18n="case.details">口コミ365本部の公式サイト「導入事例」（2026年12月1日確認）に掲載された、ReZARD Head Spaの数値です。78件は導入後4か月間の口コミ増加数、2位は「渋谷 ヘッドスパ」での検索順位です。</p>
+        </details>
       </div>
       <dl class="case-metrics">
         <div class="case-metric">
@@ -115,23 +125,32 @@
     </div><p class="image-note" data-i18n="industry.note">写真と利用例は、サロンでの運用を想定したイメージです。</p>
   </div></section>
   <section class="video-section" id="video" aria-labelledby="video-title">
-  <div class="wrap video-layout">
-    <div class="video-copy">
-      <p class="section-label" data-i18n="video.kicker">公式チャンネル</p>
-      <h2 id="video-title" data-i18n="video.title">動画で見る口コミ365</h2>
-      <p data-i18n="video.intro">口コミ365がどんなサービスか、公式チャンネルの日本語動画でご覧いただけます。</p>
-      <p class="source-links">
-        <span data-i18n="sources.label">機能説明の出典</span>
-        <a href="https://365kuchikomi.com/lp/#features" data-i18n="sources.features">口コミ365 公式サイト</a>
-        <a href="https://prtimes.jp/main/html/rd/p/000000006.000163728.html" data-i18n="sources.updates">運営会社の機能発表</a>
-      </p>
+    <div class="wrap video-layout">
+      <div class="video-copy">
+        <p class="section-label" data-i18n="video.kicker">公式チャンネル</p>
+        <h2 id="video-title" data-i18n="video.title">動画で見る口コミ365</h2>
+        <p data-i18n="video.intro">口コミ365公式チャンネルの日本語動画「ヒカル・入江社長が高評価した口コミ365とは？」をこのページで再生できます。</p>
+        <details class="source-note" id="video-summary">
+          <summary data-i18n="video.summary">サービスの要点を文章で読む</summary>
+          <p data-i18n="video.summaryText">口コミ365では、近隣でのマップ検索順位や口コミで評価された点を確認できます。たとえば、カラー相談に寄せられた声をAIで整理し、接客やメニューの説明に生かせます。</p>
+        </details>
+        <details class="source-note" id="feature-sources">
+          <summary data-i18n="sources.label">機能説明の出典を確認する</summary>
+          <dl>
+            <div><dt data-i18n="sources.features">口コミ365本部「口コミ365の特徴」「口コミ365の使い方」</dt><dd data-i18n="sources.featureDetails">検索語ごとの順位計測、お客様用アンケートのQRコード、AIによる口コミ返信と分析、売上データ連携時のキーワード分析が紹介されています。</dd></div>
+            <div><dt data-i18n="sources.updates">イエロ株式会社の機能発表（2026年3月17日）</dt><dd data-i18n="sources.updateDetails">運営会社のプレスリリースでは、店舗情報の更新支援、口コミの要約と改善点の提案、一定期間の店舗評価をまとめるレポートを説明しています。</dd></div>
+          </dl>
+        </details>
+      </div>
+      <figure class="video-figure">
+        <div class="inline-video-player" id="salonVideoPlayer">
+          <img id="videoPoster" src="./assets/video-PYlKfw8bIQY.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="">
+          <button type="button" id="videoPlay" class="inline-video-play" hidden><span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M7 4.5a.8.8 0 0 1 1.2-.7l12 7.5a.8.8 0 0 1 0 1.4l-12 7.5a.8.8 0 0 1-1.2-.7z"/></svg><b data-i18n="video.watch">紹介動画を再生</b></span></button>
+        </div>
+        <figcaption><span data-i18n="video.attribution">口コミ365公式チャンネル・日本語音声</span><button type="button" id="videoRetry" class="inline-video-retry" hidden data-i18n="video.retry">動画を読み込み直す</button></figcaption>
+      </figure>
     </div>
-    <a class="video-link" href="https://www.youtube.com/watch?v=PYlKfw8bIQY" target="_blank" rel="noopener noreferrer">
-      <img src="./assets/video-PYlKfw8bIQY.jpg" width="1280" height="720" loading="lazy" alt="">
-      <span class="video-caption"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M7 4.5a.8.8 0 0 1 1.2-.7l12 7.5a.8.8 0 0 1 0 1.4l-12 7.5a.8.8 0 0 1-1.2-.7z"/></svg><span data-i18n="video.watch">YouTubeで紹介動画を見る</span></span>
-    </a>
-  </div>
-</section>
+  </section>
 
   <section class="reserve" id="reserve" aria-labelledby="reserve-title">
     <div class="reserve-grid">
@@ -157,7 +176,11 @@
           <div data-live-copy><strong>お申し込みを受け付けました。</strong><p>後日、口コミ365本部から日程調整のご連絡があります。</p></div>
           <div data-sample-copy hidden><strong>模擬送信が完了しました。</strong><p>プレビューのため、実際のお申し込みは受け付けていません。</p></div>
         </div>
-        <div id="formUnavailable" class="application-result"><p>フォーム受付の準備中です。無料診断をご希望の方は、Spadyへお問い合わせください。</p><p><a href="mailto:info@spady.net?subject=%E5%8F%A3%E3%82%B3%E3%83%9F365%E3%81%AE%E7%84%A1%E6%96%99%E8%A8%BA%E6%96%AD">Spadyにメールで相談する</a></p></div>
+        <div id="formUnavailable" class="application-result" role="status">
+          <p>フォームが表示されない場合は、時間をおいてこのページでもう一度お試しください。</p>
+          <p class="policy-contact"><span>受付についてのお問い合わせ</span><span dir="ltr" translate="no">info<span>@</span>spady.net</span></p>
+          <noscript><p>このフォームを利用するにはJavaScriptを有効にしてください。</p></noscript>
+        </div>
         <form id="diagnosisForm" class="diagnosis-form" data-mode="live" action="/api/meo-tool/diagnosis" enctype="multipart/form-data" hidden method="post">
 
           <label><span>会社名・店舗名（必須）</span><small>個人事業主の方はサロン名をご入力ください。</small><input name="store" maxlength="120" autocomplete="organization" required></label>
@@ -191,14 +214,19 @@
           <p class="application-note" data-live-copy>お申し込みだけで契約やお支払いは発生しません。</p>
 
           <p id="applicationError" class="application-error" role="alert" tabindex="-1" hidden>送信を確認できませんでした。入力内容を確認し、時間をおいて再度お試しください。</p>
-          <noscript><p>このフォームを利用するにはJavaScriptを有効にしてください。</p></noscript>
         </form>
         <div class="booking-foot">
-        <details class="booking-privacy" id="booking-privacy">
+        <details class="booking-privacy" id="booking-privacy" tabindex="-1">
             <summary>申込情報の取り扱い</summary>
             <p>入力情報は、Spadyが受付・紹介管理に利用し、診断のご案内と日程調整のため、同意いただいたうえで口コミ365本部（イエロ株式会社）へ共有します。入力情報は広告計測に送りません。</p>
             <p>メールの専用リンクから申し込んだ場合、Spadyは申込情報と送信先を照合することがあります。</p>
-            <p><a href="/privacy/">Spadyのプライバシーポリシー</a></p>
+            <dl class="policy-info">
+              <dt>申込情報の管理</dt>
+              <dd>Spadyは通信を暗号化し、申込情報を対応に必要な範囲で管理します。不要になった情報は、法令上の保存義務を考慮して削除・整理します。</dd>
+              <dt>個人情報についてのお問い合わせ</dt>
+              <dd>利用目的の確認、開示、訂正、削除、利用停止、第三者提供の停止などは、Spadyへご連絡ください。ご本人であることを確認したうえで、法令に従って対応します。</dd>
+              <dd class="policy-contact"><span>受付窓口　Spady（井上博史）</span><span dir="ltr" translate="no">info<span>@</span>spady.net</span></dd>
+            </dl>
           </details>
         </div>
       </div>
@@ -206,7 +234,7 @@
   </section>
 
 </main>
-<footer><div class="wrap footer-inner"><div><b class="footer-brand">口コミ<span>365</span></b><p data-i18n="footer.intro">紹介窓口はSpady、サービス提供は口コミ365本部（イエロ株式会社）です。</p></div><div class="footer-links"><a id="footerPrivacy" href="#booking-privacy" data-i18n="footer.intake">申込情報の取り扱い</a><a href="/privacy/" data-i18n="footer.privacy">プライバシーポリシー</a></div></div></footer>
+<footer><div class="wrap footer-inner"><div><b class="footer-brand">口コミ<span>365</span></b><p data-i18n="footer.intro">紹介窓口はSpady、サービス提供は口コミ365本部（イエロ株式会社）です。</p></div><div class="footer-links"><a id="footerPrivacy" href="#booking-privacy" data-i18n="footer.intake">申込情報の取り扱い</a></div></div></footer>
 <div class="mobile-cta" id="mobileCta" hidden><a class="button" href="#reserve" data-cta="sticky" data-i18n="hero.cta">無料診断を申し込む</a></div>
 </body>
 </html>

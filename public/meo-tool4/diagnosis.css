@@ -159,6 +159,12 @@
 #reserve .booking-foot { margin-top: 1.5rem; padding-top: .6rem; border-top: 1px solid var(--reserve-line); }
 #reserve .booking-privacy summary { cursor: pointer; min-height: 2.75rem; padding: .55rem 0; color: var(--reserve-accent); font-size: .9rem; font-weight: 650; }
 #reserve .booking-privacy p { font-size: .875rem; color: var(--reserve-muted); line-height: 1.8; margin: .65rem 0; }
+#reserve .policy-info { margin: 1rem 0 0; font-size: .875rem; line-height: 1.8; }
+#reserve .policy-info dt { font-weight: 700; margin-top: 1rem; color: var(--reserve-ink); }
+#reserve .policy-info dd { margin: .25rem 0 0; color: var(--reserve-muted); }
+#reserve .policy-contact { display: grid; justify-items: start; gap: .1rem; }
+#reserve .policy-info .policy-contact { margin-top: .8rem; }
+#reserve .policy-contact [translate=no] { user-select: all; color: var(--reserve-ink); }
 #reserve :focus-visible { outline: 3px solid #a94108; outline-offset: 3px; }
 @media (max-width: 900px) {
   #reserve .reserve-grid { grid-template-columns: minmax(0, 1fr); max-width: 44rem; }
