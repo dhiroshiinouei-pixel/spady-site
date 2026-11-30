@@ -59,13 +59,17 @@ svg { display: block; }
 .adoption b { font: 950 clamp(3.6rem,7.4vw,7rem)/1.08 "Arial Black", Arial, sans-serif; letter-spacing: -.08em; }
 .adoption strong { font: 900 clamp(1.35rem,2.6vw,2.6rem)/1.2 var(--display); color: var(--ink); background: linear-gradient(transparent 64%,var(--yellow) 64%); }
 .pain-grid, .feature-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(14px,1.8vw,28px); }
-.restaurant-case { display: grid; grid-template-columns: minmax(150px, .46fr) minmax(0, 1fr); margin-top: clamp(22px,3.1vw,46px); border: 1px solid #d8dbe6; border-radius: 15px; background: white; overflow: hidden; box-shadow: 0 5px 0 #1720330a; }
-.restaurant-photo { position: relative; min-height: 100%; background: #3c2c25; }
-.restaurant-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.restaurant-photo > span { position: absolute; bottom: 8px; left: 8px; font-size: .75rem; color: white; background: #241c16ce; padding: 2px 7px; border-radius: 3px; }
-.restaurant-evidence { padding: clamp(17px,2.3vw,33px); min-width: 0; }
-.restaurant-evidence h3 { font-size: clamp(1.1rem,1.75vw,1.65rem); letter-spacing: -.025em; line-height: 1.35; }
-.restaurant-evidence h3 + p { margin: 8px 0 17px; font-size: .92rem; }
+.restaurant-case { display: grid; grid-template-columns: minmax(215px,.64fr) minmax(0,1.36fr); max-width: 1024px; margin: clamp(22px,3.1vw,40px) auto 0; border: 1px solid #d8dbe6; border-radius: 14px; overflow: hidden; background: white; }
+.case-profile { display: flex; flex-direction: column-reverse; justify-content: center; align-items: flex-start; gap: 17px; padding: clamp(20px,2.6vw,32px); background: #fff8ea; border-inline-end: 1px solid #e8dcc7; }
+.case-identity { min-width: 0; }
+.case-identity .section-label { margin: 0 0 10px; }
+.case-identity h3 { font-size: clamp(1.25rem,2.3vw,2.1rem); line-height: 1.2; letter-spacing: -.035em; }
+.case-identity .trade-name { display: block; margin-bottom: 4px; font-size: .69rem; line-height: 1.35; font-weight: 700; letter-spacing: .045em; color: #51493e; }
+.restaurant-photo { width: 124px; max-width: 100%; margin: 0; }
+.restaurant-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; object-position: 50% 61%; border-radius: 7px; }
+.restaurant-photo figcaption { margin-top: 3px; font-size: .69rem; line-height: 1.35; color: #5d5146; }
+.restaurant-evidence { padding: clamp(18px,2.6vw,32px); min-width: 0; }
+.restaurant-evidence > p { margin: 0 0 14px; font-size: .92rem; }
 .restaurant-evidence table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: start; font-size: .89rem; }
 .restaurant-evidence caption { text-align: start; margin-bottom: 5px; color: var(--navy); font-size: .84rem; font-weight: 750; }
 .restaurant-evidence :is(th,td) { padding: 8px 5px; line-height: 1.45; border-bottom: 1px solid var(--line); }
@@ -80,6 +84,7 @@ svg { display: block; }
 .case-source { display: flex; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; margin-top: 13px; color: var(--muted); font-size: .75rem; }
 .case-source a { font-weight: 650; }
 .section, .reserve { padding-block: clamp(52px,5.8vw,88px); }
+html:not(:lang(ja)) .phrase-break { display: none; }
 .section-head { margin: 0 auto clamp(24px,3vw,40px); text-align: center; }
 .section-label, .band-label { color: var(--navy); font-size: .83rem; font-weight: 850; line-height: 1.5; margin-bottom: 7px; }
 .section-label::before { content:""; display:inline-block; vertical-align: middle; width: 15px; height: 4px; margin-right: 7px; border-radius: 4px; background: var(--orange); }
@@ -226,9 +231,13 @@ details[open] > summary::after { content:"−"; }
   .adoption > p { gap: 3px; }
   .pain-grid, .feature-grid { grid-template-columns: 1fr; gap: 10px; }
   .restaurant-case { grid-template-columns: minmax(0,1fr); }
-  .restaurant-photo { height: 135px; min-height: 0; }
-  .restaurant-photo img { object-position: center 53%; }
-  .restaurant-evidence { padding: 15px 12px; }
+  .case-profile { display: grid; grid-template-columns: minmax(0,1fr) clamp(68px,20vw,90px); align-items: center; gap: 12px; padding: 15px; border-inline-end: 0; border-bottom: 1px solid #e8dcc7; }
+  .case-identity .section-label { margin-bottom: 6px; font-size: .72rem; }
+  .case-identity h3 { font-size: 1.28rem; }
+  .case-identity .trade-name { font-size: .64rem; }
+  .restaurant-photo { width: 100%; }
+  .restaurant-photo figcaption { text-align: center; }
+  .restaurant-evidence { padding: 14px; }
   .restaurant-evidence table { font-size: .82rem; }
   .restaurant-evidence th:first-child { width: 46%; }
   .case-source { font-size: .75rem; }
