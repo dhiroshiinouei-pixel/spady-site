@@ -14,6 +14,6 @@
 | Googleマップの無料診断 | [口コミ365本部の無料診断案内](https://365kuchikomi.com/lp/#freecheck)と[Spady紹介窓口の受付案内](https://spady.net/meo-tool2/#reserve) | 本部によるオンライン相談に向けた申し込み。 |
 | 公式紹介動画とサムネイル | [YouTubeの動画ページ](https://www.youtube.com/watch?v=PYlKfw8bIQY)、[YouTube配信元のサムネイル](https://i.ytimg.com/vi/PYlKfw8bIQY/maxresdefault.jpg) | YouTube oEmbedで投稿者「口コミ365公式チャンネル」と動画IDを確認。`/meo-tool2/` と同じ動画を案内する。 |
 
-美容室のカラー最終受付、エステサロンの初回カウンセリングを含む所要時間、ネイルサロンのデザイン・ジェルオフに応じた予約枠は、実際の掲載情報を確認する場面として作成した利用例。4点の写真はこのLP専用に生成したイメージ。ファーストビューは「渋谷 ヘッドスパ」という検索の説明図。地図は[渋谷区の通り案内](https://www.city.shibuya.tokyo.jp/bunka/bunkazai/bunkazai/street.html)を参考に描画した独自の略図。ピンと店舗カードは架空の例を示す。ReZARD Head Spaの実績は本部掲載の同店の数値に基づく。
+美容室のカラー最終受付、エステサロンの初回カウンセリングを含む所要時間、ネイルサロンのデザイン・ジェルオフに応じた予約枠は、実際の掲載情報を確認する場面として作成した利用例。業種別の写真と地図内のサロン写真の計4点はこのLP専用に生成したイメージ。紹介者の氏名・肩書き・拠点・支援分野と顔写真は、[Spadyが公開している本人紹介](https://spady.net/meo-tool2/#profile)と同じものを使用。紹介文の例は美容サロンの予約場面に合わせている。ファーストビューは「渋谷 ヘッドスパ」という検索の説明図。地図は[渋谷区の通り案内](https://www.city.shibuya.tokyo.jp/bunka/bunkazai/bunkazai/street.html)を参考に描画した独自の略図。ピンと店舗カードは架空の例を示す。ReZARD Head Spaの実績は本部掲載の同店の数値に基づく。
 
 公式サムネイルは1280 × 720 px。確認時のYouTube配信画像、飲食店版の画像、新規LPの `assets/video-PYlKfw8bIQY.jpg` は同一内容で、SHA-256は `6ba1b4f75b34567ff6a44416e4832e0af0d31b359f78d9550bdbcbbbc831d20b`。

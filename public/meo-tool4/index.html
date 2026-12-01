@@ -15,10 +15,10 @@
   <meta property="og:title" data-i18n-content="meta.title" content="チームで運営する美容サロンのGoogleマップ対策｜口コミ365・Spady">
   <meta property="og:description" data-i18n-content="meta.description" content="複数スタッフ・複数店舗の美容サロン向け。口コミ返信や店舗情報の更新を、担当者ひとりに頼らず続ける方法を無料診断でご相談いただけます。">
   <meta property="og:image" content="https://spady.net/meo-tool4/assets/hero.webp">
-  <link rel="stylesheet" href="./style.css?v=9f735a796fd0">
+  <link rel="stylesheet" href="./style.css?v=c785aa215e09">
   <link rel="stylesheet" href="./inline-video.css?v=8f31e01c9f62">
   <link rel="stylesheet" href="./diagnosis.css?v=109cf9291f72">
-  <script defer src="./language.js?v=dbd90fe6bba2"></script>
+  <script defer src="./language.js?v=f2d9c97992c7"></script>
   <script defer src="./inline-video.js?v=a3bf5a33d4ca"></script>
   <script defer src="./motion.js?v=1629112ab604"></script>
   <script defer src="/meo-tool/form.js?v=k365-qualification-1"></script>
@@ -133,30 +133,41 @@
     </div><p class="image-note" data-i18n="industry.note">写真と利用例は、サロンでの運用を想定したイメージです。</p>
   </div></section>
   <section class="video-section" id="video" aria-labelledby="video-title">
-    <div class="wrap video-layout">
-      <div class="video-copy">
-        <p class="section-label" data-i18n="video.kicker">公式チャンネル</p>
-        <h2 id="video-title" data-i18n="video.title">動画で見る口コミ365</h2>
-        <p data-i18n="video.intro">口コミ365公式チャンネルの日本語動画「ヒカル・入江社長が高評価した口コミ365とは？」をこのページで再生できます。</p>
-        <details class="source-note" id="video-summary">
-          <summary data-i18n="video.summary">サービスの要点を文章で読む</summary>
-          <p data-i18n="video.summaryText">口コミ365では、近隣でのマップ検索順位や口コミで評価された点を確認できます。たとえば、カラー相談に寄せられた声をAIで整理し、接客やメニューの説明に生かせます。</p>
-        </details>
-        <details class="source-note" id="feature-sources">
-          <summary data-i18n="sources.label">機能説明の出典を確認する</summary>
-          <dl>
-            <div><dt data-i18n="sources.features">口コミ365本部「口コミ365の特徴」「口コミ365の使い方」</dt><dd data-i18n="sources.featureDetails">本部の公式案内には、検索語ごとの順位計測、アンケート用QRコード、AIによる口コミ返信・分析機能が掲載されています。</dd></div>
-            <div><dt data-i18n="sources.updates">イエロ株式会社の機能発表（2026年3月17日）</dt><dd data-i18n="sources.updateDetails">運営会社のプレスリリースでは、店舗情報の更新支援、口コミの要約と改善点の提案、一定期間の店舗評価をまとめるレポートを説明しています。</dd></div>
-          </dl>
-        </details>
-      </div>
-      <figure class="video-figure">
-        <div class="inline-video-player" id="salonVideoPlayer">
-          <img id="videoPoster" src="./assets/video-PYlKfw8bIQY.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="">
-          <button type="button" id="videoPlay" class="inline-video-play" hidden><span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M7 4.5a.8.8 0 0 1 1.2-.7l12 7.5a.8.8 0 0 1 0 1.4l-12 7.5a.8.8 0 0 1-1.2-.7z"/></svg><b data-i18n="video.watch">紹介動画を再生</b></span></button>
+    <div class="wrap video-wrap">
+      <article id="profile" class="profile-intro" aria-labelledby="profile-title">
+        <p class="section-label" data-i18n="profile.kicker">Spadyからのご紹介</p>
+        <h2 id="profile-title"><span data-i18n="profile.lead">広告を出す前に、</span><wbr><span data-i18n="profile.title">私ならGoogleマップを整えます。</span></h2>
+        <p class="profile-message" data-i18n="profile.message">店舗のMeta広告やLINE公式アカウントの構築を支援しています。広告でサロンを知ったあと、「仕事帰りにカラーを頼めるかな」と、予約の前にGoogleマップを開く方もいます。最終受付や施術メニューがすぐに分かるか。口コミへの返信から、お店の雰囲気が伝わるか。私ならまず、初めてのお客様の目線でそこを見直します。</p>
+        <div class="profile-byline">
+          <img src="/profile.jpg" width="320" height="320" loading="lazy" decoding="async" alt="">
+          <div><strong data-i18n="profile.name">Spady 代表　井上 博史</strong><small data-i18n="profile.location">拠点：北海道・小樽</small></div>
         </div>
-        <figcaption><span data-i18n="video.attribution">口コミ365公式チャンネル・日本語音声</span><button type="button" id="videoRetry" class="inline-video-retry" hidden data-i18n="video.retry">動画を読み込み直す</button></figcaption>
-      </figure>
+      </article>
+      <div class="video-layout">
+        <figure class="video-figure">
+          <div class="inline-video-player" id="salonVideoPlayer">
+            <img id="videoPoster" src="./assets/video-PYlKfw8bIQY.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            <button type="button" id="videoPlay" class="inline-video-play" hidden><span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M7 4.5a.8.8 0 0 1 1.2-.7l12 7.5a.8.8 0 0 1 0 1.4l-12 7.5a.8.8 0 0 1-1.2-.7z"/></svg><b data-i18n="video.watch">紹介動画を再生</b></span></button>
+          </div>
+          <figcaption><span data-i18n="video.attribution">口コミ365公式チャンネル・日本語音声</span><button type="button" id="videoRetry" class="inline-video-retry" hidden data-i18n="video.retry">動画を読み込み直す</button></figcaption>
+        </figure>
+        <div class="video-copy">
+          <p class="section-label" data-i18n="video.kicker">公式チャンネル</p>
+          <h2 id="video-title" data-i18n="video.title">動画で見る口コミ365</h2>
+          <p data-i18n="video.intro">口コミ365公式チャンネルの日本語動画「ヒカル・入江社長が高評価した口コミ365とは？」をこのページで再生できます。</p>
+          <details class="source-note" id="video-summary">
+            <summary data-i18n="video.summary">サービスの要点を文章で読む</summary>
+            <p data-i18n="video.summaryText">口コミ365では、近隣でのマップ検索順位や口コミで評価された点を確認できます。たとえば、カラー相談に寄せられた声をAIで整理し、接客やメニューの説明に生かせます。</p>
+          </details>
+          <details class="source-note" id="feature-sources">
+            <summary data-i18n="sources.label">機能説明の出典を確認する</summary>
+            <dl>
+              <div><dt data-i18n="sources.features">口コミ365本部「口コミ365の特徴」「口コミ365の使い方」</dt><dd data-i18n="sources.featureDetails">本部の公式案内には、検索語ごとの順位計測、アンケート用QRコード、AIによる口コミ返信・分析機能が掲載されています。</dd></div>
+              <div><dt data-i18n="sources.updates">イエロ株式会社の機能発表（2026年3月17日）</dt><dd data-i18n="sources.updateDetails">運営会社のプレスリリースでは、店舗情報の更新支援、口コミの要約と改善点の提案、一定期間の店舗評価をまとめるレポートを説明しています。</dd></div>
+            </dl>
+          </details>
+        </div>
+      </div>
     </div>
   </section>
 
