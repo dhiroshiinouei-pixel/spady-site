@@ -1,6 +1,91 @@
 (() => {
   'use strict';
   const copy = {
+  "plan.kicker": [
+    "料金と役割分担",
+    "Pricing and responsibilities",
+    "費用與分工",
+    "费用与分工"
+  ],
+  "plan.title": [
+    "無料で診断。有料導入はそのあとに。",
+    "Get a free assessment before choosing a paid plan.",
+    "先免費診斷，再決定是否付費導入。",
+    "先免费诊断，再决定是否付费使用。"
+  ],
+  "plan.name": [
+    "主にご紹介するAIアシスタントプラン",
+    "Featured plan: AI Assistant",
+    "主要推薦：AI 助理方案",
+    "主要推荐：AI 助手方案"
+  ],
+  "plan.price": [
+    "月額33,000円（税込）",
+    "¥33,000 per month (tax included)",
+    "每月 33,000 日圓（含稅）",
+    "每月 33,000 日元（含税）"
+  ],
+  "plan.term": [
+    "最低利用期間：3か月",
+    "Minimum term: 3 months",
+    "最短使用期間：3 個月",
+    "最短使用期限：3 个月"
+  ],
+  "plan.cost": [
+    "初期費用の有無、複数院の料金、追加費用は、運営する院数や必要な支援に合わせて本部へご確認ください。",
+    "Ask the operator about setup fees, multi-location pricing and any additional costs for the support you need.",
+    "初期費用、多院所費用及其他費用，請依院所數量與所需支援向總部確認。",
+    "初期费用、多机构费用及其他费用，请根据机构数量与所需支持向总部确认。"
+  ],
+  "plan.aiTitle": [
+    "AIが支援すること",
+    "What AI assists with",
+    "AI 協助事項",
+    "AI 协助事项"
+  ],
+  "plan.aiBody": [
+    "Googleの口コミ返信や最新情報の投稿をAIが定期的に支援します。返信の確認・公開の流れや自動化の設定は、本部にご相談ください。",
+    "AI regularly assists with Google review replies and update posts. Ask the operator how review, publication and automation are configured.",
+    "AI 定期協助回覆 Google 評論及發布最新消息。請向總部確認校對、發布流程及自動化設定。",
+    "AI 定期协助回复 Google 评价及发布最新消息。请向总部确认审核、发布流程及自动化设置。"
+  ],
+  "plan.clinicTitle": [
+    "院側で用意・確認すること",
+    "What your clinic prepares and checks",
+    "院所需準備與確認的事項",
+    "机构需准备与确认的事项"
+  ],
+  "plan.clinicBody": [
+    "院ごとの受付時間・アクセス・写真などを用意し、掲載内容が正しいか確認します。返信で来院者の個人情報や施術内容に触れないよう、院内で確認の担当を決めておくと安心です。",
+    "Prepare each location’s reception hours, directions and photos, and check that the listings are accurate. Assign someone to check that replies do not reveal visitors’ personal or treatment details.",
+    "準備各院所的接待時間、交通資訊及照片，確認刊登內容正確。可指定人員確認回覆未揭露來訪者的個資或服務細節。",
+    "准备各家机构的接待时间、交通信息与照片，确认发布内容准确。可指定人员检查回复是否泄露来访者的个人信息或服务细节。"
+  ],
+  "plan.hqTitle": [
+    "本部が担当すること",
+    "What the operator handles",
+    "總部負責事項",
+    "总部负责事项"
+  ],
+  "plan.hqBody": [
+    "口コミ365本部がオンライン無料診断、契約・サービス提供を担当します。対象プランでは、口コミ返信の初期設定やアンケート設計も支援します。",
+    "The Kuchikomi365 operator handles the free online assessment, agreements and service delivery. The featured plan also supports initial review-reply setup and survey design.",
+    "口コミ365 總部負責線上免費診斷、簽約及提供服務。此方案也協助評論回覆的初期設定及問卷設計。",
+    "口コミ365 总部负责在线免费诊断、签约及提供服务。本方案也协助评价回复的初始设置及问卷设计。"
+  ],
+  "plan.cta": [
+    "自院に合うか、無料で相談する",
+    "Ask if it fits your clinic, free of charge",
+    "免費諮詢是否適合您的院所",
+    "免费咨询是否适合您的机构"
+  ],
+  "plan.nav": [
+    "料金",
+    "Pricing",
+    "費用",
+    "费用"
+  ],
+
   "meta.title": [
     "接骨院・整体院オーナー向けAI搭載型MEOシステム｜口コミ365・Spady",
     "AI-powered Google Maps marketing for judo therapy and seitai practice owners | Kuchikomi365 & Spady",
@@ -68,22 +153,22 @@
     "面向接骨院、整骨院和整体院经营者"
   ],
   "hero.a": [
-    "AIが検索順位も口コミも",
-    "Maps rankings, reviews",
-    "用 AI 改善搜尋排名、",
-    "用 AI 改善搜索排名、"
+    "口コミ返信や情報更新。",
+    "Review replies and listing updates.",
+    "回覆評論、更新院所資訊。",
+    "回复评价、更新机构信息。"
   ],
   "hero.b": [
-    "店舗評価もまとめて改善。",
-    "and ratings, with AI.",
-    "評論回覆與院所評價。",
-    "评价回复与门店评分。"
+    "Google マップの運用を続けやすく。",
+    "Make Google Maps easier to manage.",
+    "讓 Google 地圖管理更容易。",
+    "让 Google 地图管理更轻松。"
   ],
   "hero.lead": [
-    "口コミ365は、Google マップでの集客を支えるAI搭載型MEOシステムです。院ごとの検索順位と来院者の声を把握し、来院数と売上の向上に役立てられます。",
-    "Kuchikomi365 helps owners reach local visitors on Google Maps and grow bookings and revenue. See how each practice ranks and what visitors say about their experience.",
-    "口コミ365 是協助院所爭取更多來客、提升營收的 AI 地圖行銷系統。經營者可以逐一查看各院所的地區搜尋排名與來訪者的意見。",
-    "口コミ365 是帮助院所争取更多来访者、提升营收的 AI 地图营销系统。经营者可以逐一查看各院所的本地搜索排名和来访者的意见。"
+    "口コミ365は、Google マップでの見え方を確認し、口コミ返信をAIで支援するサービスです。受付の交代時や複数院の運営でも、各院の掲載情報と対応状況を確認しやすくなります。",
+    "Kuchikomi365 helps you track how clinics appear on Google Maps and uses AI to assist with review replies. Check listings and replies across shifts and locations.",
+    "口コミ365 協助您查看各院所在 Google 地圖上的顯示情況，並以 AI 輔助回覆評論。交班或管理多間院所時，也能方便確認資訊與回覆進度。",
+    "口コミ365 可帮助您查看各家机构在 Google 地图上的展示情况，并用 AI 辅助回复评价。交班或管理多家机构时，也能方便查看信息与回复进度。"
   ],
   "hero.cta": [
     "自院の無料診断を申し込む",
@@ -326,10 +411,10 @@
     "官方功能列表"
   ],
   "case.k": [
-    "本部公表の導入事例｜歯科医院",
-    "Published case · Dental practice",
-    "總部公布案例・牙科診所",
-    "总部公布案例・牙科诊所"
+    "本部公表の他業種の参考事例｜歯科医院",
+    "Operator’s published example from another sector · Dental practice",
+    "總部公開的其他產業參考案例｜牙科診所",
+    "总部公开的其他行业参考案例｜牙科诊所"
   ],
   "case.stat": [
     "件増加",
