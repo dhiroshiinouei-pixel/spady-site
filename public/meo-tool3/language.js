@@ -3,6 +3,13 @@
 
   // English, Simplified Chinese and Traditional Chinese. Japanese comes from the HTML.
   const translations = {
+    "Spadyからのご紹介": ["A note from Spady", "来自 Spady 的推荐", "來自 Spady 的推薦"],
+    "広告を出す前に、": ["Before running ads, ", "投放广告前，", "投放廣告前，"],
+    "私ならGoogleマップを整えます。": ["I’d start with the Google Maps listing.", "我会先完善 Google 地图上的住宿信息。", "我會先整理好 Google 地圖上的旅宿資訊。"],
+    "私は、店舗や事業者のMeta広告とLINE公式アカウントの構築を支援しています。": ["I help shops and other businesses run ads on Meta and set up their LINE Official Accounts.", "我协助商家投放 Meta 广告，并建立 LINE 官方账号。", "我協助商家投放 Meta 廣告，並建置 LINE 官方帳號。"],
+    "「駅から宿までどう歩くのか」「部屋は写真の印象どおりか」。広告で宿を知った方も、予約の前に地図や口コミで確かめたいことがあります。宿の良さがそこで伝わるように、宿泊施設のオーナーの皆さまに口コミ365をご紹介しています。": ["“How do I walk there from the station? Does the room look like the photos?” Guests who discover a property through an ad may still turn to Maps and guest reviews before booking. I recommend Kuchikomi365 to hotel and ryokan owners to help those guests get a real sense of the stay.", "“从车站怎么走到旅馆？”“客房和照片里看起来一样吗？” 旅客即使通过广告认识了您的旅馆，预订前也会看看地图和住客评价。我向酒店与日式旅馆业主推荐口コミ365，希望旅客在查找这些信息时，也能了解您旅馆的特色。", "「從車站怎麼走到旅館？」「客房和照片裡看起來一樣嗎？」旅客即使透過廣告認識了您的旅宿，訂房前也會看看地圖與住客評論。我向旅宿業主推薦口コミ365，希望旅客查找這些資訊時，也能看見您旅宿的特色。"],
+    "Spady 代表　井上 博史": ["Hiroshi Inoue, founder of Spady", "Spady 创办人　井上博史", "Spady 創辦人　井上博史"],
+    "拠点：北海道・小樽": ["Based in Otaru, Hokkaido, Japan", "所在地：日本北海道小樽", "所在地：日本北海道小樽"],
     "ホテル・旅館の支配人・運営責任者へ": ["For hotel and ryokan owners and managers", "面向酒店与日式旅馆的经营者和运营负责人", "給飯店與日式旅館的經營者和營運主管"],
     "フロントが忙しくても、": ["Even when the front desk is busy,", "即使前台忙碌，", "即使櫃檯忙碌，"],
     "地図と口コミを整える。": ["keep your Maps listing and replies up to date.", "也能持续维护地图信息与评价。", "也能持續維護地圖資訊與評論。"],

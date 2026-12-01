@@ -1,3 +1,21 @@
+.host-profile, .official-movie { background: #eef1e9; }
+.host-profile { padding-block: clamp(2.8rem, 5vw, 4.75rem) clamp(1.3rem, 2.5vw, 2.2rem); }
+.profile-layout { display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr); gap: clamp(2rem,5vw,5.25rem); align-items: start; }
+.host-profile h2 { font-size: clamp(1.8rem, 2.55vw, 2.65rem); line-height: 1.5; margin-top: .6rem; }
+.host-profile h2 span, .profile-signature small { display: block; }
+.profile-note { max-width: 43rem; }
+.profile-note p { line-height: 1.9; }
+.profile-note p + p { margin-top: .55rem; }
+.profile-signature { display: flex; align-items: center; gap: .85rem; margin-top: 1.15rem; }
+.profile-signature img { flex: none; width: 3.5rem; height: 3.5rem; border-radius: 50%; object-fit: cover; }
+.profile-signature strong { font-size: 1.05rem; }
+.profile-signature small { color: var(--muted); font-size: .86rem; }
+.official-movie { padding-top: 0; }
+.official-movie-heading { border-top: 1px solid var(--line); padding-top: clamp(1.25rem, 2.2vw, 2rem); }
+@media (max-width: 850px) {
+  .profile-layout { grid-template-columns: 1fr; gap: 1rem; }
+  .host-profile h2 { font-size: clamp(1.42rem, 5.75vw, 2.15rem); }
+}
 .official-movie-heading { margin-bottom: clamp(1.1rem, 2.5vw, 2rem); }
 .official-movie-figure { margin: 0; }
 .official-player {
