@@ -206,6 +206,7 @@ footer { background: #fff8eb; padding-block: 30px; }
   .phone-wrap { width: clamp(118px,35%,184px); }
   .screen, .phone::after { border-width: 4px; border-radius: 18px; }
   .hero-intro { grid-row: 6; margin-top: 12px; }
+  .profile-intro h2:lang(ja) span { display: block; width: 100%; }
   .section-top { margin-bottom: 23px; }
   .industry-grid, .handover-grid, .video-layout { grid-template-columns: minmax(0,1fr); }
   .industry-grid { gap: 32px; }
@@ -285,3 +286,13 @@ footer { background: #fff8eb; padding-block: 30px; }
 .plan-cost { margin-block: .65rem 1rem; }
 @media (max-width: 760px) { .operation-grid, .plan-layout { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 440px) { .footer-links { flex-wrap: wrap; } }
+
+.site-policy { margin-top: .5rem; font-size: .9rem; }
+.site-policy summary { width: fit-content; margin-left: auto; padding: .6rem 0; color: var(--navy); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.site-policy .policy-language { display: none; max-width: 56rem; padding-block: 1rem; }
+html:lang(ja) .site-policy [lang="ja"], html:lang(en) .site-policy [lang="en"],
+html:lang(zh-Hant) .site-policy [lang="zh-Hant"], html:lang(zh-Hans) .site-policy [lang="zh-Hans"] { display: block; }
+.site-policy .policy-date { margin-top: .5rem; font-size: .85rem; }
+.site-policy dt { margin-top: 1.25rem; color: var(--ink); font-weight: 700; }
+.site-policy dd { margin-top: .25rem; }
+@media (max-width: 700px) { .site-policy summary { margin-left: 0; } }
