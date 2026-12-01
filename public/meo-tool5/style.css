@@ -280,3 +280,18 @@ html:lang(en) .hero h1 { letter-spacing:-.055em; }
     radial-gradient(circle at 1.35rem 2.4rem,#101622 0 .24rem,#5d6373 .26rem .36rem,transparent .38rem),
     linear-gradient(125deg,#596271,#313746 75%);
 }
+
+/* Pricing and operating responsibilities, before the free assessment. */
+.clinic-plan { background:#fff7ea; border-block:1px solid #f0dec5; }
+.clinic-plan h2 { font-size:clamp(1.75rem,2.65vw,2.75rem); }
+.clinic-plan-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:clamp(1.25rem,3.5vw,3.25rem); align-items:start; margin-top:1.5rem; }
+.clinic-plan-summary { background:#fff; border:1px solid #ecd6b7; border-radius:1rem; padding:clamp(1rem,3vw,2rem); }
+.clinic-plan-summary p { margin-bottom:.55rem; }
+.clinic-plan-summary .clinic-plan-price { color:var(--navy); font-size:clamp(1.35rem,2.3vw,2rem); font-weight:800; line-height:1.45; }
+.clinic-plan-term { font-weight:700; }
+.clinic-plan-summary .button { margin-top:.65rem; text-align:center; }
+.clinic-plan-roles { display:grid; gap:1rem; }
+.clinic-plan-roles > div { border-top:2px solid #e7a44a; padding-top:.75rem; }
+.clinic-plan-roles h3 { margin-bottom:.25rem; font-size:1.12rem; }
+.clinic-plan-roles p { color:var(--text); }
+@media (max-width:720px) { .clinic-plan-grid { grid-template-columns:minmax(0,1fr); } }
