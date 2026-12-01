@@ -206,6 +206,8 @@ footer { background: #fff8eb; padding-block: 30px; }
   .phone-wrap { width: clamp(118px,35%,184px); }
   .screen, .phone::after { border-width: 4px; border-radius: 18px; }
   .hero-intro { grid-row: 6; margin-top: 12px; }
+  .profile-intro h2:lang(ja) { font-size: clamp(1.34rem,5.55vw,1.62rem); }
+  .profile-intro h2:lang(ja) wbr { display: none; }
   .profile-intro h2:lang(ja) span { display: block; width: 100%; }
   .section-top { margin-bottom: 23px; }
   .industry-grid, .handover-grid, .video-layout { grid-template-columns: minmax(0,1fr); }
