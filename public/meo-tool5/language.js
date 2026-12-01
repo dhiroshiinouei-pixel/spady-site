@@ -492,6 +492,54 @@
     "12th",
     "第12名",
     "第12名"
+  ],
+  "profile.label": [
+    "Spadyからのご紹介",
+    "A note from Spady",
+    "來自 Spady 的推薦",
+    "来自 Spady 的推荐"
+  ],
+  "profile.before": [
+    "広告を出す前に、",
+    "Before running ads,",
+    "在投放廣告之前，",
+    "在投放广告之前，"
+  ],
+  "profile.advice": [
+    "私ならGoogleマップを整えます。",
+    "I’d improve your Google Maps listing.",
+    "我會先完善 Google 地圖資料。",
+    "我会先完善 Google 地图资料。"
+  ],
+  "profile.bio": [
+    "今は店舗や事業者のMeta広告とLINE公式アカウントの構築を支援しています。現場で実感するのは、広告で知ったお店でも、来店前には営業時間や口コミを地図で確認する人がいることです。地域の店舗なら、Googleビジネスプロフィールは集客費用を抑えながら見直せる、優先度の高い入口だと考えています。",
+    "I help businesses with Meta ads and LINE Official Accounts. What I’ve seen is that even when people discover a business through an ad, many check its hours and reviews on a map before visiting. For local businesses, a Google Business Profile is one of the first places I’d improve without increasing ad spend.",
+    "我現在幫助商家投放 Meta 廣告和建置 LINE 官方帳號。實際工作中我發現，即使顧客是從廣告認識一家店的，也會在到店前查看地圖上的營業時間和評論。對本地商家而言，完善 Google 商家檔案是一個不必增加廣告支出就能先做的改善。",
+    "我现在帮助商家投放 Meta 广告和搭建 LINE 官方账号。实际工作中我发现，即使顾客是从广告认识一家店的，也会在到店前查看地图上的营业时间和评价。对本地商家而言，完善 Google 商家资料是一个不必增加广告支出就能先做的改善。"
+  ],
+  "profile.photo": [
+    "Spady代表の井上博史",
+    "Hiroshi Inoue, founder of Spady",
+    "Spady 創辦人井上博史",
+    "Spady 创办人井上博史"
+  ],
+  "profile.name": [
+    "Spady 代表　井上 博史",
+    "Hiroshi Inoue, founder of Spady",
+    "Spady 創辦人　井上博史",
+    "Spady 创办人　井上博史"
+  ],
+  "profile.location": [
+    "拠点：北海道・小樽",
+    "Based in Otaru, Hokkaido, Japan",
+    "所在地：日本北海道小樽",
+    "所在地：日本北海道小樽"
+  ],
+  "video.channel": [
+    "口コミ365公式チャンネル（日本語）",
+    "Kuchikomi365 official channel · Japanese",
+    "口コミ365 官方頻道（日語）",
+    "口コミ365 官方频道（日语）"
   ]
 };
   const locales = ['ja', 'en', 'zh-Hant', 'zh-Hans'];
