@@ -249,3 +249,10 @@ html:lang(en) .hero h1 { font-size: clamp(1.85rem,3.42vw,3.55rem); letter-spacin
 .plan-price .plan-free { margin-top: .85rem; padding-top: .85rem; border-top: 1px solid #c8cfc4; font-weight: 650; }
 .plan-contact { margin-top: 1.25rem; color: var(--muted); }
 @media (max-width: 760px) { .plan-layout { grid-template-columns: minmax(0, 1fr); } }
+
+.direct-booking { background: #f1f2e9; border-block: 1px solid var(--line); }
+.direct-booking .journey-layout { align-items: start; }
+.direct-booking .section-head { margin-bottom: 0; }
+.direct-period { padding-top: .85rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .93rem; line-height: 1.75; }
+
+.direct-booking p.direct-formula { margin-top: .5rem; color: var(--ink); font-weight: 650; line-height: 1.55; }

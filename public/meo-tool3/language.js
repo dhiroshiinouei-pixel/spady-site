@@ -3,6 +3,45 @@
 
   // English, Simplified Chinese and Traditional Chinese. Japanese comes from the HTML.
   const translations = {
+    "公式サイトの予約件数 ÷ 全予約件数 × 100": ["Website bookings ÷ total bookings × 100", "官网预订数 ÷ 总预订数 × 100", "官網訂房數 ÷ 總訂房數 × 100"],
+    "ホテル・旅館のオーナー・支配人へ": ["For hotel and ryokan owners and managers", "给酒店与日式旅馆的业主和经理", "給飯店與日式旅館的業主及經理"],
+    "口コミ返信の時間を、": ["Less time drafting replies.", "少花时间写回复，", "少花時間寫回覆，"],
+    "おもてなしへ。": ["More time for guests.", "多留时间待客。", "把時間留給住客。"],
+    "チェックインが重なる夕方、外国語の口コミまで手が回らない。口コミ365のAIが返信を下書きします。スタッフは内容を確かめ、その日のやり取りを添えて返信できます。": ["When several guests arrive at once, a review in another language can wait all evening. With Kuchikomi365, AI drafts a reply. Your team checks the details and adds a personal note from the stay.", "傍晚好几位客人同时入住时，外语评价往往顾不上回复。口コミ365 的 AI 可以先拟好草稿，员工核对内容、补上当天与住客交流的细节，就能回复。", "傍晚好幾組客人同時入住時，外語評論往往顧不上回覆。口コミ365 的 AI 可以先擬好草稿，員工確認內容，再補上當天與住客互動的細節就能回覆。"],
+    "多言語アンケート": ["Multilingual guest surveys", "多语言住客问卷", "多語住客問卷"],
+    "山梨県の1施設の実績。出典：口コミ365公式「導入事例」。": ["Results from one property in Yamanashi, published in Kuchikomi365’s case studies.", "山梨县一家住宿设施的实际结果。来源：口コミ365 官方案例。", "山梨縣一家旅宿的實際成果。出處：口コミ365 官方案例。"],
+    "82件は導入から4か月間に増えた口コミの数です。順位は「山梨 サウナ」で検索した際の本部公表値で、計測日・地点の記載はありません（2026年12月2日確認）。": ["The 82 reviews were added in the first four months. The rank is the one Kuchikomi365 reports for the Japanese search “山梨 サウナ” (Yamanashi sauna). The case study does not specify the ranking date or search location. Checked 2 December 2026.", "82条是使用服务后四个月内新增的评价数。排名是口コミ365总部公布的日语关键词“山梨 サウナ”（山梨桑拿）搜索结果，未注明测量日期或地点。核对日期：2026年12月2日。", "82則為導入後四個月的新增評論數。排名為口コミ365總部公布的日文關鍵字「山梨 サウナ」（山梨三溫暖）搜尋結果，未註明量測日期或地點。核對日期：2026年12月2日。"],
+    "訪日客の宿探し": ["Planning a stay in Japan", "访日旅客如何找住宿", "訪日旅客如何找住宿"],
+    "旅の前に、": ["Help travellers find your property ", "让旅客在出发前，", "讓旅客在出發前，"],
+    "地図で見つけてもらう。": ["before they leave home.", "就能在地图上找到您。", "就能在地圖上找到您。"],
+    "旅行者は、宿の名前を知らなくても「地名＋ryokan」「駅名＋hotel」で候補を探せます。口コミ365で自館に合う検索語の順位を追い、地図を開いた方に次の三つが伝わるかを確かめます。": ["Travellers who don’t know your name can search for an area plus “ryokan” or a station plus “hotel”. Track the terms that fit your property with Kuchikomi365, then check whether your listing answers these three questions.", "旅客即使不知道旅馆名称，也可以用地名加“ryokan”或车站名加“hotel”来找住宿。通过口コミ365追踪与自家旅馆相关的关键词排名，再看看地图上的信息能不能回答以下三个问题。", "旅客即使不知道旅宿名稱，也能用地名加上「ryokan」或車站名加上「hotel」來找住宿。透過口コミ365追蹤符合自家旅宿的關鍵字排名，再看看地圖上的資訊能否回答以下三個問題。"],
+    "次の繁忙期までに、何から見直しますか。": ["What could you improve before the next busy season?", "下一个旺季前，先改进什么？", "下一個旺季前，先改善什麼？"],
+    "無料診断では、自館の検索順位と実際に届いた口コミを本部担当者と見ながら、いまの人手で取り組める改善を相談できます。": ["In a free assessment, review your Maps rankings and recent guest feedback with a Kuchikomi365 adviser. Discuss what your current team can realistically take on.", "免费诊断时，您可以和口コミ365顾问一起查看自家旅馆的搜索排名与实际收到的评价，讨论现有团队可以先做哪些改进。", "免費診斷時，您可以和口コミ365顧問一起檢視旅宿的搜尋排名與實際收到的評論，討論現有人手可以先做哪些改善。"],
+    "ホテル・旅館のオーナーと支配人向け。外国語の口コミへの返信をAIが下書きし、旅の前に宿を探す方にGoogleマップで自館の魅力を伝えます。宿泊施設の導入実績、自社予約比率の見方、無料診断をご案内します。": ["For hotel and ryokan managers: draft multilingual review replies with AI and help travellers find your property on Maps before they arrive. See a lodging case study, learn how to track direct bookings and request a free assessment.", "面向酒店与日式旅馆的业主和经理。用 AI 起草外语评价回复，让旅客在出发前通过 Google 地图了解您的旅馆。查看住宿业案例、官网预订占比的跟踪方法，并申请免费诊断。", "給飯店與日式旅館業主及經理。用 AI 擬定外語評論回覆，讓旅客在出發前透過 Google 地圖了解您的旅宿。查看旅宿案例、官網訂房占比的追蹤方式，並申請免費診斷。"],
+    "返信にかかる時間は、どう比べればよいですか？": ["How can we measure the time we spend replying?", "怎样比较回复评价所花的时间？", "如何比較回覆評論花了多少時間？"],
+    "たとえば導入前後に1週間ずつ、外国語の口コミに返信した件数と作業時間を記録します。下書きから確認・修正、送信まで含めて1件あたりの時間を比べると、自館での変化を把握できます。": ["For example, log the number of reviews in other languages you reply to and the minutes spent for one week before adoption and one week after. Include drafting, checking, editing and sending, then compare minutes per reply.", "例如，在使用前后各选一周，记录回复外语评价的条数与花费的时间。从起草、核对、修改到发送全部计入，再比较每条回复的平均耗时。", "例如，在導入前後各選一週，記下回覆外語評論的則數與時間。從起草、確認、修改到送出都計入，再比較每則回覆的平均耗時。"],
+    "フロントの課題": ["Front desk challenges", "前台难题", "櫃檯難題"],
+    "自社予約とOTA手数料": ["Direct bookings and OTA commissions", "官网预订与 OTA 佣金", "官網訂房與 OTA 佣金"],
+    "海外のお客様を、": ["Help overseas guests ", "让海外旅客", "讓海外旅客"],
+    "宿の公式予約へ。": ["book on your website.", "在您的官网预订", "從您的官網訂房"],
+    "予約サイトに支払う手数料を抑えたい。まず、海外のお客様と同じように、英語表示のスマホで自館を探してみてください。Googleマップから宿の公式サイトを開き、希望日の空室と料金までたどれますか。": ["Looking to reduce booking-site commissions? Try finding your property on a phone set to English, as an overseas guest might. From Google Maps, open your official website. Can you find a room and its price for the dates you want?", "想减轻预订平台的佣金负担？试着把手机切换为英语，像海外旅客一样寻找自家旅馆。从 Google 地图打开官网，能否查到所选日期的空房和价格？", "想減輕訂房平台的佣金負擔？試著把手機切換成英語，像海外旅客一樣尋找自家旅宿。從 Google 地圖開啟官網，能否找到想入住日期的空房與房價？"],
+    "公式サイトからの予約は増えたか": ["Are more bookings coming through your website?", "官网预订是否增加了？", "官網訂房是否增加了？"],
+    "予約台帳で、自社サイトからの予約が全体の何％を占めるかを比べます。": ["Use your booking records to compare the share of guests booking on your own website.", "通过预订台账，比较官网订单占全部订单的比例。", "利用訂房紀錄，比較官網訂單占全部訂單的比例。"],
+    "予約サイトにいくら支払ったか": ["How much did you pay in booking commissions?", "向预订平台支付了多少佣金？", "付給訂房平台多少佣金？"],
+    "宿泊予約サイト（OTA）の請求明細で販売手数料を合計し、同じ宿泊月のOTA経由の売上と並べます。": ["Add up the commissions on your online travel agency (OTA) statements. Compare the total with revenue from OTA bookings for stays in the same month.", "汇总在线旅行平台（OTA）账单上的销售佣金，再与同一入住月份来自 OTA 订单的收入对照。", "加總線上旅行社（OTA）帳單上的銷售佣金，再與同一入住月份來自 OTA 訂單的營收對照。"],
+    "導入後の1か月と前年同月を、施設ごとに比較します。予約件数は宿泊日を基準にし、どちらもキャンセル分を除いて集計します。": ["For the same property, compare one month after adoption with that month a year earlier. Count bookings by date of stay and exclude cancellations from both periods.", "比较同一家旅馆使用服务后的一个月与上一年同期的数据。按入住日期统计订单，两个时期都扣除取消的订单。", "比較同一家旅宿採用服務後的一個月與去年同期的資料。按入住日期統計訂單，兩個期間都排除取消的訂單。"],
+    "フロントの一日": ["A day at the front desk", "前台的一天", "櫃檯的一天"],
+    "お迎えが続くと、": ["When guests keep arriving, ", "客人接连抵达时，", "旅客接連抵達時，"],
+    "後回しになる仕事。": ["what has to wait?", "哪些工作只能先放一放？", "哪些工作只能先擱著？"],
+    "外国語の口コミ返信": ["Replying across languages", "回复外语评价", "回覆外語評論"],
+    "返信を書きかけたところで、次のチェックイン。": ["You start a reply. The next guest arrives.", "评价刚回复到一半，又有客人来办入住。", "評論回到一半，下一位旅客已來辦入住。"],
+    "AIが外国語の口コミへの返信を下書きします。スタッフは滞在中のやり取りに合わせて手直しして送信。文面を一から考える手間を減らし、お迎えに時間を使えます。": ["AI drafts a reply in the guest’s language. Staff can add a detail from the stay, check the wording and send it. That leaves more time to welcome the next arrival.", "AI 会用住客的语言起草回复。员工可补充入住期间的细节，核对后发送。省下从头斟酌措辞的时间，就能多花点时间迎接客人。", "AI 會用住客的語言擬好回覆。員工可補上入住期間的互動，確認後送出。省下從頭斟酌措辭的時間，就能多花點時間迎接旅客。"],
+    "送迎のご案内": ["Shuttle directions", "接驳车乘车指引", "接駁車搭乘指引"],
+    "乗り場を変えてから、同じ問い合わせが続く。": ["The pickup point moved. Guests keep calling.", "上车地点改了，前台还是反复接到同样的电话。", "上車地點改了，櫃檯還是反覆接到同樣的來電。"],
+    "Googleマップの案内に、駅の出口番号と目印の写真を載せます。チェックアウト時には、多言語アンケートで「乗り場は見つかりましたか」とひと言。案内のどこが伝わったかを確かめられます。回答も口コミ投稿も任意です。": ["Add the station exit number and a photo of the landmark to your Google Maps listing. At checkout, ask “Was the pickup point easy to find?” in a multilingual survey. The answers tell you whether the directions worked. Guests choose whether to answer or post a review.", "在 Google 地图上的酒店信息中注明车站出口编号，并配上地标照片。退房时，通过多语言问卷问一句：“上车地点好找吗？” 看看指引是否清楚。填写问卷和发表评价都由住客自行决定。", "在 Google 地圖的旅宿資訊中註明車站出口編號，再放上地標照片。退房時透過多語問卷問一句：「上車地點好找嗎？」就能知道指引是否清楚。是否填問卷、發表評論，都由住客自行決定。"],
+    "夜勤からの引き継ぎ": ["Handover from the night shift", "夜班交接", "夜班交接"],
+    "朝礼で話せるのは、直近の口コミだけ。": ["Only the latest review makes it to the morning briefing.", "晨会上只来得及谈最近的一条评价。", "晨會只來得及談最近的一則評論。"],
+    "AIが口コミを読み、繰り返し挙がる話題を整理します。朝食の待ち時間を気にする声が続くなら、混みやすい時間帯をチェックイン時にお伝えする。次のシフトの接客に、宿泊客の声を生かせます。": ["AI groups themes that recur in reviews. If guests often mention waiting for breakfast, the next shift can tell new arrivals when the dining room gets busy. Feedback from one stay can help the next guest.", "AI 会归纳多条评价中反复出现的话题。如果经常有住客提到早餐要排队，接班的员工就可以在客人入住时告知用餐高峰时段。", "AI 會整理多則評論中反覆出現的話題。如果住客常提到早餐要排隊，接班的員工就能在旅客入住時提醒用餐尖峰時段。"],
     "Spadyからのご紹介": ["A note from Spady", "来自 Spady 的推荐", "來自 Spady 的推薦"],
     "広告を出す前に、": ["Before running ads, ", "投放广告前，", "投放廣告前，"],
     "私ならGoogleマップを整えます。": ["I’d start with the Google Maps listing.", "我会先完善 Google 地图上的住宿信息。", "我會先整理好 Google 地圖上的旅宿資訊。"],
@@ -10,11 +49,6 @@
     "「駅から宿までどう歩くのか」「部屋は写真の印象どおりか」。広告で宿を知った方も、予約の前に地図や口コミで確かめたいことがあります。宿の良さがそこで伝わるように、宿泊施設のオーナーの皆さまに口コミ365をご紹介しています。": ["“How do I walk there from the station? Does the room look like the photos?” Guests who discover a property through an ad may still turn to Maps and guest reviews before booking. I recommend Kuchikomi365 to hotel and ryokan owners to help those guests get a real sense of the stay.", "“从车站怎么走到旅馆？”“客房和照片里看起来一样吗？” 旅客即使通过广告认识了您的旅馆，预订前也会看看地图和住客评价。我向酒店与日式旅馆业主推荐口コミ365，希望旅客在查找这些信息时，也能了解您旅馆的特色。", "「從車站怎麼走到旅館？」「客房和照片裡看起來一樣嗎？」旅客即使透過廣告認識了您的旅宿，訂房前也會看看地圖與住客評論。我向旅宿業主推薦口コミ365，希望旅客查找這些資訊時，也能看見您旅宿的特色。"],
     "Spady 代表　井上 博史": ["Hiroshi Inoue, founder of Spady", "Spady 创办人　井上博史", "Spady 創辦人　井上博史"],
     "拠点：北海道・小樽": ["Based in Otaru, Hokkaido, Japan", "所在地：日本北海道小樽", "所在地：日本北海道小樽"],
-    "ホテル・旅館の支配人・運営責任者へ": ["For hotel and ryokan owners and managers", "面向酒店与日式旅馆的经营者和运营负责人", "給飯店與日式旅館的經營者和營運主管"],
-    "フロントが忙しくても、": ["Even when the front desk is busy,", "即使前台忙碌，", "即使櫃檯忙碌，"],
-    "地図と口コミを整える。": ["keep your Maps listing and replies up to date.", "也能持续维护地图信息与评价。", "也能持續維護地圖資訊與評論。"],
-    "外国語の口コミ返信をAIで支援。入口やチェックインなど、到着前に知りたい情報も見直せます。": ["Use AI to assist with replies to reviews in other languages, and review information guests need before arrival, from the entrance to check-in.", "借助 AI 处理外语评价回复，并检查旅客抵达前所需的入口、入住等信息。", "用 AI 協助回覆外語評論，並檢視旅客抵達前所需的入口、入住等資訊。"],
-    "本部が公表した数値です。口コミは導入後4か月間の増加数、順位は「山梨 サウナ」の検索結果です。予約件数・売上を示す数字ではありません（2026年11月30日確認）。": ["Figures published by Kuchikomi365: new reviews in the first four months and the ranking for “山梨 サウナ” (Yamanashi sauna). These are not booking or revenue figures. Checked November 30, 2026.", "数据由口コミ365总部公布：上线后四个月的新增评价数，以及“山梨 サウナ”（山梨桑拿）的搜索排名。不代表预订量或营业额。查阅日期：2026年11月30日。", "資料由口コミ365總部公布：導入後四個月的新增評論數，以及「山梨 サウナ」（山梨三溫暖）的搜尋排名。不代表訂房量或營收。查閱日期：2026年11月30日。"],
     "お申し込みとオンライン診断は無料です。導入をご希望の場合は、施設数に応じた料金と契約条件を本部担当者にご確認ください。": ["Requesting and attending the online assessment is free. If you wish to subscribe, confirm pricing for your property count and contract terms with Kuchikomi365.", "申请与线上诊断免费。如希望开通，请向口コミ365总部确认按设施数量计算的费用及合同条件。", "申請與線上診斷免費。如希望導入，請向口コミ365總部確認各據點費用及合約條件。"],
     "料金とサポート": ["Pricing and support", "费用与支持", "費用與支援"],
     "宿の運用を、誰がどこまで担当する？": ["Who does what day to day?", "日常运营由谁负责？", "日常營運由誰負責？"],
@@ -31,9 +65,7 @@
     "入口やチェックイン条件の変更、客室写真などは施設側で用意します。複数施設では更新の担当と確認の頻度を決め、施設ごとのばらつきを減らします。返信に事実誤認がないか確認し、管理画面で口コミや順位の変化を見て次の改善に生かします。宿泊予約サイトの口コミ返信・在庫や予約の管理は、この案内の対象外です。": ["Your team prepares accurate entrance and check-in details and room photos. If you run several properties, assign owners and set a review cadence for listing updates. Check replies for errors and use review and ranking trends to guide improvements. This offer does not cover OTA review replies, inventory, or booking management.", "由设施方准备准确的入口、入住规定及客房照片；多家设施可明确更新负责人和检查频率。核对回复内容，并参考评价与排名变化开展改善。本介绍不涵盖在线旅游平台的评价回复、库存或预订管理。", "由旅宿端準備正確的入口、入住規定與客房照片；多個據點可明確指定更新負責人與檢查頻率。核對回覆內容，並參考評論與排名變化著手改善。本介紹不包含訂房平台的評論回覆、房量或訂單管理。"],
     "ご紹介・申込受付はSpady（井上博史）、無料診断・導入のご相談とサービス提供は口コミ365本部（イエロ株式会社）が担当します。": ["Spady (Hiroshi Inoue) introduces the service and receives your request. Kuchikomi365 (Yello Inc.) handles the free assessment, subscription questions, and service delivery.", "Spady（井上博史）负责介绍与接收申请。免费诊断、开通咨询与服务由口コミ365总部（Yello 株式会社）负责。", "Spady（井上博史）負責介紹與受理申請。免費診斷、導入諮詢與服務由口コミ365總部（Yello 株式會社）負責。"],
     "料金": ["Pricing", "费用", "費用"],
-    "全業種で導入1万店舗を突破（口コミ365本部公表）。": ["Kuchikomi365 reports adoption by over 10,000 business locations across all sectors.", "据口コミ365公布，各行业已有超过1万家门店使用该服务。", "據口コミ365公布，各行業已有超過1萬家據點採用此服務。"],
     "宿の評価をAI分析": ["AI review analysis", "AI 分析住客评价", "AI 分析住客評論"],
-    "外国語の口コミにAI返信": ["AI replies across languages", "AI 多语言回复", "AI 多語回覆"],
     "Googleマップの順位計測": ["Google Maps rankings", "地图排名追踪", "地圖排名追蹤"],
     "口コミ365公式チャンネル": ["Official Kuchikomi365 channel", "口コミ365 官方频道", "口コミ365 官方頻道"],
     "公式動画で見る口コミ365": ["Meet Kuchikomi365 in the official video", "观看口コミ365官方介绍视频", "觀看口コミ365官方介紹影片"],
@@ -44,11 +76,6 @@
       "Google Maps and AI review tools for hotels and ryokan | Kuchikomi365",
       "酒店与日式旅馆的地图推广与 AI 评价管理｜口コミ365",
       "飯店與日式旅館的地圖行銷與 AI 評論管理｜口コミ365"
-    ],
-    "ホテル・旅館のオーナー向け。口コミ365でGoogleマップの検索順位を追い、外国語の口コミ返信と評価分析にAIを活用。宿泊施設の導入実績と、自館の集客を見直す無料診断をご案内します。": [
-      "For hotel and ryokan owners. Track your Google Maps rankings, draft replies to overseas guests and analyse review trends with AI. See a lodging case study and request a free assessment.",
-      "面向酒店与日式旅馆业主。追踪 Google 地图搜索排名，用 AI 起草外语评价回复、分析住客反馈。查看住宿业案例，申请免费诊断。",
-      "專為飯店與日式旅館業主介紹。追蹤 Google 地圖搜尋排名，用 AI 擬定外語評論回覆、分析住客意見。查看旅宿案例，申請免費診斷。"
     ],
     "本文へ移動": [
       "Skip to content",
@@ -79,11 +106,6 @@
       "Case study",
       "住宿业案例",
       "旅宿案例"
-    ],
-    "機能と使い方": [
-      "Features",
-      "功能与用法",
-      "功能與用法"
     ],
     "よくあるご質問": [
       "FAQ",
@@ -155,21 +177,6 @@
       "数据来源及统计范围",
       "數據來源與統計範圍"
     ],
-    "予約前に見られる情報": [
-      "What guests check before booking",
-      "旅客预订前会查看的信息",
-      "旅客訂房前會查看的資訊"
-    ],
-    "フロントで聞かれる、": [
-      "Three questions guests ask ",
-      "旅客在前台常问的",
-      "旅客在櫃檯常問的"
-    ],
-    "三つの質問。": [
-      "at the front desk.",
-      "三个问题",
-      "三個問題"
-    ],
     "畳の和室に二組の布団が並ぶ客室": [
       "Two futons laid side by side in a tatami guest room",
       "榻榻米客房里并排铺着两套日式被褥",
@@ -224,76 +231,6 @@
       "List reception hours, the entrance to use after dark and whom to call if delayed. Guests can get the same answers before arrival that they would at the front desk.",
       "写明前台接待时间、夜间入口和晚到时的联系方式，让旅客在抵达前就能找到平时需要询问前台的信息。",
       "列出櫃檯服務時間、夜間入口與晚到時的聯絡方式，讓旅客在抵達前就能找到平常需要詢問櫃檯的資訊。"
-    ],
-    "地図で自館を探すと、何が見えますか。": [
-      "What do travellers see when they look for your property?",
-      "旅客在地图上寻找您的旅馆时，会看到什么？",
-      "旅客在地圖上尋找您的旅宿時，會看到什麼？"
-    ],
-    "無料診断では、検索順位と実際の口コミを担当者と一緒に確認し、どこから改善するかを相談できます。": [
-      "Review your Maps rankings and guest comments with an adviser, and decide what to work on first in a free consultation.",
-      "免费诊断时，与顾问一起查看搜索排名和住客评价，讨论先改进什么。",
-      "免費診斷時，和顧問一起檢視搜尋排名與住客評論，討論優先改善的事項。"
-    ],
-    "口コミ365の機能と使い方": [
-      "Using Kuchikomi365",
-      "口コミ365 的功能与用法",
-      "口コミ365 的功能與用法"
-    ],
-    "検索順位を追い、": [
-      "Track your rankings. ",
-      "追踪搜索排名，",
-      "追蹤搜尋排名，"
-    ],
-    "宿泊客の声を生かす。": [
-      "Act on guest feedback.",
-      "用好住客的反馈。",
-      "善用住客的意見。"
-    ],
-    "検索順位の計測": [
-      "Map rank tracking",
-      "地图排名监测",
-      "地圖排名追蹤"
-    ],
-    "宿泊客の言葉で、順位を追う。": [
-      "Track the terms guests use.",
-      "用住客会搜的词观察排名",
-      "追蹤旅客實際搜尋的關鍵字"
-    ],
-    "地名と「旅館」「サウナ」など、自館に合う検索語を決めてGoogleマップでの順位を計測。掲載内容を見直した後も、同じ言葉で変化を確認できます。": [
-      "Choose search terms that fit your property, such as your area plus “ryokan” or “sauna”. Track your Google Maps position for those same terms after updating your listing.",
-      "选择与旅馆匹配的关键词，例如地名加“日式旅馆”或“桑拿”，监测在 Google 地图上的排名。更新信息后，继续用相同的词查看变化。",
-      "選擇符合旅宿特色的關鍵字，例如地名加上「日式旅館」或「三溫暖」，觀察在 Google 地圖上的排名。更新資訊後，繼續用相同的關鍵字追蹤變化。"
-    ],
-    "多言語アンケートとAI返信": [
-      "Guest surveys and AI-assisted replies",
-      "多语言问卷与 AI 辅助回复",
-      "多語問卷與 AI 回覆草稿"
-    ],
-    "海外の宿泊客にも、その方の言葉で返信を。": [
-      "Reply to overseas guests in their language.",
-      "用海外住客的语言回复他们",
-      "用海外住客熟悉的語言回覆"
-    ],
-    "チェックアウト時に、フロントのQRコードで多言語アンケートを案内。外国語で届いた口コミにはAIが返信案を用意します。スタッフは当日のやり取りを添えて返信できます。回答も投稿も宿泊客の任意です。": [
-      "Offer a multilingual survey via a QR code at checkout. When a review arrives in another language, AI drafts a reply. Staff can add a detail they remember from the stay. Guests choose whether to answer or post a review.",
-      "退房时，可通过前台二维码邀请住客填写多语言问卷。收到外语评价后，AI 会起草回复，员工可补充入住期间的具体情况。是否填答或发表评论，由住客自行决定。",
-      "退房時，可透過櫃檯的 QR 碼邀請住客填寫多語問卷。收到外語評論後，AI 會擬好回覆，員工可補充入住當天的互動。是否填答或發表評論，都由住客自行決定。"
-    ],
-    "口コミのAI分析": [
-      "AI analysis of guest reviews",
-      "AI 评价分析",
-      "AI 評論分析"
-    ],
-    "宿の強みと、繰り返される不満を知る。": [
-      "See what guests praise and what keeps going wrong.",
-      "找出住客称赞的特色和反复提到的问题",
-      "看見住客稱讚的特色與反覆提到的問題"
-    ],
-    "AIが口コミを分析し、宿泊客がよく挙げる点を整理します。たとえば、朝食が好評なら料理の写真を充実させる。夜に迷う方が多ければ、暗くなってからの入口を地図に載せる。宿の評価を日々の運営に生かせます。": [
-      "AI groups recurring themes in reviews. If guests love breakfast, show the dishes in your photos. If they struggle to find the entrance at night, add an evening photo to your Maps listing.",
-      "AI 分析评价，归纳住客经常提到的事情。例如，早餐常获好评，就在地图上补充菜品照片；如果住客晚上容易迷路，就加一张夜间入口的照片。",
-      "AI 分析評論，整理住客常提到的事情。例如，早餐常受稱讚，就在地圖上補上餐點照片；若住客晚上容易迷路，就加一張入夜後的入口照片。"
     ],
     "宿の格子戸を開けて迎える和装の女性": [
       "A woman in kimono welcoming guests at an inn’s wooden lattice door",
