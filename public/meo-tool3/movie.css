@@ -1,4 +1,4 @@
-.host-profile, .official-movie { background: #eef1e9; }
+.host-profile, .official-movie { background: var(--mist); }
 .host-profile { padding-block: clamp(2.8rem, 5vw, 4.75rem) clamp(1.3rem, 2.5vw, 2.2rem); }
 .profile-layout { display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr); gap: clamp(2rem,5vw,5.25rem); align-items: start; }
 .host-profile h2 { font-size: clamp(1.8rem, 2.55vw, 2.65rem); line-height: 1.5; margin-top: .6rem; }
@@ -46,10 +46,10 @@
   margin: auto;
   border: 2px solid #fff;
   border-radius: 50%;
-  background: rgb(18 43 37 / 90%);
+  background: rgb(32 57 68 / 94%);
 }
 .official-play svg { display: block; width: 50%; height: 50%; }
-.official-play:hover span, .official-play:focus-visible span { background: #174c3d; }
+.official-play:hover span, .official-play:focus-visible span { background: var(--indigo); }
 .official-play:focus-visible { outline: 3px solid #f8d79d; outline-offset: -4px; }
-.official-movie-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem 1rem; margin-top: .65rem; color: #394a40; font-size: .94rem; line-height: 1.6; }
+.official-movie-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem 1rem; margin-top: .65rem; color: var(--muted); font-size: .94rem; line-height: 1.6; }
 .official-retry { padding: .4rem .15rem; min-height: 44px; background: transparent; border: 0; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
