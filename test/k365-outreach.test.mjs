@@ -5,10 +5,12 @@ import fs from 'node:fs';
 import {createHmac} from 'node:crypto';
 import {onRequestPost} from '../functions/api/meo-tool/outreach.js';
 
-const ref='sp_'+ 'A'.repeat(24);
+const secret='c'.repeat(64);
+const nonce='A'.repeat(12);
+const ref='sp_'+ nonce + createHmac('sha256',secret).update('k365.outreach.link.v1.'+nonce).digest('base64url').slice(0,12);
 const sheetId='T'.repeat(44);
 const signedUrl='https://script.google.com/macros/s/ABC/exec';
-const env={K365_OUTREACH_ENABLED:'true',K365_SHEETS_SECRET:'c'.repeat(64),K365_SHEETS_WEBAPP:signedUrl};
+const env={K365_OUTREACH_ENABLED:'true',K365_SHEETS_SECRET:secret,K365_SHEETS_WEBAPP:signedUrl};
 const makeRequest=(body={ref},options={})=>new Request(options.url||'https://spady.net/api/meo-tool/outreach',{
   method:'POST',headers:{'Content-Type':'application/json',Origin:options.origin||'https://spady.net',...options.headers},
   body:JSON.stringify(body),
@@ -21,6 +23,7 @@ test('outreach API is opt-in, production only, same-origin, and honours GPC', as
     [makeRequest({ref},{headers:{'Sec-GPC':'1'}}),env,204],
     [makeRequest({ref,email:'not allowed'}),env,400],
     [makeRequest({ref:'bad'}),env,400],
+    [makeRequest({ref:'sp_'+'B'.repeat(24)}),env,204],
     [makeRequest({ref:'a'.repeat(1024)}),env,400],
   ]) assert.equal((await onRequestPost({request:req,env:settings})).status,want);
 });
@@ -97,4 +100,19 @@ test('lodging browser sends only the opaque identifier from a visible, productio
   assert.deepEqual(JSON.parse(hit[0][1].body),{ref});
   assert.equal(hit[0][1].credentials,'omit');
   assert.equal(hit[0][1].referrerPolicy,'no-referrer');
+});
+
+test('a repeat hit in one edge location does not call Sheets again within the cache window',async()=>{
+  const previous=globalThis.fetch;
+  const items=new Map();
+  const cache={match:async req=>items.get(req.url),put:async(req,value)=>items.set(req.url,value)};
+  let calls=0;
+  globalThis.fetch=async()=>{calls++;return Response.json({ok:true});};
+  try{
+    const endpoint={env,cache};
+    assert.equal((await onRequestPost({...endpoint,request:makeRequest()})).status,204);
+    assert.equal((await onRequestPost({...endpoint,request:makeRequest()})).status,204);
+    assert.equal(calls,1);
+    assert(![...items.keys()][0].includes(ref));
+  } finally {globalThis.fetch=previous;}
 });
