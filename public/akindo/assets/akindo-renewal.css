@@ -30,8 +30,10 @@ body:has(.spady-legacy-consent:not([hidden])) .akindo-dotto{visibility:hidden}
 .dotto-toggle{display:grid;justify-items:center;position:relative;width:var(--dot-width);padding:0;border:0;background:transparent;cursor:pointer;color:var(--ink)}
 .dotto-toggle:focus-visible,.dotto-close:focus-visible,.dotto-pause:focus-visible{outline:3px solid #066f95;outline-offset:4px}
 .dotto-visual{width:100%;aspect-ratio:1;position:relative;display:grid;place-items:center;filter:drop-shadow(0 5px 6px #22282a40);animation:dotto-bob 3.2s ease-in-out infinite}
-.dotto-visual :is(img,canvas){width:100%;height:100%;display:block;object-fit:contain}
-.dotto-visual [hidden]{display:none}
+.dotto-character{width:100%;height:100%;display:block;transform-origin:50% 62%;animation:akindo-cloud-turn 6.8s ease-in-out infinite}
+.dotto-eyes{transform-box:fill-box;transform-origin:center;animation:akindo-blink 5.4s infinite}
+@keyframes akindo-cloud-turn{0%,100%{transform:perspective(240px) rotateY(-6deg)}50%{transform:perspective(240px) rotateY(8deg)}}
+@keyframes akindo-blink{0%,44%,48%,84%,88%,100%{transform:scaleY(1)}46%,86%{transform:scaleY(.12)}}
 .dotto-label{z-index:1;display:inline-block;color:var(--ink);font:800 11px/1.25 system-ui,sans-serif;padding:5px 10px;background:#fff9eb;border:1px solid var(--ink);border-radius:30px;box-shadow:2px 2px 0 var(--ink);white-space:nowrap}
 @keyframes dotto-bob{0%,100%{transform:translateY(-2px) rotate(-4deg)}50%{transform:translateY(-11px) rotate(5deg)}}
 .dotto-guide{position:fixed;inset:auto max(14px,env(safe-area-inset-right)) calc(max(13px,env(safe-area-inset-bottom)) + var(--dot-width) + 33px) auto;margin:0;padding:21px;width:min(338px,calc(100vw - 32px));max-height:calc(100dvh - 134px);overflow:auto;border:1px solid var(--ink);border-radius:13px;background:#fffdf5;color:var(--ink);box-shadow:5px 6px 0 #22282a;overscroll-behavior:contain}
@@ -42,6 +44,6 @@ body:has(.spady-legacy-consent:not([hidden])) .akindo-dotto{visibility:hidden}
 .dotto-close,.dotto-pause{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
 .dotto-close{position:absolute;top:5px;right:6px;width:44px;height:44px;font-size:27px}
 .dotto-pause{display:block;text-decoration:underline;text-underline-offset:3px;font-size:12px;min-height:44px;margin-top:8px;padding:4px 0}
-body.akindo-still :is(.dotto-visual,.stamp,.spark,.dot,.reveal-once){animation:none!important}
+body.akindo-still :is(.dotto-visual,.dotto-character,.dotto-eyes,.stamp,.spark,.dot,.reveal-once){animation:none!important}
 @media(max-width:690px){.akindo-dotto{--dot-width:68px}.spark-one{font-size:23px}.spark-two{font-size:17px;right:-9px}.foot{padding-bottom:85px}.end .button{max-width:calc(100% - 50px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.dotto-pause{display:none}}
