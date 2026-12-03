@@ -55,6 +55,7 @@ function doPost(event) {
     for (let i=0;i<64;i++) diff |= expected.charCodeAt(i) ^ envelope.digest.charCodeAt(i);
     if (diff) return k365Json({ok:false});
     const d = JSON.parse(envelope.payload);
+    if (d?.kind === 'outreach-access-v1') return k365OutreachAccess(props,d);
     if (d?.kind === 'line-owner-pair') return k365PairOwner(props,d);
     const limits = {store:120,name:100,email:200,phone:32,ref:27,request_key:36,consent:3};
     const extended = Object.keys(K365_DETAILS).some(k => Object.prototype.hasOwnProperty.call(d,k));
@@ -105,6 +106,74 @@ function doPost(event) {
       return k365Json({ok:true,id:refId,request_key:d.request_key});
     } finally { lock.releaseLock(); }
   } catch (_) { return k365Json({ok:false}); }
+}
+
+// Signed, minimal access statistics. Only pre-issued links may change a row.
+const K365_OUTREACH_HEADERS = ['送付識別ID','施設名','営業メール用リンク','計測状態','計測期限（JST）','アクセス回数','初回アクセス（JST）','最終アクセス（JST）'];
+// Run as owner from the Apps Script editor. Issue IDs for rows marked 準備中 with a
+// facility name and a blank A cell. The key never leaves script properties.
+function issueK365OutreachLinks() {
+  const props=PropertiesService.getScriptProperties();
+  const key=props.getProperty('K365_SHEETS_SECRET') || '';
+  const id=props.getProperty('K365_OUTREACH_LEDGER_ID') || '';
+  if (!/^[a-f0-9]{64}$/.test(key) || !/^[A-Za-z0-9_-]{25,100}$/.test(id) ||
+      id===props.getProperty('K365_SHEET_ID')) throw new Error('Outreach settings missing');
+  const tab=SpreadsheetApp.openById(id).getSheetByName('口コミ365_リンク反応');
+  if (!tab || JSON.stringify(tab.getRange(1,1,1,8).getValues()[0])!==JSON.stringify(K365_OUTREACH_HEADERS)) throw new Error('Outreach headers missing');
+  const lock=LockService.getScriptLock();
+  if (!lock.tryLock(1000)) throw new Error('Outreach sheet busy');
+  try {
+    const last=tab.getLastRow();
+    if (last<2) return 0;
+    const rows=tab.getRange(2,1,last-1,8).getValues();
+    const used=new Set(rows.map(r=>r[0]).filter(Boolean));
+    let written=0;
+    for (let i=0;i<rows.length;i++) {
+      const [existing,name,url,state,expiry,count,first,recent]=rows[i];
+      if (existing || !name || url || state!=='準備中' || count!==0 || first || recent ||
+          typeof expiry!=='string' || !/^\d{4}-\d{2}-\d{2}$/.test(expiry)) continue;
+      const hex=Utilities.getUuid().replace(/-/g,'').slice(-18);
+      const bytes=(hex.match(/../g)||[]).map(h=>{const n=parseInt(h,16);return n>127?n-256:n;});
+      const nonce=Utilities.base64EncodeWebSafe(bytes);
+      const tag=Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature('k365.outreach.link.v1.'+nonce,key,Utilities.Charset.UTF_8)).slice(0,12);
+      const ref='sp_'+nonce+tag;
+      if (used.has(ref)) throw new Error('Outreach ID collision. Retry.');
+      tab.getRange(i+2,1).setValue(ref);
+      tab.getRange(i+2,3).setValue('https://spady.net/meo-tool3/?ref='+ref);
+      used.add(ref);
+      written++;
+    }
+    SpreadsheetApp.flush();
+    return written;
+  } finally { lock.releaseLock(); }
+}
+
+function k365OutreachAccess(props,d) {
+  const id = props.getProperty('K365_OUTREACH_LEDGER_ID') || '';
+  if (!/^[A-Za-z0-9_-]{25,100}$/.test(id) || id===props.getProperty('K365_SHEET_ID') ||
+      Object.keys(d).length!==2 || typeof d.ref!=='string' || !/^sp_[A-Za-z0-9_-]{24}$/.test(d.ref)) return k365Json({ok:false});
+  const tab=SpreadsheetApp.openById(id).getSheetByName('口コミ365_リンク反応');
+  if (!tab || JSON.stringify(tab.getRange(1,1,1,8).getValues()[0])!==JSON.stringify(K365_OUTREACH_HEADERS)) return k365Json({ok:false});
+  const lock=LockService.getScriptLock();
+  if (!lock.tryLock(300)) return k365Json({ok:false});
+  try {
+    const last=tab.getLastRow();
+    if (last<2) return k365Json({ok:true});
+    const matches=tab.getRange(2,1,last-1,1).createTextFinder(d.ref).matchEntireCell(true).matchCase(true).findAll();
+    if (matches.length!==1) return k365Json({ok:true});
+    const row=matches[0].getRow();
+    const [state,expiry,count,first,previous]=tab.getRange(row,4,1,5).getValues()[0];
+    const now=new Date(Date.now());
+    const stamp=Utilities.formatDate(now,'Asia/Tokyo','yyyy-MM-dd HH:mm:ss');
+    if (state!=='有効' || typeof expiry!=='string' || !/^\d{4}-\d{2}-\d{2}$/.test(expiry) || expiry<stamp.slice(0,10)) return k365Json({ok:true});
+    if (!Number.isSafeInteger(count) || count<0 || count>=100000000) return k365Json({ok:false});
+    const earlier=typeof previous==='string' && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(previous)
+      ? Date.parse(previous.replace(' ','T')+'+09:00') : NaN;
+    const increment=!Number.isFinite(earlier) || +now-earlier>=300000;
+    tab.getRange(row,6,1,3).setValues([[count+(increment?1:0),first || stamp,stamp]]);
+    SpreadsheetApp.flush();
+    return k365Json({ok:true});
+  } finally { lock.releaseLock(); }
 }
 
 // Install a time trigger (every 1 minute). This is independent of application receipt.
