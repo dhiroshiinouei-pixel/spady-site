@@ -1,16 +1,17 @@
 ---
+import AtelierStage from '../components/corporate/AtelierStage.astro';
 import CorporateLayout from '../layouts/CorporateLayout.astro';
 import ContactBand from '../components/corporate/ContactBand.astro';
 ---
 <CorporateLayout title="実績・プロジェクト｜Spadyの支援と取り組み" description="LINE公式アカウント構築、Web制作、地域事業者向けの勉強会。QQEnglish様の支援、LOCAL PAGES.、AKINDO Lab、小樽暮らしカレンダーなど、Spadyの実績と活動をご紹介します。" page="projects/">
   <main id="main">
-    <header class="page-hero"><div class="wrap">
+    <header class="page-hero"><div class="wrap"><div class="atelier-hero-split">
       <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span aria-hidden="true">/</span><span aria-current="page">実績・プロジェクト</span></nav>
       <p class="kicker">実績・プロジェクト</p>
       <h1><span>現場から学び、</span><span>仕組みをつくる。</span></h1>
       <p class="lead">広告やLINEの支援から、Web制作、地域の学びと情報発信まで。<br class="wide-break" />Spadyが実際に取り組んでいる仕事をご紹介します。</p>
       <nav class="project-jump" aria-label="このページの内容"><a href="#works">支援実績 <span aria-hidden="true">↓</span></a><a href="#projects">運営プロジェクト <span aria-hidden="true">↓</span></a></nav>
-    </div></header>
+    </div><AtelierStage start="line" compact eyebrow="SPADY / PLAY STUDIO" title="アイデアが、形になる。" description="Web、LINE、地域の活動。Spadyが手がけた仕事を紹介します。"/></div></header>
 
     <section class="section wrap" id="works" aria-labelledby="works-title">
       <div class="section-head"><p class="kicker">支援実績</p><h2 id="works-title">事業に合わせて、<br />つながる流れを整える。</h2><p>これまで公開している支援内容の一部をご紹介します。</p></div>

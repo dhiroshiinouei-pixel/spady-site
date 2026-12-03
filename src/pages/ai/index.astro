@@ -1,4 +1,5 @@
 ---
+import AtelierStage from '../../components/corporate/AtelierStage.astro';
 import CorporateLayout from '../../layouts/CorporateLayout.astro';
 import { aiRoomArticles } from '../../data/ai-room';
 const [featured, ...extraFeatured] = aiRoomArticles.filter(article => article.featured);
@@ -7,12 +8,12 @@ const more = aiRoomArticles.filter(article => article.href !== featured.href);
 ---
 <CorporateLayout page="ai/" title="SpadyのAI部屋｜店舗・中小企業のための生成AI活用ガイド" description="小樽のSpadyが、店舗・中小企業向けにChatGPTなどの生成AIを解説。新機能の使い方と、予約集計や問い合わせ対応など日々の仕事で試せる手順を紹介します。">
   <main id="main">
-    <header class="room-masthead"><div class="wrap">
+    <header class="room-masthead"><div class="wrap"><div class="atelier-hero-split">
       <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span aria-hidden="true">/</span><span aria-current="page">SpadyのAI部屋</span></nav>
       <p class="room-label">SPADY JOURNAL</p>
       <h1>SpadyのAI部屋</h1>
       <p class="lead">AIのニュースを、仕事で使える話に。<br />ChatGPTなどの新機能と、お店や小さな会社で試せる生成AIの使い方を紹介します。予約件数の整理や問い合わせの下書きなど、身近な仕事から始められます。</p>
-    </div></header>
+    </div><AtelierStage start="dotto" compact eyebrow="SPADY / PLAY STUDIO" title="AIの実験室へようこそ。" description="気になった技術を、小さな仕事で試す入り口です。"/></div></header>
     <section class="wrap room-edition" aria-labelledby="feature-title">
       <div class="room-rule"><h2 id="feature-title">注目の記事</h2><span aria-hidden="true">FEATURE</span></div>
       <article>

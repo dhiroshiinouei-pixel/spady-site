@@ -1,0 +1,25 @@
+---
+interface Props { start?: 'dotto'|'ad'|'line'|'web'; eyebrow?:string; title?:string; description?:string; compact?:boolean }
+const {start='dotto',eyebrow='SPADY / PLAY STUDIO',title='ならべて、回して、見つけよう。',description='広告・Web・LINE・AI。それぞれの道具を手に取るように、Spadyの仕事をのぞいてみてください。',compact=false}=Astro.props;
+const modes = [
+ {id:'ad', name:'広告', mark:'✷', image:'/home/crew-dots/ado.webp',caption:'まだ知らない人に、お店を見つけてもらう。'},
+ {id:'web', name:'Web', mark:'◆', image:'/home/crew-dots/meme.webp',caption:'選びたい理由を、ひと目で伝える。'},
+ {id:'line', name:'LINE', mark:'●', image:'/home/crew-dots/lala.webp',caption:'一度の来店を、次につなぐ。'},
+ {id:'dotto', name:'AI', mark:'✿', image:'/home/crew-dots/dotto.svg',caption:'繰り返しの仕事を軽くし、人に向き合う時間を。'}
+] as const;
+const selected=modes.find(m=>m.id===start)??modes[3];
+---
+<section class:list={['atlas-stage',{ 'atlas-compact':compact }]} data-atlas data-start={start} data-active={start} aria-label={title}>
+ <div class="atlas-intro"><p class="atlas-eyebrow"><span aria-hidden="true">✦</span> {eyebrow}</p><h2>{title}</h2><p>{description}</p></div>
+ <div class="atlas-view">
+  <span class="atlas-orbit" aria-hidden="true"></span><span class="atlas-orbit atlas-orbit-alt" aria-hidden="true"></span>
+  <span class="atlas-view-label" aria-hidden="true">OBJECT LAB<span>●</span></span>
+  <img class="atlas-fallback" src={selected.image} alt="" width="220" height="220" loading="lazy"/>
+  <canvas aria-label="3Dモデル。左右の矢印キーまたはドラッグで回せます。" tabindex="0"></canvas>
+ </div>
+ <div class="atlas-bottom">
+  <div class="atlas-modes" role="group" aria-label="3Dモデルを選ぶ">{modes.map(m=><button type="button" data-atlas-mode={m.id} data-caption={m.caption} aria-pressed={m.id===start?'true':'false'}><span aria-hidden="true">{m.mark}</span> {m.name}</button>)}</div>
+  <p data-atlas-caption aria-live="polite">{selected.caption}</p>
+  <div class="atlas-controls"><span>ドラッグで回転</span><div><button type="button" data-atlas-spin>90°回す</button><button type="button" data-atlas-pause aria-pressed="false">自動回転を止める</button></div></div>
+ </div>
+</section>

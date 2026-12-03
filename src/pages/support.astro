@@ -1,4 +1,5 @@
 ---
+import AtelierStage from '../components/corporate/AtelierStage.astro';
 import CorporateLayout from '../layouts/CorporateLayout.astro';
 const categories = [
   { id: 'service', title: 'サービスについて', text: 'サービスの内容や対象となる事業、ご利用前の疑問について。開発中のSaaSに関するご相談もこちらからお寄せください。', topic: 'other' },
@@ -11,12 +12,12 @@ const categories = [
 ---
 <CorporateLayout title="カスタマーサポート｜Spady" description="Spadyのサービス、契約・請求、キャンセル・解約、アカウント、不具合、個人情報に関するお問い合わせ窓口です。フォームまたはメールからご相談ください。" page="support/">
   <main id="main">
-    <header class="page-hero"><div class="wrap">
+    <header class="page-hero"><div class="wrap"><div class="atelier-hero-split">
       <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span aria-hidden="true">/</span><span aria-current="page">カスタマーサポート</span></nav>
       <p class="kicker">カスタマーサポート</p><h1>お困りのことは<br class="wide-break" />ありませんか。</h1>
       <p class="lead">サービスのことから、契約や情報の取り扱いまで。<br class="wide-break" />お問い合わせ内容に合わせて、Spadyがご案内します。</p>
       <div class="support-actions"><a class="btn" href="/contact/">フォームで問い合わせる <span aria-hidden="true">↗</span></a><a class="text-link" href="mailto:info@spady.net">info@spady.net <span aria-hidden="true">↗</span></a></div>
-    </div></header>
+    </div><AtelierStage start="line" compact eyebrow="SPADY / PLAY STUDIO" title="困ったときの窓口。" description="ご利用中のサービスに関するご案内です。"/></div></header>
 
     <section class="section wrap" aria-labelledby="topics-title">
       <div class="section-head"><p class="kicker">お問い合わせ内容</p><h2 id="topics-title">ご相談の種類から探す</h2></div>
