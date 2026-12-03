@@ -1,5 +1,6 @@
 ---
 import HomeLayout from '../../layouts/HomeLayout.astro';
+import AtelierStage from '../corporate/AtelierStage.astro';
 import CorporateLayout from '../../layouts/CorporateLayout.astro';
 import '../../styles/contact.css';
 import { messages, pathFor } from '../../i18n';
@@ -44,6 +45,7 @@ const Layout=lang==='ja'?CorporateLayout:HomeLayout;
         </form>
       </div>
     </div>
+    {lang==='ja'&&<div class="inquiry-atelier"><AtelierStage start="line" compact eyebrow="SPADY / CONTACT" title="話すところから、はじめましょう。" description="広告、Web、LINE、AI。気になるところからお聞かせください。"/></div>}
   </main>
   <script>
     const form=document.querySelector<HTMLFormElement>('#inquiryForm');

@@ -1,4 +1,5 @@
 ---
+import AtelierStage from '../../components/corporate/AtelierStage.astro';
 import CorporateLayout from '../../layouts/CorporateLayout.astro';
 import { getAiRoomArticle } from '../../data/ai-room';
 const item = getAiRoomArticle('/ai/chatgpt-space/');
@@ -118,7 +119,7 @@ const item = getAiRoomArticle('/ai/chatgpt-space/');
   <footer class="article-sources"><h2>参考資料</h2><ul><li><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes">OpenAI：ChatGPTリリースノート（11月20日）</a></li><li><a href="https://learn.chatgpt.com/docs/space/getting-started">ChatGPT Learn：最初のページを作る</a></li><li><a href="https://help.openai.com/ja-jp/articles/20001544-chatgpt-space-sharing-data-and-controls">OpenAI：共有・データ・管理設定（日本語）</a></li></ul></footer>
   <p><a class="text-link" href="/ai/">SpadyのAI部屋に戻る</a></p>
   </div></article>
-</main>
+<div class="wrap atelier-article-scene"><AtelierStage start="dotto" eyebrow="SPADY JOURNAL / LITTLE LAB" title="読みものの合間に、ひと回し。" description="SpadyのAIキャラクターたち。記事はこのまま下へ読み進められます。"/></div></main>
 </CorporateLayout>
 <script>
   const button = document.querySelector<HTMLButtonElement>('#copy-prompt');

@@ -1,10 +1,11 @@
 ---
+import AtelierStage from '../../components/corporate/AtelierStage.astro';
 import CorporateLayout from '../../layouts/CorporateLayout.astro';
 import ContactBand from '../../components/corporate/ContactBand.astro';
 ---
 <CorporateLayout title="お知らせ・サービス開発情報｜Spady" description="Spadyのサービス開発方針と各プロジェクトの最新情報へのご案内。店舗・小規模事業者向けSaaSの開発状況は、確定した内容からお知らせします。" page="news/">
   <main id="main">
-    <header class="page-hero"><div class="wrap"><nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span aria-hidden="true">/</span><span aria-current="page">お知らせ・開発情報</span></nav><p class="kicker">お知らせ・サービス開発情報</p><h1>Spadyからのご案内</h1><p class="lead">サービスの開発と、日々の取り組みについて。<br class="wide-break" />決まったことを、一つずつお伝えしていきます。</p></div></header>
+    <header class="page-hero"><div class="wrap"><div class="atelier-hero-split"><nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span aria-hidden="true">/</span><span aria-current="page">お知らせ・開発情報</span></nav><p class="kicker">お知らせ・サービス開発情報</p><h1>Spadyからのご案内</h1><p class="lead">サービスの開発と、日々の取り組みについて。<br class="wide-break" />決まったことを、一つずつお伝えしていきます。</p></div><AtelierStage start="ad" compact eyebrow="SPADY / PLAY STUDIO" title="つくっている途中も面白い。" description="次に届けたいものと、新しいお知らせ。"/></div></header>
     <section class="section wrap" aria-labelledby="development-title">
       <div class="section-head"><p class="kicker">サービス開発</p><h2 id="development-title">これからのSpady</h2></div>
       <a class="news-feature" href="/news/saas-development/"><div class="news-label">サービス開発方針</div><div><h3>店舗・小規模事業者が自分で使える、<br class="wide-break" />ソフトウェアづくりへ。</h3><p>マーケティング支援で培った経験を土台に、Googleビジネスプロフィールの管理を支援するSaaSと、LINEミニアプリを活用したサービスを検討しています。</p><span class="news-read">開発方針を読む <span aria-hidden="true">↗</span></span></div></a>

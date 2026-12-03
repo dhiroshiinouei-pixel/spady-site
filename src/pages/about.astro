@@ -1,4 +1,5 @@
 ---
+import AtelierStage from '../components/corporate/AtelierStage.astro';
 import CorporateLayout from '../layouts/CorporateLayout.astro';
 import ContactBand from '../components/corporate/ContactBand.astro';
 import ThreadsLink from '../components/ThreadsLink.astro';
@@ -6,12 +7,12 @@ import ThreadsLink from '../components/ThreadsLink.astro';
 <CorporateLayout title="Spadyについて｜小樽・銭函から全国の小規模事業者へ" description="Spadyは井上博史が運営する個人事業です。北海道小樽市銭函を拠点に全国へ対応。広告・LINE・Web制作の経験を土台に、店舗や小規模事業者が使いやすいソフトウェアを開発します。" page="about/">
   <main id="main">
     <header class="page-hero">
-      <div class="wrap">
+      <div class="wrap"><div class="atelier-hero-split">
         <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span aria-hidden="true">/</span><span aria-current="page">Spadyについて</span></nav>
         <p class="kicker">Spadyについて</p>
         <h1><span>難しいデジタルを、</span><span>現場で使える形に。</span></h1>
         <p class="lead">集客も、日々のお店の運営も。<br class="wide-break" />事業に向き合う人が、自分の手で前へ進める仕組みをつくります。</p>
-      </div>
+      </div><AtelierStage start="dotto" compact eyebrow="SPADY / PLAY STUDIO" title="商いのそばで。" description="Spadyの仲間と、現場で使える道具をつくっています。"/></div>
     </header>
 
     <section class="section wrap split" aria-labelledby="mission-title">
