@@ -12,7 +12,7 @@ import { locales, absolute, pathFor } from '../i18n';
 import type { Page } from '../i18n';
 interface Props {title?:string;description?:string;page?:string;noindex?:boolean; editorialHome?:boolean; review?:boolean; hideMotionControl?:boolean; serviceName?:string; article?:{author:string};socialImage?:{path:string;alt:string;width:number;height:number;mime:string}}
 const {title='Spady｜店舗の集客と運営を支えるSaaS・デジタルサービス',description='店舗や小規模事業者の集客と運営を、もっとシンプルに。Spadyはマーケティング支援の経験を土台に、店舗向けSaaSを企画・開発する個人事業です。広告・LINE・Web制作の支援は全国オンライン対応。',page='',noindex=false,editorialHome=false,review=false,hideMotionControl=false,serviceName,article,socialImage}=Astro.props;
-const atelierEdition=page==='' || /^(services|about|projects|news|ai|ai-guides|support)\//.test(page) || page==='contact/';
+const atelierEdition=page==='' || /^(services|about|projects|news|ai|ai-guides|support|recruitment)\//.test(page) || page==='contact/';
 const showRoomDotto = page === 'ai/' || page === 'ai-guides/first-workflow/' || /^ai\/[^/]+\/$/.test(page);
 const canonical=absolute('/'+page);
 const translated=['','contact/','privacy/','contact/thanks/'].includes(page);
