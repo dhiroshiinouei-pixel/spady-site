@@ -1,8 +1,22 @@
 ---
+import RecruitVisualIcon from '../../components/recruitment/RecruitVisualIcon.astro';
 import CorporateLayout from '../../layouts/CorporateLayout.astro';
 import { recruitmentRoom, recruitmentArticles } from '../../data/recruitment-room';
 
 const [item] = recruitmentArticles;
+const steps = [
+  { icon: 'sheet', title: '求人票を1枚選ぶ', caption: '応募前に知りたいことを一つ見つける。' },
+  { icon: 'talk', title: '現場で一つ聞く', caption: '求人票を読んでも分からない点を確かめる。' },
+  { icon: 'photos', title: '写真3枚と説明3行', caption: '作業や職場の様子を短い投稿にまとめる。' },
+] as const;
+const contents = [
+  { icon: 'work', title: '仕事内容' },
+  { icon: 'first-day', title: '未経験者の初日' },
+  { icon: 'day', title: 'ある社員の1日' },
+  { icon: 'visit', title: '職場見学' },
+  { icon: 'open-role', title: '募集中の職種' },
+  { icon: 'check', title: '公開前の確認' },
+] as const;
 ---
 <CorporateLayout page={item.href.slice(1)} title={`${item.seoTitle}｜Spady`} description={item.description} article={{ author: 'Spady' }}>
   <main id="main">
@@ -18,7 +32,23 @@ const [item] = recruitmentArticles;
         <p>採用Instagramで何を発信するか迷ったら、<strong>求人票を1枚選び、求職者が応募前に知りたいことを1投稿で1つだけ伝えます。</strong> 最初の候補は、仕事内容、未経験者の初日、1日の流れ、職場見学、募集中の職種です。社員の集合写真を撮り直さなくても、作業中の手元や、先輩への短い質問から始められます。</p>
 <p>ハローワークも、仕事内容や教育訓練を具体的に伝え、入社後を想像しやすくすることを勧めています。求人票の文をそのまま画像にするより、<strong>読んでも分からないことを一つ選び、現場で確かめて補う</strong>のが投稿づくりのコツです。<a href="https://www.hellowork.mhlw.go.jp/enterprise/ent_inputmethod04.html">ハローワーク「わかりやすい求人を作るポイント」</a></p>
 </section>
-<nav class="article-index" aria-label="この記事の目次"><a href="#work">仕事内容</a><a href="#first-day">未経験者の初日</a><a href="#day">ある社員の1日</a><a href="#visit">職場見学</a><a href="#open-role">募集中の職種</a><a href="#check">公開前の確認</a></nav>
+<figure class="recruit-flow" aria-labelledby="recruit-flow-title">
+  <img class="recruit-illustration" src="/recruitment-media/job-sheet-to-instagram.svg" width="960" height="360" alt="" decoding="async" />
+  <figcaption id="recruit-flow-title">求人票から投稿を作る3ステップ</figcaption>
+  <ol class="recruit-steps">
+    {steps.map((step, i) => (
+      <li><span class="recruit-step-icon"><RecruitVisualIcon name={step.icon} /></span>
+      <div><strong><span class="recruit-step-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{step.title}</strong>
+      <p>{step.caption}</p></div></li>
+    ))}
+  </ol>
+</figure>
+<nav class="article-index" aria-labelledby="recruit-index-title">
+  <p id="recruit-index-title">投稿ネタを選ぶ</p>
+  <ul>
+    {contents.map(({ icon, title }) => <li><a href={`#${icon}`}><RecruitVisualIcon name={icon} /><span>{title}</span></a></li>)}
+  </ul>
+</nav>
 <section id="work">
   <h2>1. 仕事内容を3カットで見せる</h2>
 <p>「製品の検品・梱包」なら、「品番を照合する」「傷がないか確認する」「緩衝材を入れて箱を閉じる」を手元の写真3枚で見せます。1枚につき短い説明を一つ。仕事の入口が伝われば、会社紹介を全部詰め込む必要はありません。お客様の名前や送り状、社外に出せない資料は写さないようにします。</p>
@@ -58,8 +88,32 @@ const [item] = recruitmentArticles;
 .recruit-article section { scroll-margin-top: 118px; }
 .recruit-article section + section { margin-top: 36px; }
 .recruit-article p { overflow-wrap: anywhere; }
-.article-index { display: flex; flex-wrap: wrap; gap: 0 18px; padding: 6px 0; margin: 12px 0 28px; border-block: 1px solid var(--line); font-size: .9rem; }
-.article-index a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
+.recruit-flow { margin: 26px 0 30px; }
+.recruit-flow .recruit-illustration { display: block; width: 100%; height: auto; border-radius: 14px; background: #fae9e6; }
+.recruit-flow figcaption { font-weight: 800; font-size: clamp(1.08rem, 2vw, 1.3rem); margin: 16px 0 12px; }
+.recruit-steps, .article-index ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; padding: 0; margin: 0; gap: 10px; }
+.recruit-steps li { display: grid; align-content: start; gap: 8px; margin: 0; padding: 12px; border: 1px solid #ead3ce; border-radius: 12px; background: #fffaf7; }
+.recruit-step-icon { display: grid; place-items: center; width: 37px; height: 37px; color: #8b3029; background: #f7e1db; border-radius: 10px; }
+.recruit-step-number { display: inline-block; margin-right: .42em; color: #8b3029; font-size: .85rem; }
+.recruit-steps strong { display: block; line-height: 1.55; margin-bottom: 4px; }
+.recruit-steps p { margin: 0; font-size: .875rem; line-height: 1.65; }
+.article-index { padding: 15px 0 17px; margin: 0 0 27px; border-block: 1px solid var(--line); }
+.article-index > p { margin: 0 0 9px; font-weight: 800; }
+.article-index li { margin: 0; }
+.article-index a { display: flex; align-items: center; gap: 8px; height: 100%; min-height: 48px; padding: 7px 8px; border: 1px solid #ead3ce; border-radius: 9px; color: #792821; background: #fffaf7; font-size: .875rem; font-weight: 700; text-decoration: none; line-height: 1.35; }
+.article-index a :global(svg) { flex: 0 0 20px; width: 20px; height: 20px; }
+.article-index a:hover, .article-index a:focus-visible { background: #fae9e6; text-decoration: underline; text-underline-offset: 3px; }
+.recruit-article .prose > section p { font-size: 1rem; }
+@media (max-width: 560px) {
+  .recruit-flow { margin-block: 20px 23px; }
+  .recruit-steps { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .recruit-steps li { grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; padding: 10px; }
+  .article-index ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+}
+@media (max-width: 360px) {
+  .article-index a { gap: 5px; padding-inline: 6px; }
+  .article-index a :global(svg) { flex-basis: 17px; width: 17px; height: 17px; }
+}
 .recruit-example { margin: 0 0 22px; padding: 16px 20px; border-inline-start: 3px solid #972b25; background: #faeeeb; }
 .recruit-example p { margin: 0; }
 .recruit-example p + p { margin-top: 6px; }
