@@ -1,0 +1,180 @@
+---
+import CorporateLayout from '../../layouts/CorporateLayout.astro';
+import Icon from '../../components/recruitment/RecruitVisualIcon.astro';
+import { recruitmentArticles, recruitmentRoom } from '../../data/recruitment-room';
+
+const item = recruitmentArticles[1];
+const instagramItem = recruitmentArticles[0];
+const heroAlt = '求人ページを表示したブラウザー、応募フォームのスマートフォン、応募を受信した封筒をつないだイラスト';
+const socialImage = { path: '/recruitment-media/application-form-social.png', alt: heroAlt, width: 1200, height: 630, mime: 'image/png' };
+const steps = [
+  { icon: 'open-role', title: '求人ページを開く', action: '閲覧が少なければ、求人媒体・SNSからのリンクを確認。' },
+  { icon: 'visit', title: '応募ボタンを押す', action: 'クリックが少なければ、勤務条件やボタンの位置を確認。' },
+  { icon: 'sheet', title: 'フォームの受付が完了', action: '受付が少なければ、入力項目やエラー表示を確認。' },
+  { icon: 'check', title: '採用担当者が受信', action: '完了後に届かなければ、通知先と受信箱を確認。' },
+] as const;
+const sections = [
+  { id:'diagnosis', icon:'open-role', label:'3つの数字を見る' },
+  { id:'required-fields', icon:'sheet', label:'必須項目を選ぶ' },
+  { id:'recop-case', icon:'work', label:'公開データを見る' },
+  { id:'mobile-test', icon:'check', label:'スマホで点検する' },
+] as const;
+const caseRows = [
+  { name:'小売企業', before:24.5, after:31.8, points:7.3 },
+  { name:'サービス企業', before:25.9, after:32.8, points:6.9 },
+];
+const source = 'https://recop.jp/feature/example_apply-form';
+const axisMax = 40;
+---
+<CorporateLayout
+  page={item.href.slice(1)}
+  title={item.seoTitle + '｜Spady'}
+  description={item.description}
+  article={{ author:'Spady', headline:item.title, datePublished:item.date }}
+  {socialImage}
+>
+  <main id="main">
+    <header class="page-hero"><div class="wrap">
+      <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span aria-hidden="true">/</span><a href={recruitmentRoom.href}>{recruitmentRoom.label}</a><span aria-hidden="true">/</span><span aria-current="page">採用サイトの応募フォーム</span></nav>
+      <p class="kicker">{item.category}</p>
+      <h1>{item.title}</h1>
+      <p class="fine-print">文：<a href="/about/">Spady</a> ／ <time datetime={item.date}>{item.dateLabel}</time></p>
+    </div></header>
+    <article class="wrap section application-article">
+      <div class="prose application-content">
+        <div class="application-intro">
+          <p>求人ページは見られているのに、応募が来ない。入口が弱いのか、求人を読んだ人が応募をためらうのか、フォームが途中で止まるのかで、打つ手は変わります。</p>
+          <p><strong>最初に「求人ページの閲覧」「応募ボタンを押した人」「応募の受付完了」を分けて確認しましょう。</strong> まだ計測していない会社でも、募集中の1職種でスマホからテスト応募すれば、まず導線の不具合を探せます。</p>
+        </div>
+        <figure class="application-hero">
+          <img src="/recruitment-media/application-form-hero.svg" width="1200" height="630" alt={heroAlt} fetchpriority="high" decoding="async" />
+        </figure>
+        <nav class="application-nav" aria-labelledby="quick-nav">
+          <p id="quick-nav">知りたいところから読む</p>
+          <ul>{sections.map(section => (
+            <li><a href={'#' + section.id}><Icon name={section.icon} /><span>{section.label}</span></a></li>
+          ))}</ul>
+        </nav>
+        <section id="diagnosis">
+          <h2>求人を見つけてから応募が届くまで、どこで止まるのか</h2>
+          <figure class="application-flow" aria-labelledby="application-flow-title">
+            <figcaption id="application-flow-title">応募の流れと、最初に見る場所</figcaption>
+            <ol>{steps.map((step, i) => (
+              <li><span class="application-chip"><Icon name={step.icon} /></span>
+                <strong><span class="application-step-num" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>{step.title}</strong>
+                <p>{step.action}</p>
+              </li>
+            ))}</ol>
+          </figure>
+          <p>たとえば、同じ職種・同じ期間で求人ページを見た人が200人、ボタンを押した人が20人、受付完了が2件だったとします。<strong>これは見方を説明する架空例で、標準値ではありません。</strong> この場合、広告で閲覧を増やす前に、ボタンを押してから受付までを自分で試す価値があります。数字だけでは、入力が面倒だったのか、エラーが出たのか、途中で考え直したのかは分かりません。</p>
+        </section>
+        <section id="job-info">
+          <h2>フォームの前に、まず募集要項とボタンを確認する</h2>
+          <p>給与や勤務地を知りたい人に、応募ボタンだけを見せても判断はできません。仕事内容・雇用形態・給与・勤務地・勤務時間など、応募前に比較したい項目を募集要項にまとめます。SNSからのリンクも、会社トップではなく、投稿で紹介した職種に直接つなぎます。<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/haken-shoukai/r0604anteisokukaisei1.html">厚生労働省：募集時に明示すべき労働条件</a></p>
+          <p>ボタンは「お問い合わせ」より「この求人に応募する」のほうが、押した先を想像できます。職場見学を受け付けるなら応募とはボタンを分け、見学の申込みがそのまま正式応募になるのかを、実際の運用に合わせて伝えます。</p>
+        </section>
+        <section id="required-fields">
+          <h2>採用フォームの必須項目は、最初の連絡から逆算する</h2>
+          <ul class="application-fields">
+            <li><strong>氏名と連絡先。</strong> 一次連絡がメールだけなら、電話番号まで必須にする理由があるか確認します。</li>
+            <li><strong>応募職種。</strong> 1職種のページなら、応募者が選び直さなくても分かるように。共通フォームなら選択式にします。</li>
+            <li><strong>履歴書・職務経歴書。</strong> 書類選考が最初なら、必要な書類と提出方法を先に案内。まず見学や日程調整をする運用なら、初回から求める必要があるか見直します。</li>
+          </ul>
+          <p>入力欄には項目名を常に表示し、必須と任意を明記します。入力ミスがあれば、その欄の近くで直し方を案内。送信前には、誰が、どの方法で、いつ頃連絡するかと、入力情報の利用目的を伝えます。<a href="https://www.w3.org/WAI/tutorials/forms/notifications/">W3C：フォームの入力エラーと送信結果</a>・<a href="https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/">個人情報保護委員会：通則編ガイドライン</a></p>
+          <blockquote class="application-example"><strong>掲載文例（架空）</strong><p>〇〇株式会社の採用担当が、原則3営業日以内にメールでご連絡します。ご入力いただいた情報は、応募の受付、選考、採用に関するご連絡に使います。</p></blockquote>
+        </section>
+        <section id="recop-case">
+          <h2>公開事例：任意項目を減らした2社では、入力完了率が約7ポイント上がった</h2>
+          <p>採用管理システム「リクオプ」の提供元が公表した事例では、任意項目を減らした後、1か月比較で小売企業は<strong>＋7.3ポイント</strong>、サービス企業は<strong>＋6.9ポイント</strong>でした。</p>
+          <figure class="application-case" aria-labelledby="recop-chart-title">
+            <figcaption id="recop-chart-title">応募フォームの入力完了率｜変更前と変更後</figcaption>
+            <div class="application-chart" aria-hidden="true">
+              <div class="application-legend"><span><i class="before"></i>変更前</span><span><i class="after"></i>変更後</span></div>
+              {caseRows.map(row => (
+                <div class="application-chart-group">
+                  <strong>{row.name}</strong>
+                  <div class="application-track"><span class="before" style={'--bar:' + row.before / axisMax * 100 + '%'}></span><b>{row.before.toFixed(1)}%</b></div>
+                  <div class="application-track"><span class="after" style={'--bar:' + row.after / axisMax * 100 + '%'}></span><b>{row.after.toFixed(1)}%</b></div>
+                </div>
+              ))}
+              <div class="application-axis"><span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span></div>
+            </div>
+            <table class="application-case-values" aria-label="小売とサービスの入力完了率と差">
+              <thead><tr><th scope="col">対象</th><th scope="col">変更前</th><th scope="col">変更後</th><th scope="col">差</th></tr></thead>
+              <tbody>{caseRows.map(row => <tr><th scope="row">{row.name}</th><td>{row.before.toFixed(1)}%</td><td>{row.after.toFixed(1)}%</td><td>＋{row.points.toFixed(1)}pt</td></tr>)}</tbody>
+            </table>
+            <p class="application-source">出典：<a href={source}>HRソリューションズ「リクオプ」活用事例の比較グラフ</a>。差は掲載値から計算。提供元が2社の取り組みをまとめたもので、企業名や集計の母数は公開されていません。ここでいう完了率は採用数の伸びではなく、同じ幅の改善を見込めるわけでもありません。</p>
+          </figure>
+        </section>
+        <section id="mobile-test">
+          <h2>1職種だけ、スマホで応募から着信まで試す</h2>
+          <ol class="application-test">
+            <li><strong>いつもの入口から開く。</strong> Instagramのアプリ内ブラウザなど、求職者が実際に使う入口から募集要項を開きます。</li>
+            <li><strong>入力漏れで止まるか試す。</strong> 必須欄を空にして、直す場所が分かるか、入力済みの内容が消えないかを見ます。</li>
+            <li><strong>社内用のテスト応募を送る。</strong> 受付完了の画面を確認し、採用担当者の受信箱・管理画面でも受け付けたことを確かめます。</li>
+          </ol>
+          <p>広告の成果は、送信ボタンを押した回数ではなく、受付が成功した応募で数えます。テスト送信は本番集計から区別し、応募者の氏名・連絡先・自由記述はアクセス解析に渡しません。<a href="https://support.google.com/analytics/answer/6366371?hl=ja">Google アナリティクス：個人を特定できる情報を送信しないための案内</a></p>
+        </section>
+        <section id="when-to-shorten">
+          <h2>フォームを短くするのが向いている会社、そうでない会社</h2>
+          <p><strong>面談や職場見学から始める会社</strong>は、まず連絡が取れる項目に絞りやすいです。<strong>応募時に書類選考を行う職種</strong>では、必須書類を削ると後から取り直す手間が増えます。削る前に、必要な理由とスマホでの提出方法を分かりやすくするほうが先です。<a href="https://developers.google.com/search/docs/appearance/structured-data/job-posting?hl=ja">Google検索セントラルの求人情報ガイド</a>でも、不要な中間手順や重複入力のない応募を直接応募の目安としています。</p>
+          <p>まずは<strong>募集中の1職種で、採用担当に1件届くまで試す</strong>。その結果と3つの数字を見て、求人の見せ方、フォーム、通知のうち一つずつ直しましょう。</p>
+        </section>
+        <footer class="application-footer">
+          <p>関連記事：<a href={instagramItem.href}>採用Instagramの投稿ネタ5選</a></p>
+          <a class="text-link" href={recruitmentRoom.href}>{recruitmentRoom.label}に戻る</a>
+        </footer>
+      </div>
+    </article>
+  </main>
+</CorporateLayout>
+<style>
+.application-article { max-width: 840px; }
+.application-content > section { scroll-margin-top: 112px; }
+.application-content > section + section { margin-top: 2.35rem; }
+.application-content h2 { font-size: clamp(1.36rem, 3vw, 1.92rem); line-height: 1.5; margin: 0 0 1rem; }
+.application-content p { overflow-wrap: anywhere; }
+.application-content > section p, .application-intro p { font-size: 1rem; }
+.application-hero { margin: 1.35rem 0 1.6rem; }
+.application-hero img { display:block; width:100%; height:auto; aspect-ratio:1200/630; border-radius: 15px; background:#fae8dd; }
+.application-nav { border-block: 1px solid var(--line); margin: 0 0 1.9rem; padding: .78rem 0; }
+.application-nav > p { margin: 0 0 .55rem; font-weight: 800; }
+.application-nav ul, .application-flow ol { list-style: none; display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .56rem; padding:0; margin:0; }
+.application-nav li, .application-flow li { margin:0; min-width: 0; }
+.application-nav a { display:flex; align-items:center; gap:.44rem; padding:.46rem .55rem; min-height:44px; height:100%; background:#fff9f4; border:1px solid #ecd6cc; border-radius:9px; font-size:.83rem; font-weight:750; color:#782d28; text-decoration:none; line-height:1.35; }
+.application-nav a:hover, .application-nav a:focus-visible { background:#f9e4d8; text-decoration:underline; }
+.application-nav a :global(svg) { flex:0 0 19px; width:19px; height:19px; }
+.application-flow { margin: 1rem 0 1.15rem; }
+.application-flow figcaption, .application-case figcaption { color:#39221e; font-size: clamp(1rem, 2vw, 1.21rem); font-weight:850; margin-bottom:.65rem; }
+.application-flow li { display:grid; align-content:start; gap:.44rem; padding:.75rem; background:#fffaf5; border:1px solid #ead2c7; border-radius:13px; }
+.application-chip { display:grid; place-items:center; width:37px; height:37px; color:#8b3029; background:#f6e1d8; border-radius:10px; }
+.application-step-num { margin-right:.38em; color:#972f27; font-size:.81em; white-space:nowrap; }
+.application-flow li strong { font-size:.88rem; line-height:1.45; }
+.application-flow li p { line-height:1.55; font-size:.83rem; margin:0; }
+.application-content .application-fields, .application-content .application-test { padding-inline-start:1.4rem; }
+.application-fields li, .application-test li { padding-inline-start:.14rem; margin-block:.52rem; }
+.application-example { border-inline-start:3px solid #98392f; padding:.85rem 1rem; background:#faeee7; margin:1rem 0; color:#3c2823; }
+.application-example p { margin:.28rem 0 0; }
+.application-case { margin: 1rem 0; padding:clamp(.7rem, 2.6vw, 1.25rem); border:1px solid #ead2c7; background:#fffaf6; border-radius:14px; }
+.application-chart { margin: .75rem 0 1rem; }
+.application-legend { display:flex; gap:.85rem; margin-bottom:.7rem; font-size:.84rem; color:#3c2823; }
+.application-legend span { display:flex; gap:.35rem; align-items:center; }
+.application-legend i { display:block; width:1.3rem; height:.65rem; border-radius:2px; }
+.application-chart .before { background:repeating-linear-gradient(135deg,#6d4d46 0px,#6d4d46 2px,#f1dcd1 2px,#f1dcd1 5px); }
+.application-chart .after { background:#9f302a; }
+.application-chart-group + .application-chart-group { margin-top:.8rem; }
+.application-chart-group strong { display:block; font-size:.92rem; margin-bottom:.15rem; color:#39221e; }
+.application-track { display:grid; grid-template-columns:minmax(0,1fr) 3.3rem; align-items:center; position:relative; height:1.43rem; isolation:isolate; }
+.application-track::before { content:""; z-index:-1; position:absolute; width:calc(100% - 3.3rem); inset-block:0; background:repeating-linear-gradient(to right,#e8d4c9 0px,#e8d4c9 1px,transparent 1px,transparent 25%); border-right:1px solid #e8d4c9; }
+.application-track > span { display:block; width:var(--bar); height:.66rem; border-radius:0 3px 3px 0; }
+.application-track b { justify-self:end; font-size:.83rem; color:#3d2a25; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.application-axis { display:flex; justify-content:space-between; margin-right:3.3rem; margin-top:.18rem; font-size:.74rem; color:#60504b; }
+.application-case-values { font-size:.83rem; width:100%; border-spacing:0; font-variant-numeric:tabular-nums; margin:0; background:#fff; }
+.application-case-values th, .application-case-values td { border-bottom:1px solid #ecdcd4; padding:.34rem .32rem; text-align:right; white-space:nowrap; }
+.application-case-values th:first-child { text-align:left; white-space:normal; }
+.application-content .application-case .application-source { margin:.65rem 0 0; font-size:.82rem; line-height:1.6; color:#52423c; }
+.application-footer { margin-top:2.3rem; padding-top:1rem; border-top:1px solid var(--line); }
+.application-footer p { margin-bottom:.5rem; }
+@media(max-width:670px){.application-nav ul,.application-flow ol{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:375px){.application-nav a{font-size:.78rem;padding-inline:.38rem;}.application-case-values{font-size:.76rem;}.application-case-values th,.application-case-values td{padding-inline:.22rem;}.application-flow li{padding:.58rem;}}
+</style>

@@ -14,4 +14,13 @@ export const recruitmentArticles = [
     date: '2026-12-09',
     dateLabel: '2026年12月9日',
   },
+  {
+    title: '採用サイトに応募が来ない。フォームを作り直す前に見るべき3つの数字',
+    seoTitle: '採用サイトに応募が来ない理由は？応募フォーム改善の3つの数字',
+    description: '求人ページ閲覧・応募ボタン・受付完了の3つを分けて、応募が止まる場所を特定。必須項目の選び方とスマホでの点検手順を解説します。',
+    href: '/recruitment/recruitment-application-form-checklist/',
+    category: '採用サイト・応募フォーム',
+    date: '2026-12-10',
+    dateLabel: '2026年12月10日',
+  },
 ] as const;
