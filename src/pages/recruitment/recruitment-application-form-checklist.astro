@@ -38,7 +38,7 @@ const axisMax = 40;
       <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span aria-hidden="true">/</span><a href={recruitmentRoom.href}>{recruitmentRoom.label}</a><span aria-hidden="true">/</span><span aria-current="page">採用サイトの応募フォーム</span></nav>
       <p class="kicker">{item.category}</p>
       <h1>{item.title}</h1>
-      <p class="fine-print">文：<a href="/about/">Spady</a> ／ <time datetime={item.date}>{item.dateLabel}</time></p>
+      <p class="fine-print application-byline">文：<a href="/about/">Spady</a> ／ <time datetime={item.date}>{item.dateLabel}</time></p>
     </div></header>
     <article class="wrap section application-article">
       <div class="prose application-content">
@@ -129,6 +129,8 @@ const axisMax = 40;
   </main>
 </CorporateLayout>
 <style>
+.page-hero .application-byline { color:#f6e1eb; }
+.page-hero .application-byline a { color:inherit; text-underline-offset:.16em; }
 .application-article { max-width: 840px; }
 .application-content > section { scroll-margin-top: 112px; }
 .application-content > section + section { margin-top: 2.35rem; }
