@@ -368,6 +368,19 @@ class CorporateSiteTests(unittest.TestCase):
                 for other in rooms.keys() - {route}:
                     self.assertIn(f'href="{other}"', nav[1])
 
+    def test_recruitment_salary_guide_is_discoverable_and_is_an_article(self):
+        route = "/recruitment/job-posting-salary-checklist/"
+        self.assertIn(route, [a.get("href") for a in document("/recruitment/").anchors])
+        page = document(route)
+        self.assertEqual(page.h1_count, 1)
+        self.assertIn({"rel": "canonical", "href": ORIGIN + route}, page.links)
+        self.assertNotIn("noindex", page.meta.get("robots", ""))
+        self.assertIn(f"<loc>{ORIGIN + route}</loc>", (DIST / "sitemap.xml").read_text())
+        self.assertTrue(any('"@type":"Article"' in script['text'] for script in page.scripts))
+        self.assertFalse(any('"@type":"JobPosting"' in script['text'] for script in page.scripts))
+        self.assertIn("/recruitment/recruitment-application-form-checklist/", [a.get("href") for a in page.anchors])
+        self.assertIn("salary-figure", page.ids)
+
     def test_line_meta_reservation_article_is_linked_and_indexable(self):
         route = "/line/meta-line-reservation-measurement/"
         self.assertIn(route, [a.get("href") for a in document("/line/").anchors])

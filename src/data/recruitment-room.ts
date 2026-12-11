@@ -23,4 +23,13 @@ export const recruitmentArticles = [
     date: '2026-12-10',
     dateLabel: '2026年12月10日',
   },
+  {
+    title: "求人票と採用サイトの給料が違う？応募前に直す給与表記の3つのポイント",
+    seoTitle: "求人票と採用サイトの給料が違う？固定残業代・試用期間の給与表記",
+    description: "求人票と採用サイトで給料が違って見えるときの点検手順。基本給・固定残業代・試用期間の書き方を、比較表と架空の給与欄で解説します。",
+    href: "/recruitment/job-posting-salary-checklist/",
+    category: "採用サイト・求人票",
+    date: "2026-12-12",
+    dateLabel: "2026年12月12日",
+  },
 ] as const;
