@@ -25,6 +25,13 @@ const steps = [
       </div>
     </header>
 
+    <section class="section wrap featured-line" aria-labelledby="featured-line-title">
+      <p class="kicker">注目の記事 ／ エルメ・広告計測</p>
+      <h2 id="featured-line-title"><a href="/line/meta-line-reservation-measurement/">エルメでMeta広告からLINE予約まで計測できる？</a></h2>
+      <p>友だち追加と予約確定の違い、7日間の送信条件、数字がずれたときに確認する4つの場所を図解します。</p>
+      <a class="line-cta" href="/line/meta-line-reservation-measurement/">計測の実践記事を読む <span aria-hidden="true">↗</span></a>
+    </section>
+
     <section class="section wrap line-guide" aria-labelledby="line-guide-title">
       <p class="kicker">はじめの実践ガイド</p>
       <h2 id="line-guide-title">予約への導線を、スマホで点検する3ステップ</h2>
@@ -62,7 +69,11 @@ const steps = [
   .line-lala img { width:clamp(66px,9vw,118px); height:auto; }
   .line-lala p { margin:0; }
   .line-lala span { display:block; margin-top:4px; line-height:1.6; }
-  .line-guide { max-width:960px; }
+  .line-guide, .featured-line { max-width:960px; }
+  .featured-line { padding-bottom:24px; }
+  .featured-line h2 { margin:6px 0 8px; line-height:1.4; }
+  .featured-line h2 a { color:#193e2e; text-decoration:underline; text-underline-offset:.14em; }
+  .featured-line p:not(.kicker) { margin:0 0 6px; line-height:1.7; }
   .line-guide h2, .line-help h2 { max-width:26em; line-height:1.35; }
   .line-guide-lead { margin:12px 0 24px; line-height:1.8; }
   .line-guide ol { padding:0; margin:0; list-style:none; display:grid; gap:12px; }

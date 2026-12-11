@@ -368,6 +368,21 @@ class CorporateSiteTests(unittest.TestCase):
                 for other in rooms.keys() - {route}:
                     self.assertIn(f'href="{other}"', nav[1])
 
+    def test_line_meta_reservation_article_is_linked_and_indexable(self):
+        route = "/line/meta-line-reservation-measurement/"
+        self.assertIn(route, [a.get("href") for a in document("/line/").anchors])
+        page = document(route)
+        self.assertIn({"rel": "canonical", "href": ORIGIN + route}, page.links)
+        self.assertNotIn("noindex", page.meta.get("robots", ""))
+        self.assertIn(f"<loc>{ORIGIN + route}</loc>", (DIST / "sitemap.xml").read_text())
+        for anchor in ("routes", "conditions", "numbers", "checks", "plan"):
+            self.assertIn(anchor, page.ids)
+            self.assertIn("#" + anchor, [a.get("href") for a in page.anchors])
+        for phrase in ("広告クリック日", "送信ログ", "イベントマネージャ", "広告マネージャ", "架空の数字", "実機での広告計測は未検証"):
+            self.assertIn(phrase, page.text)
+        self.assertIn("https://lme.jp/manual/ad_api_integration/", [a.get("href") for a in page.anchors])
+        self.assertTrue(any('"@type":"Article"' in script["text"] for script in page.scripts))
+
     def test_line_editorial_hub_has_a_guide_and_existing_service_link(self):
         page = document("/line/")
         self.assertIn("ララ", page.text)
