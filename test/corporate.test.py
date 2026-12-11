@@ -337,6 +337,44 @@ class CorporateSiteTests(unittest.TestCase):
                     if parsed.netloc == "spady.net" and parsed.fragment:
                         self.assertIn(unquote(parsed.fragment), document(parsed.geturl()).ids)
 
+    def test_editorial_rooms_are_grouped_and_reachable_from_home(self):
+        home = local_file("/").read_text(encoding="utf-8")
+        rooms = {"/line/": "LINE部屋", "/ai/": "AI部屋", "/recruitment/": "採用部屋"}
+        self.assertEqual(document("/").ids.count("rooms"), 1)
+        cards = re.search(r'<section[^>]*id="rooms"[^>]*>(.*?)</section>', home, re.S)
+        self.assertIsNotNone(cards)
+        for path, label in rooms.items():
+            self.assertIn(f'href="{path}"', cards[1])
+            self.assertIn(label, cards[1])
+        for label in ("メインナビゲーション", "モバイルナビゲーション"):
+            nav = re.search(rf'<nav[^>]*aria-label="{label}"[^>]*>(.*?)</nav>', home, re.S)
+            self.assertIsNotNone(nav)
+            self.assertIn('href="/#rooms"', nav[1])
+        for anchor in ("stories", "products", "services", "object-lab"):
+            self.assertIn(anchor, document("/").ids)
+
+    def test_editorial_rooms_keep_distinct_canonicals_and_cross_links(self):
+        rooms = {"/line/": "LINE部屋", "/ai/": "AI部屋", "/recruitment/": "採用部屋"}
+        sitemap = ET.parse(DIST / "sitemap.xml")
+        urls = [node.text for node in sitemap.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+        for route, label in rooms.items():
+            with self.subTest(route=route):
+                room = local_file(route).read_text(encoding="utf-8")
+                self.assertRegex(room, rf'<h1[^>]*>Spadyの{label}</h1>')
+                self.assertIn({"rel": "canonical", "href": ORIGIN + route}, document(route).links)
+                self.assertIn(ORIGIN + route, urls)
+                nav = re.search(r'<nav[^>]*aria-label="ほかの読みもの部屋"[^>]*>(.*?)</nav>', room, re.S)
+                self.assertIsNotNone(nav)
+                for other in rooms.keys() - {route}:
+                    self.assertIn(f'href="{other}"', nav[1])
+
+    def test_line_editorial_hub_has_a_guide_and_existing_service_link(self):
+        page = document("/line/")
+        self.assertIn("ララ", page.text)
+        self.assertIn("予約への導線", page.text)
+        self.assertIn("/services/line-official-account/", [a.get("href") for a in page.anchors])
+        self.assertNotIn("noindex", page.meta.get("robots", ""))
+
     def test_sitemap_covers_every_indexable_corporate_page(self):
         sitemap = ET.parse(DIST / "sitemap.xml")
         urls = [node.text for node in sitemap.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]

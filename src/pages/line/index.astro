@@ -1,0 +1,84 @@
+---
+import CorporateLayout from '../../layouts/CorporateLayout.astro';
+import EditorialRooms from '../../components/corporate/EditorialRooms.astro';
+
+const steps = [
+  { title: '入口をひとつ選ぶ', detail: 'まずはInstagramのプロフィールや店頭のQRなど、よく使われる入口を一つ選びます。別のスマホで実際に開き、迷わず友だち追加できるかを確認します。' },
+  { title: '追加直後に、次にすることを伝える', detail: 'あいさつメッセージに、お店で何ができるかと次の操作を短く書きます。予約が目的なら、あいさつやリッチメニューで「予約する」と分かる名前にします。' },
+  { title: '予約受付まで通して試す', detail: 'スマホで予約の案内から受付完了まで進み、利用者が完了を確認できるか、店舗にも必要な情報が届くかを見ます。友だち追加・予約ボタンのタップ・予約受付は、別々に見ましょう。' },
+];
+---
+<CorporateLayout page="line/" title="SpadyのLINE部屋｜LINE公式アカウント・エルメの実践ガイド" description="お店のLINE公式アカウントを、来店や予約につなげるための実践ガイド。友だち追加から予約受付までの点検方法と、エルメを使った構築の相談窓口を紹介します。">
+  <main id="main">
+    <header class="page-hero line-hero">
+      <div class="wrap line-hero-inner">
+        <div>
+          <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span aria-hidden="true">/</span><span aria-current="page">SpadyのLINE部屋</span></nav>
+          <p class="kicker">SPADY JOURNAL / LINE</p>
+          <h1>SpadyのLINE部屋</h1>
+          <p class="lead">友だち追加の、その先まで。<br />お店のLINEを、予約や次の来店につなげるための実践ガイドです。</p>
+        </div>
+        <div class="line-lala">
+          <img src="/home/crew-dots/lala.webp" width="118" height="118" alt="" decoding="async" />
+          <p><strong>案内役のララ</strong><span>まずは、お客さまのスマホでどう見えるか。一緒に見てみよう。</span></p>
+        </div>
+      </div>
+    </header>
+
+    <section class="section wrap line-guide" aria-labelledby="line-guide-title">
+      <p class="kicker">はじめの実践ガイド</p>
+      <h2 id="line-guide-title">予約への導線を、スマホで点検する3ステップ</h2>
+      <p class="line-guide-lead">「友だちは増えるけれど予約が増えない」ときは、配信を増やす前に、予約成立までをお客さまの目線でたどってみましょう。</p>
+      <ol>
+        {steps.map((step, i) => (
+          <li><span class="line-step-no" aria-hidden="true">0{i + 1}</span><div><h3>{step.title}</h3><p>{step.detail}</p></div></li>
+        ))}
+      </ol>
+      <aside class="line-example" aria-label="あいさつメッセージの例">
+        <strong>あいさつメッセージの例</strong>
+        <p>「友だち追加ありがとうございます。ご予約は画面下の『予約する』から。予約の変更や、メニューについてのご質問は、このトークでご連絡ください。」</p>
+        <small>トークの対応時間や予約方法は、実際のお店の運用に合わせて調整してください。</small>
+      </aside>
+    </section>
+
+    <section class="section line-help" aria-labelledby="line-support-title">
+      <div class="wrap line-help-inner">
+        <div><p class="kicker">SpadyのLINE構築支援</p><h2 id="line-support-title">配信や予約の手順を、<br />自店に合う形へ。</h2></div>
+        <div>
+          <p>標準機能で始めるか、L Message（エルメ）のスタンダードプランを使うか。必要な機能と、導入後に誰が運用するかを整理してから構築します。</p>
+          <a class="line-cta" href="/services/line-official-account/">LINE公式アカウント・エルメの構築支援を見る <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+    <EditorialRooms current="line" />
+  </main>
+</CorporateLayout>
+<style>
+  .line-hero { background:#e8f6e9; color:#193e2e; }
+  .line-hero.page-hero :is(h1,.lead,.kicker,.breadcrumb,.breadcrumb a) { color:#193e2e; }
+  .line-hero.page-hero .breadcrumb a:focus-visible, .line-cta:focus-visible { outline:3px solid #23563c; outline-offset:3px; }
+  .line-hero-inner, .line-help-inner { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); align-items:center; gap:clamp(22px,4vw,56px); }
+  .line-lala { display:flex; align-items:center; gap:12px; background:#fff; border:1px solid #b0c9b5; border-radius:20px; padding:16px; color:#193e2e; max-width:400px; }
+  .line-lala img { width:clamp(66px,9vw,118px); height:auto; }
+  .line-lala p { margin:0; }
+  .line-lala span { display:block; margin-top:4px; line-height:1.6; }
+  .line-guide { max-width:960px; }
+  .line-guide h2, .line-help h2 { max-width:26em; line-height:1.35; }
+  .line-guide-lead { margin:12px 0 24px; line-height:1.8; }
+  .line-guide ol { padding:0; margin:0; list-style:none; display:grid; gap:12px; }
+  .line-guide li { display:grid; grid-template-columns:clamp(36px,7vw,65px) minmax(0,1fr); align-items:start; gap:clamp(10px,2vw,24px); padding:clamp(14px,2.8vw,24px); border:1px solid #c6d9c9; border-radius:14px; background:#fff; }
+  .line-step-no { display:grid; place-items:center; border-radius:10px; min-height:42px; background:#e3f5e7; color:#23563c; font-size:1.06rem; font-weight:800; }
+  .line-guide li h3 { margin:2px 0 6px; line-height:1.5; }
+  .line-guide li p, .line-example p { margin:0; line-height:1.8; }
+  .line-example { margin-top:18px; padding:clamp(16px,3vw,24px); border-left:3px solid #247248; background:#edf7ed; border-radius:0 12px 12px 0; }
+  .line-example strong, .line-example small { display:block; }
+  .line-example strong { margin-bottom:5px; }
+  .line-example small { margin-top:9px; }
+  .line-help { background:#e8f6e9; margin-bottom:32px; }
+  .line-help-inner p:not(.kicker) { margin:0 0 8px; line-height:1.8; }
+  .line-cta { display:inline-flex; min-height:44px; align-items:center; gap:8px; color:#193e2e; font-weight:750; text-decoration:underline; text-underline-offset:.2em; }
+  .line-cta span { flex-shrink:0; }
+  @media (max-width:720px) {
+    .line-hero-inner, .line-help-inner { grid-template-columns:minmax(0,1fr); }
+  }
+</style>

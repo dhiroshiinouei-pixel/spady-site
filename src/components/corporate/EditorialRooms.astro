@@ -1,0 +1,73 @@
+---
+import { editorialRooms } from '../../data/editorial-rooms';
+import type { EditorialRoomId } from '../../data/editorial-rooms';
+
+interface Props { current?: EditorialRoomId }
+const { current } = Astro.props;
+const others = editorialRooms.filter(room => room.id !== current);
+---
+{current ? (
+  <nav class="room-switch wrap" aria-label="ほかの読みもの部屋">
+    <a class="room-back" href="/#rooms">読みもの一覧</a>
+    {others.map(room => <a href={room.href}>Spadyの{room.label} <span aria-hidden="true">↗</span></a>)}
+  </nav>
+) : (
+  <section class="journal-doors ed-wrap" id="rooms" aria-labelledby="journal-doors-title">
+    <p class="ed-kicker"><span></span>SPADY JOURNAL</p>
+    <div class="journal-head">
+      <h2 id="journal-doors-title">Spadyの読みもの</h2>
+      <p>お店や会社で試せるヒントを、3つの部屋に。</p>
+    </div>
+    <ul class="journal-grid">
+      {editorialRooms.map((room, index) => (
+        <li>
+          <a class="journal-door" href={room.href} style={`--room-color:${room.color}`}>
+            <span class="journal-door-no" aria-hidden="true">0{index + 1} / ROOM</span>
+            <span class="journal-door-art" aria-hidden="true">
+              {room.image ? <img src={room.image} width="80" height="80" alt="" loading="lazy" decoding="async" /> :
+                <svg width="50" height="50" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="11" y="10" width="42" height="44" rx="7" />
+                  <circle cx="25" cy="28" r="5" /><path d="M17 43c1-6 5-8 8-8s7 2 8 8m4-16h9m-9 8h9m-9 8h9" />
+                </svg>}
+            </span>
+            <div class="journal-door-copy"><p>{room.tag}</p><h3>{room.label}</h3><span>{room.summary}</span></div>
+            <span class="journal-go" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+<style>
+  .journal-doors { padding-block:clamp(42px,7vw,90px); color:#291d27; }
+  .journal-head { display:flex; align-items:baseline; flex-wrap:wrap; gap:10px 24px; margin:8px 0 24px; }
+  .journal-head h2 { font-size:clamp(1.7rem,4.6vw,3.2rem); margin:0; line-height:1.2; letter-spacing:-.035em; }
+  .journal-head p { margin:0; line-height:1.65; }
+  .journal-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); list-style:none; padding:0; margin:0; gap:16px; }
+  .journal-grid li { min-width:0; }
+  .journal-door { display:grid; position:relative; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto 1fr; gap:12px; align-items:start; min-height:100%; padding:clamp(15px,2.2vw,26px); border:1.5px solid #34222d; border-radius:20px; background:var(--room-color); box-shadow:0 4px 0 #34222d; color:#291d27; text-decoration:none; }
+  .journal-door-no { align-self:center; color:#493d46; font-size:.72rem; font-weight:800; letter-spacing:.12em; }
+  .journal-door-art { width:clamp(48px,5.8vw,80px); height:clamp(48px,5.8vw,80px); display:grid; place-items:center; border-radius:50%; background:#fff9; }
+  .journal-door-art :is(img,svg) { width:100%; height:100%; max-width:100%; object-fit:contain; }
+  .journal-door-art svg { padding:12%; }
+  .journal-door-copy { min-width:0; }
+  .journal-door-copy p { margin:0 0 2px; font-size:.77rem; color:#493d46; font-weight:750; line-height:1.5; overflow-wrap:anywhere; }
+  .journal-door h3 { font-size:clamp(1.4rem,2.7vw,2.15rem); line-height:1.2; margin:0 0 8px; letter-spacing:-.04em; }
+  .journal-door-copy span { display:block; font-size:.94rem; line-height:1.6; overflow-wrap:anywhere; }
+  .journal-go { display:grid; place-items:center; width:36px; height:36px; border-radius:50%; border:1px solid #34222d; background:#fff8; font-weight:800; font-size:1.05rem; justify-self:end; align-self:end; }
+  .journal-door:hover h3, .journal-door:focus-visible h3 { text-decoration:underline; text-underline-offset:.16em; }
+  .journal-door:focus-visible, .room-switch a:focus-visible { outline:3px solid #39209a; outline-offset:4px; }
+  .room-switch { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding-block:0 clamp(36px,5vw,68px); }
+  .room-switch a { display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:8px 14px; border:1px solid #cabfc8; border-radius:99px; color:#2c212b; background:#fff; font-weight:700; text-decoration:none; }
+  .room-switch a:hover { text-decoration:underline; text-underline-offset:.16em; }
+  .room-switch .room-back { background:#f3edf8; }
+  @media (max-width:680px) {
+    .journal-grid { grid-template-columns:minmax(0,1fr); gap:12px; }
+    .journal-door { grid-template-columns:64px minmax(0,1fr) auto; grid-template-rows:auto 1fr; column-gap:12px; row-gap:3px; }
+    .journal-door-no { grid-column:2; grid-row:1; }
+    .journal-door-art { grid-column:1; grid-row:1/3; width:58px; height:58px; align-self:center; }
+    .journal-door-copy { grid-column:2; grid-row:2; }
+    .journal-go { grid-column:3; grid-row:1/3; align-self:center; width:28px; height:28px; }
+    .journal-door-copy span { font-size:.9rem; }
+  }
+</style>

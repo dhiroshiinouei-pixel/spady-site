@@ -12,13 +12,13 @@ import { locales, absolute, pathFor } from '../i18n';
 import type { Page } from '../i18n';
 interface Props {title?:string;description?:string;page?:string;noindex?:boolean; editorialHome?:boolean; review?:boolean; hideMotionControl?:boolean; serviceName?:string; article?:{author:string;headline?:string;datePublished?:string};socialImage?:{path:string;alt:string;width:number;height:number;mime:string}}
 const {title='Spady｜店舗の集客と運営を支えるSaaS・デジタルサービス',description='店舗や小規模事業者の集客と運営を、もっとシンプルに。Spadyはマーケティング支援の経験を土台に、店舗向けSaaSを企画・開発する個人事業です。広告・LINE・Web制作の支援は全国オンライン対応。',page='',noindex=false,editorialHome=false,review=false,hideMotionControl=false,serviceName,article,socialImage}=Astro.props;
-const atelierEdition=page==='' || /^(services|about|projects|news|ai|ai-guides|support|recruitment)\//.test(page) || page==='contact/';
+const atelierEdition=page==='' || /^(services|about|projects|news|ai|ai-guides|support|recruitment|line)\//.test(page) || page==='contact/';
 const showRoomDotto = page === 'ai/' || page === 'ai-guides/first-workflow/' || /^ai\/[^/]+\/$/.test(page);
 const canonical=absolute('/'+page);
 const translated=['','contact/','privacy/','contact/thanks/'].includes(page);
 const ogImage=absolute(socialImage?.path||'/home/spady-social.png');
 const ogAlt=socialImage?.alt||'Spady — お店の集客と運営を、もっとシンプルに。';
-const nav=[['サービス','/services/'],['Spadyについて','/about/'],['実績・プロジェクト','/projects/']];
+const nav=[['サービス','/services/'],['Spadyについて','/about/'],['実績・プロジェクト','/projects/'], ...(editorialHome ? [['読みもの','/#rooms']] : [])];
 const schema={'@context':'https://schema.org','@graph':[
  {'@type':'Organization','@id':'https://spady.net/#organization',name:'Spady',url:'https://spady.net/',logo:'https://spady.net/logo.png',description:'井上博史が運営する個人事業。店舗向けSaaSの企画・開発、デジタルマーケティング支援、Web制作。',founder:{'@type':'Person',name:'井上 博史'},email:'info@spady.net',sameAs:['https://www.threads.com/@hiroshiinoue.spady']},
  {'@type':'WebSite','@id':'https://spady.net/#website',url:'https://spady.net/',name:'Spady',publisher:{'@id':'https://spady.net/#organization'},inLanguage:locales.map(l=>l.tag)},

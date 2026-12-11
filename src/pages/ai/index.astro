@@ -1,6 +1,7 @@
 ---
 import AtelierStage from '../../components/corporate/AtelierStage.astro';
 import CorporateLayout from '../../layouts/CorporateLayout.astro';
+import EditorialRooms from '../../components/corporate/EditorialRooms.astro';
 import { aiRoomArticles } from '../../data/ai-room';
 const [featured, ...extraFeatured] = aiRoomArticles.filter(article => article.featured);
 if (!featured || extraFeatured.length) throw new Error("Expected exactly one featured AI Room article");
@@ -55,6 +56,7 @@ const more = aiRoomArticles.filter(article => article.href !== featured.href);
         </div>
       </div>
     </section>
+    <div class="room-more"><EditorialRooms current="ai" /></div>
   </main>
 </CorporateLayout>
 <style>
@@ -83,6 +85,7 @@ const more = aiRoomArticles.filter(article => article.href !== featured.href);
   .room-card { grid-template-rows:auto 1fr; }
   .room-card h3 { font-size:clamp(1.2rem,2.25vw,1.55rem); }
   .room-services { background:var(--soft-green); }
+  .room-more { padding-top:32px; }
   @media(max-width:760px) {
     .room-feature,.room-grid { grid-template-columns:minmax(0,1fr); }
     .room-feature img,.room-card img { height:auto; }
