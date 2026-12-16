@@ -32,4 +32,13 @@ export const recruitmentArticles = [
     date: "2026-12-12",
     dateLabel: "2026年12月12日",
   },
+  {
+  "title": "求人に応募が来ない原因は？広告や採用サイトを増やす前の3段階チェック",
+  "seoTitle": "求人に応募が来ない原因は？広告や採用サイトを増やす前の3段階チェック",
+  "description": "求人に応募が来ないときは、見られていないのか、読まれても応募されないのか、送信でつまずくのかを切り分けましょう。中小企業が求人1本から試せる手順を解説します。",
+  "href": "/recruitment/no-job-applications-diagnosis/",
+  "category": "採用サイト・求人票",
+  "date": "2026-12-16",
+  "dateLabel": "2026年12月16日"
+},
 ] as const;
