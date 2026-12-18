@@ -6,6 +6,15 @@ export const recruitmentRoom = {
 
 export const recruitmentArticles = [
   {
+    "title": "採用サイトの「職場見学」はどう案内する？ 応募前の不安を減らす6項目",
+    "seoTitle": "採用サイトの職場見学はどう案内する？応募前に伝える6項目と文例",
+    "description": "応募前の職場見学を採用サイトで始める中小企業向けに、選考との違い、所要時間や持ち物の書き方、申込ボタンの分け方を案内文例付きで解説します。",
+    "href": "/recruitment/pre-application-workplace-tour/",
+    "category": "採用サイト・職場見学",
+    "date": "2026-12-18",
+    "dateLabel": "2026年12月18日"
+  },
+  {
     title: '採用Instagramで何を投稿する？求人票から作る5つの投稿ネタ',
     seoTitle: '採用Instagramの投稿ネタ5選｜求人票1枚から作る方法',
     description: '採用Instagramで何を投稿するか迷う中小企業向けに、仕事内容・未経験者の初日・職場見学など、求人票から作る5つの投稿ネタを紹介。直接募集に必要な6項目も解説します。',
