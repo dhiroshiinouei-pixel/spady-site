@@ -62,3 +62,14 @@
 .play-home .ed-work-section .ed-text-link{color:#fff5dd}
 .play-home .crew-stage-foot [data-crew-cheer]{color:#291d27;background:#f3ec84;border-color:#291d27}
 .play-home .crew-stage-foot [data-crew-cheer]:hover{color:#291d27;background:#f8b9db}
+
+/* Preserve the square source photo and leave breathing room around the profile. */
+.play-home .ed-profile{padding:clamp(20px,4.5vw,60px)}
+.play-home .ed-portrait{justify-self:center;width:min(100%,300px);background:#fff7ef}
+/* Use the intact circular original; hide its dark corner pixels without zooming. */
+.play-home .ed-portrait img{width:min(calc(100% - 32px),220px);margin:16px auto 0;aspect-ratio:auto;object-fit:contain;object-position:center;clip-path:circle(49% at 50% 50%)}
+.play-home .ed-portrait div{text-align:center}
+@media(max-width:700px){
+  .play-home .ed-profile{padding:clamp(16px,5vw,26px);grid-template-columns:minmax(0,1fr);gap:clamp(21px,5.5vw,32px)}
+  .play-home .ed-profile .ed-portrait{width:min(100%,250px)}
+}
