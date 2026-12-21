@@ -6,6 +6,15 @@ export const recruitmentRoom = {
 
 export const recruitmentArticles = [
   {
+    "title": "採用サイトの求人が募集終了。ページは消す？残す？",
+    "seoTitle": "採用サイトの求人が募集終了したら？ ページを消す・残す判断と手順",
+    "description": "求人を締め切った後、採用ページを削除するか、募集終了の告知を残すか。応募フォーム、Indeed・ハローワーク・SNS、Googleの求人情報まで、止め忘れを防ぐ手順を紹介。",
+    "href": "/recruitment/close-job-posting/",
+    "category": "採用サイト・求人票",
+    "date": "2026-12-21",
+    "dateLabel": "2026年12月21日"
+  },
+  {
     "title": "採用サイトの社員インタビュー、何を聞く？ 20分で仕事の実態が伝わる5つの質問",
     "seoTitle": "採用サイトの社員インタビュー｜20分で使える質問例と書き方",
     "description": "中小企業の採用担当者向けに、社員インタビューの質問5つと深掘り例を紹介。製造スタッフの架空例、本人確認、募集要項につなげる方法まで解説します。",

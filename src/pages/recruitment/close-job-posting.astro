@@ -1,0 +1,47 @@
+---
+import CorporateLayout from '../../layouts/CorporateLayout.astro';
+import Icon from '../../components/recruitment/RecruitVisualIcon.astro';
+import { recruitmentArticles, recruitmentRoom } from '../../data/recruitment-room';
+const item = recruitmentArticles.find(article => article.href === '/recruitment/close-job-posting/')!;
+---
+<CorporateLayout page={item.href.slice(1)} title={item.seoTitle + '｜Spady'} description={item.description} article={{ author: 'Spady', headline: item.title, datePublished: item.date }}>
+<main id="main">
+<header class="page-hero"><div class="wrap">
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span aria-hidden="true">/</span><a href={recruitmentRoom.href}>{recruitmentRoom.label}</a><span aria-hidden="true">/</span><span aria-current="page">求人の募集終了</span></nav>
+<p class="kicker">{item.category}</p><h1>{item.title}</h1>
+<p class="fine-print close-byline">文：<a href="/about/">Spady</a> ／ <time datetime={item.date}>{item.dateLabel}</time></p>
+</div></header>
+<article class="wrap section close-guide"><div class="prose">
+<p>求人の受付を締め切ったら、まず<strong>「まだ応募できる」と見える状態を止めます。</strong> 再募集時期が決まっていない職種の募集要項は、公開を終了するのが基本です。ただし、過去のSNS投稿や案内メールから今も人が来るなら、同じURLに「募集終了のお知らせ」を残す方法もあります。社員インタビューや仕事内容の紹介まで消す必要はありません。</p>
+<p>たとえば金曜に採用が決まっても、以前の投稿を保存した人は日曜に求人ページを開きます。ページの一覧から非表示にしただけでは、保存したリンクやフォームから応募できることがあります。止めるのは、<strong>求人の受付と、そこへつながる入口</strong>です。</p>
+<figure class="close-flow"><figcaption>募集を終えるときの3ステップ</figcaption><ol><li><Icon name="sheet"/><strong>受付を閉じる</strong><span>専用フォーム・共用フォームを確認</span></li><li><Icon name="open-role"/><strong>掲載と広告を更新</strong><span>自社・求人媒体・Googleを確認</span></li><li><Icon name="check"/><strong>古いリンクを確認</strong><span>スマホで求職者と同じ入口から見る</span></li></ol></figure>
+<nav class="close-nav" aria-label="この記事の目次"><a href="#page">ページの扱い</a><a href="#channels">外部掲載の停止</a><a href="#verify">最終確認</a></nav>
+<section id="page"><h2>1. 募集要項と、これからも使う職種紹介を分ける</h2>
+<ul><li><strong>募集要項を取り下げる：</strong> 掲載していた条件が今後使えない、古い求人へ案内する理由がない場合。募集中の一覧から外し、求人ページを公開終了にします。社内で再利用する原稿は別に保存します。</li>
+<li><strong>同じURLに終了のお知らせを残す：</strong> すでに配ったチラシのQRコードや、保存されたSNS投稿から人が来る場合。ページ上部で「どの職種の、いつの募集が終わったか」を伝え、古い条件や応募ボタンは取り除きます。リンクを置くなら、応募できる現在の募集一覧へ。</li>
+<li><strong>職種紹介は残す：</strong> 仕事の流れ、社員の声、職場の写真など、募集期間に関係なく役立つ内容は別ページで生かせます。「この仕事について」と「現在募集中」を分けて、読み手が今の受付状況を判断できるようにします。</li></ul>
+<p>厚生労働省のQ&amp;Aは、募集を終えたときには、募集する側が情報提供を速やかに終了することや、求人媒体にも終了を反映するよう依頼することを対応例に挙げています。終了告知を残す場合も、古い求人を募集中のように見せないことが前提です。<a href="&lt;https://jsite.mhlw.go.jp/hokkaido-roudoukyoku/content/contents/002359095.pdf?utm_source=chatgpt.com#page=11&gt;">厚生労働省「令和4年 改正職業安定法Q&amp;A」問2-7</a></p>
+<p class="close-example"><strong>ページに置く文例（架空）：</strong>「製造スタッフの今回の募集は、12月18日で応募受付を終了しました。受付期間中にご応募いただいた方へのご連絡は、引き続き採用担当から行います。」連絡の一文は、実際の選考状況に合うときだけ使ってください。</p>
+</section>
+<section id="channels"><h2>2. 自社サイトだけで終わらせない</h2>
+<ol><li><strong>受付を止める。</strong> 専用フォームは直接URLからも送れないようにします。他の職種と共用なら、その職種だけ選べなくし、古いURLから開いた場合も受付対象に入らないことを確認します。すでに受け付けた方の選考とは別です。</li>
+<li><strong>外部の掲載と配信を止める。</strong> Instagramのプロフィール・固定投稿・配信中の広告、採用LINEのメニューなど、いま使っている入口を確認します。残す投稿は、変更できる箇所に受付終了を追記。Indeedへの直接投稿はステータスを「募集終了」にし、採用サイトや採用管理システムから連携している場合は先に連携元で終了処理します。ハローワークは一時的な「紹介保留」と、終了時の「取り消し」を区別します。<a href="&lt;https://jp.indeed.com/help/employers/articles/203134694?co=JP&amp;amp;hl=ja&amp;amp;utm_source=chatgpt.com&gt;">Indeed公式</a>・<a href="&lt;https://www.hellowork.mhlw.go.jp/enterprise/entry_job_offer.html?utm_source=chatgpt.com&gt;">ハローワーク公式</a></li>
+<li><strong>Googleに送る求人情報も止める。</strong> 求人をGoogleに伝える仕組み「JobPosting」を使っているなら、終了告知だけにしたページからはその設定を外します。求人URL自体を削除する場合は、Googleが案内する404または410を返すか制作担当に確認。Googleは期限切れ日の設定も案内していますが、それは応募フォームを閉じる操作ではありません。検索結果の反映は別に確認します。<a href="&lt;https://developers.google.com/search/docs/appearance/structured-data/job-posting?hl=ja&amp;amp;utm_source=chatgpt.com&gt;">Google検索セントラル公式</a></li></ol>
+</section>
+<section id="verify"><h2>3. 「止めた日」と「反映を見た日」を分けて記録する</h2>
+<p class="close-example"><strong>1職種の記録欄：</strong> 職種・勤務地＿＿／受付終了日時＿＿／フォーム確認＿＿／外部の掲載先・広告＿＿／停止操作日時＿＿／求職者側での確認日時＿＿／担当＿＿。</p>
+<p>管理画面で終了にしただけで完了にせず、スマホで古いリンクを1本開き、終了が伝わるか、誤って応募に進めないかを確認します。他職種の応募フォームまで止めていないかも見ておきます。再募集するときは、古い求人をそのまま戻さず、<a href="/recruitment/job-posting-salary-checklist/">求人票と採用サイトの給与表記</a>も含めて、今の条件にそろえてから受付を開きます。</p></section>
+<p><a class="text-link" href={recruitmentRoom.href}>{recruitmentRoom.label}に戻る</a></p>
+</div></article>
+</main>
+</CorporateLayout>
+<style>
+.close-byline,.close-byline a{color:#f6e1eb}.close-byline a{text-underline-offset:.16em}
+.close-guide{max-width:860px;overflow-wrap:anywhere}.close-guide section{scroll-margin-top:110px;margin-top:2.4rem}.close-guide h2{font-size:clamp(1.32rem,2.8vw,1.87rem);line-height:1.5}
+.close-flow,.close-example{margin:1.45rem 0;padding:clamp(.85rem,3vw,1.45rem);border:1px solid #e7c8be;border-radius:16px;background:#fcf2eb;color:#512621}
+.close-flow figcaption{font-size:1.13rem;font-weight:800}.close-flow ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;list-style:none;padding:0;margin:.75rem 0 0}
+.close-flow li{display:grid;align-content:start;gap:.3rem;margin:0;padding:.65rem;border:1px solid #ecd0c4;border-radius:10px;background:#fffaf6;line-height:1.4}.close-flow li span{font-size:.86rem}
+.close-flow :global(svg){color:#842c26;width:23px;height:23px}.close-nav{display:flex;flex-wrap:wrap;gap:.45rem}
+.close-nav a{padding:.45rem .65rem;border:1px solid #ecd6cc;border-radius:9px;background:#fff9f4;color:#782d28;font-weight:700}
+@media(max-width:540px){.close-flow ol{grid-template-columns:1fr}}
+</style>
