@@ -6,6 +6,15 @@ export const recruitmentRoom = {
 
 export const recruitmentArticles = [
   {
+    "title": "「未経験歓迎」の求人票はどう書く？ 製造業の書き換え例と確認項目",
+    "seoTitle": "未経験歓迎の求人票の書き方｜製造業の例文と4つの確認項目",
+    "description": "「未経験歓迎」を入社後のイメージが湧く求人に。製造業の書き換え例、最初の3行に入れる情報、現場への4つの質問を紹介します。",
+    "href": "/recruitment/entry-level-job-posting-example/",
+    "category": "採用サイト・求人票",
+    "date": "2026-12-22",
+    "dateLabel": "2026年12月22日"
+  },
+  {
     "title": "採用サイトの求人が募集終了。ページは消す？残す？",
     "seoTitle": "採用サイトの求人が募集終了したら？ ページを消す・残す判断と手順",
     "description": "求人を締め切った後、採用ページを削除するか、募集終了の告知を残すか。応募フォーム、Indeed・ハローワーク・SNS、Googleの求人情報まで、止め忘れを防ぐ手順を紹介。",

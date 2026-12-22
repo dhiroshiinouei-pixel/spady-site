@@ -1,0 +1,76 @@
+---
+import CorporateLayout from '../../layouts/CorporateLayout.astro';
+import Icon from '../../components/recruitment/RecruitVisualIcon.astro';
+import { recruitmentArticles, recruitmentRoom } from '../../data/recruitment-room';
+const item = recruitmentArticles.find(article => article.href === '/recruitment/entry-level-job-posting-example/')!;
+---
+<CorporateLayout page={item.href.slice(1)} title={item.seoTitle + '｜Spady'} description={item.description} article={{ author: 'Spady', headline: item.title, datePublished: item.date }}>
+<main id="main">
+<header class="page-hero"><div class="wrap">
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span aria-hidden="true">/</span><a href={recruitmentRoom.href}>{recruitmentRoom.label}</a><span aria-hidden="true">/</span><span aria-current="page">未経験歓迎の求人票</span></nav>
+<p class="kicker">{item.category}</p><h1>{item.title}</h1>
+<p class="fine-print close-byline">文：<a href="/about/">Spady</a> ／ <time datetime={item.date}>{item.dateLabel}</time></p>
+</div></header>
+<article class="wrap section close-guide"><div class="prose">
+<p>製造業の求人票に「未経験歓迎」と書くなら、<strong>最初に任せる作業、誰が教えるか、一人で任せる条件</strong>まで伝えましょう。「経験がなくても応募できる」と「入社してから仕事を覚えられる」は、求職者にとって別の話です。新しい研修を作る必要はありません。まず、現場で実際にどう教えているかを確認します。</p>
+<figure class="close-flow"><figcaption>求人票に書く、入社後の3つのこと</figcaption><ol><li><Icon name="open-role"/><strong>最初の作業</strong><span>何を任せるか</span></li><li><Icon name="sheet"/><strong>教える人</strong><span>誰に質問できるか</span></li><li><Icon name="check"/><strong>独り立ちの条件</strong><span>何ができれば一人で進めるか</span></li></ol></figure>
+<h2>「仕事内容」の最初の3行に、仕事と最初の作業を書く</h2>
+<p><a href="https://jsite.mhlw.go.jp/yamagata-hellowork/jigyounushi/kyuujinnmousikominogoannnai.html">ハローワーク山形の求人申込み案内</a>によると、同サービスの求人一覧では、仕事内容欄の最初の3行までが表示されます。空行も数えるため、先頭を会社紹介や空行で使わず、何をつくり、どの工程を担当し、どこから覚えるかを置きます。3行は入力欄での目安で、スマホ画面でも同じ改行になるとは限りません。</p>
+<p><strong>書き換え前（架空の金属部品工場）</strong><br>
+「工場内作業全般。未経験歓迎。先輩が丁寧に指導します。」</p>
+<p><strong>書き換え後（同じ架空の工場）</strong><br>
+「金属部品を出荷する前に、品番・個数・傷を確認する検品の仕事です。<br>
+最初は日勤の班で、先輩と一緒に品番の照合と数量の確認から始めます。<br>
+傷の判断に迷ったときは、自己判断で出荷せず、班長に確認します。」</p>
+<p>後者なら、機械を操作する仕事なのか、検品をする仕事なのかを応募前に区別できます。力仕事、立ち作業、交替勤務など、仕事選びに影響する条件があるなら、実態を求人票の該当欄にも書きます。たとえば重い箱を扱うなら、重量だけでなく頻度や台車を使えるかまで確認すると、働く場面が伝わります。</p>
+<h2>現場の先輩と、最近入った社員に同じことを聞く</h2>
+<p>採用担当だけで文案を整えると、「教えるつもり」と「実際に教わったこと」が混ざります。直近に未経験で入った人がいれば、指導した先輩と本人に、次の4問を別々に聞いてみてください。</p>
+<div class="entry-table"><table aria-label="現場への確認4項目">
+<thead>
+<tr>
+<th>聞くこと</th>
+<th>原稿に入れる事実</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初日に、見学だけだった作業と実際にやった作業は？</td>
+<td>最初に任せる範囲</td>
+</tr>
+<tr>
+<td>指導役が休みの日、誰に聞けた？</td>
+<td>研修担当と、担当不在時の相談先</td>
+</tr>
+<tr>
+<td>何ができたら一人で進めてよいと言われた？</td>
+<td>独り立ちの目安</td>
+</tr>
+<tr>
+<td>入社前の想像と違ったことは？</td>
+<td>音、温度、立ち作業、勤務時間など見落としやすい条件</td>
+</tr>
+</tbody>
+</table></div>
+<p>たとえば期間に個人差があるなら、「1週間で独り立ち」と約束するより、「品番・数量・外観を手順書に沿って確認できたら、先輩の確認を経て担当する」と書くほうが実態を伝えられます。見学だけの工程を「初日から担当」、担当が日替わりなのに「専任の先輩が付きます」とは書きません。</p>
+<p>職場の話をもう少し詳しく聞くなら、<a href="/recruitment/employee-interview-questions/">採用サイトの社員インタビューで使える質問例</a>も参考になります。</p>
+<h2>求人票と採用サイトで、説明の深さを分ける</h2>
+<p>石狩市の<a href="https://tripath-recruit.com/recruit/013600002182-u13.html">トリパスの採用ページ</a>では、加工オペレーターの仕事に加え、研修期間の目安や先輩のメンターが付くことを案内しています。銭函の<a href="https://www.godokasei.co.jp/recruit">合同化成の採用ページ</a>では、原料の計量から包装・検品までの工程と、作業がマニュアル化されていることが読めます。どちらも公開ページ上の案内で、採用効果を示すものではありません。自社に当てはめるなら、他社の研修期間をまねるより、<strong>作業の順番・教える人・教え方のうち、事実で示せる部分</strong>を一つ足すのが先です。</p>
+<p>求人票には「何の仕事か、どこから始めるか」を短く。採用サイトがあるなら、作業の写真や先輩の説明で補います。たとえば検品の写真には「先輩が最終確認する箇所」を添えると、手元の写真だけより役割が伝わります。実際に教える手順が決まっていない場合、写真やコピーを増やす前に、最初に任せる作業と確認役を現場で決めます。</p>
+<h2>最後に「応募時の条件」と「入社後に身につけること」を分ける</h2>
+<p>「業界経験は不要」でも、「応募時に普通免許が必要」なら、二つは別の条件として明記します。資格取得支援を書くときは、対象の資格と何を会社が負担するかを確認します。未経験者と経験者で賃金の下限が異なる場合、<a href="https://www.hellowork.mhlw.go.jp/enterprise/important_notice.html">ハローワークの求人申込み時の留意事項</a>では、低い方を下限にし、経験・資格別の金額を所定欄に記すよう案内しています。試用期間中に条件が変わるなら、その内容も明記します。</p>
+<p>まずは募集中の<strong>1職種だけ</strong>を選び、現場の回答をもとに冒頭3行を書き換え、スマホで見直してください。「何をするか」「最初は誰と、何から始めるか」が、工場を知らない人にも伝われば、最初の修正は完了です。</p>
+<p><a class="text-link" href={recruitmentRoom.href}>{recruitmentRoom.label}に戻る</a></p>
+</div></article>
+</main>
+</CorporateLayout>
+<style>
+.close-byline,.close-byline a{color:#f6e1eb}.close-byline a{text-underline-offset:.16em}
+.close-guide{max-width:860px;overflow-wrap:anywhere}.close-guide section{scroll-margin-top:110px;margin-top:2.4rem}.close-guide h2{font-size:clamp(1.32rem,2.8vw,1.87rem);line-height:1.5}
+.close-flow,.close-example{margin:1.45rem 0;padding:clamp(.85rem,3vw,1.45rem);border:1px solid #e7c8be;border-radius:16px;background:#fcf2eb;color:#512621}
+.close-flow figcaption{font-size:1.13rem;font-weight:800}.close-flow ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;list-style:none;padding:0;margin:.75rem 0 0}
+.close-flow li{display:grid;align-content:start;gap:.3rem;margin:0;padding:.65rem;border:1px solid #ecd0c4;border-radius:10px;background:#fffaf6;line-height:1.4}.close-flow li span{font-size:.86rem}
+.close-flow :global(svg){color:#842c26;width:23px;height:23px}.close-nav{display:flex;flex-wrap:wrap;gap:.45rem}
+.close-nav a{padding:.45rem .65rem;border:1px solid #ecd6cc;border-radius:9px;background:#fff9f4;color:#782d28;font-weight:700}
+@media(max-width:540px){.close-flow ol{grid-template-columns:1fr}}
+.close-guide h2{margin-top:2.1rem}.entry-table{overflow-wrap:anywhere;margin:1rem 0}.entry-table table{border-collapse:collapse;width:100%;font-size:clamp(.88rem,2vw,1rem)}.entry-table :is(th,td){padding:.6rem;vertical-align:top;text-align:left;border:1px solid #ecd0c4;line-height:1.55}.entry-table th{background:#fcf2eb;color:#512621}
+</style>
