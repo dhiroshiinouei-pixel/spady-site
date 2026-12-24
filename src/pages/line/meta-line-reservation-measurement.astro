@@ -3,7 +3,7 @@ import CorporateLayout from '../../layouts/CorporateLayout.astro';
 import Icon from '../../components/corporate/Icon.astro';
 
 const headline = 'エルメでMeta広告からLINE予約まで計測できる？ 導入前に確認したい3つの条件';
-const description = 'エルメの広告API連携で、Meta広告からLINEの予約確定を測る条件を解説。fbclid、7日間、連絡先の条件と、予約台帳・送信ログ・Metaの数字が合わないときの確認順を図解します。';
+const description = 'エルメの広告API連携で、Meta広告からLINEの予約確定を測る条件を解説。fbclid・fbc、7日間の計測条件と、予約台帳・送信ログ・Metaの数字が合わないときの確認順を図解します。';
 const manual = 'https://lme.jp/manual/ad_api_integration/';
 const parts = [
   ['routes','予約が確定する場所'],
@@ -19,7 +19,7 @@ const flow = [
   ['map','Metaに送信','広告への計上は別に確認'],
 ];
 const checks = [
-  ['予約はあるのに送信ログに出ない','エルメで「確定」の記録を開き、コース別のアクション、有効・無効の設定、広告クリック情報、日付、送信できる連絡先の条件を見ます。'],
+  ['予約はあるのに送信ログに出ない','エルメで「確定」の記録を開き、コース別のアクション、有効・無効の設定、広告クリック情報、日付、fbcの取得状況を見ます。'],
   ['ログはあるのにMetaで受信を確認できない','ログのエラーと、選択した広告アカウント・データセット・イベントを確認。別店舗のデータセットを見ていないかも点検します。'],
   ['Metaで受信したのに広告の成果が少ない','イベントマネージャで受信しただけでは、当該広告の成果とは限りません。広告マネージャで期間・列・アトリビューション設定をそろえます。'],
   ['同じ予約が2件に見える','予約の1件を基準に、LP側のタグとエルメのアクションが同じ成果を送っていないか確認。フォーム受付と予約確定を同じイベント名にしないことも大切です。'],
@@ -32,15 +32,19 @@ const checks = [
         <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span aria-hidden="true">/</span><a href="/line/">LINE部屋</a><span aria-hidden="true">/</span><span aria-current="page">Meta広告とLINE予約の計測</span></nav>
         <p class="kicker">LINE部屋 ／ エルメ・広告計測</p>
         <h1>{headline}</h1>
-        <p class="line-byline"><a href="/about/">Spady</a> ／ <time datetime="2026-12-11">2026年12月11日</time> 公式仕様を確認</p>
+        <p class="line-byline"><a href="/about/">Spady</a> ／ <time datetime="2026-12-11">2026年12月11日</time> 公開 ／ <time datetime="2026-12-24">2026年12月24日</time> 更新</p>
       </div>
     </header>
     <article class="wrap section line-article">
+      <aside class="line-disclosure" aria-label="広告・紹介リンクについて">
+        <strong>広告・紹介リンクについて</strong>
+        <p>SpadyはL Message（エルメ）の認定代理店です。この記事の紹介リンクを経由して登録し、有料プランをご利用いただくと、Spadyに紹介報酬が入る場合があります。無料で足りる場合や、導入を見送る場合も含めてご案内します。</p>
+      </aside>
       <div class="line-lede">
         <img src="/home/crew-dots/lala.webp" width="76" height="76" alt="" decoding="async" />
         <p>「広告で友だちは増えた。でも、予約につながった広告が分からない」。ララと一緒に、まず<strong>予約台帳の1件が、どこまで届くか</strong>を追ってみましょう。</p>
       </div>
-      <p><strong>エルメの対象機能で確定した予約は、条件を満たせばMetaへ成果として送信できます。</strong> 有料プランの契約に加え、①予約確定を拾える仕組み、②広告のクリック情報、③期限内かつ送信可能な連絡先、の確認が必要です。送信と、広告マネージャでその広告の成果になることも別です。<a href={manual}>エルメ公式の広告API連携マニュアル</a></p>
+      <p><strong>エルメの対象機能で確定した予約は、条件を満たせばMetaへ成果として送信できます。</strong> 有料プランの契約に加え、①予約確定を取得できること、②広告のクリック識別情報（fbc）を引き継げること、③広告クリック日から7日間の対象期間内であることを確認します。送信と、広告マネージャでその広告の成果になることも別です。<a href={manual}>エルメ公式の広告API連携マニュアル</a></p>
       <figure class="line-flow" aria-labelledby="line-flow-title">
         <figcaption id="line-flow-title">図解：広告のクリックから、予約確定を送るまで</figcaption>
         <ol>{flow.map(([icon,label,detail],i)=><li><span class="flow-icon"><Icon name={icon} size={25}/></span><small>0{i+1}</small><strong>{label}</strong><span>{detail}</span></li>)}</ol>
@@ -61,12 +65,12 @@ const checks = [
       </section>
 
       <section id="conditions">
-        <h2>2. クリック情報を渡す。3. 7日間と連絡先を確認する</h2>
+        <h2>2. クリック情報を渡す。3. 7日間の対象期間を確認する</h2>
         <h3>広告から直接LINEへ行くか、LPを経由するか</h3>
         <p>Meta広告をクリックすると付く識別情報が <code>fbclid</code> です。広告から直接案内するなら、エルメの計測用リンクを使います。LPを経由して予約・フォームのリンクを開く場合は、LPからエルメの対象リンクへクリック情報を渡す設定が必要です。メインのボタンだけでなく、スマホの固定ボタンやページ下のボタンからも確認してください。</p>
         <p>既存のLP連携タグとQRコードアクションで友だち追加を測っている場合も、予約リンクを追加したら同じ扱いだと思わず確認します。UTMだけを付けても、エルメのMeta向け送信に必要なクリック情報の代わりにはなりません。通常の計測用友だち追加URLでエルメ側の入口を広告別に分けたい場合は、公式が案内する流入経路別のQRコードアクションも選択肢です。リンクによってはLINEの認証画面が出るので、数字と利用者の手間を両方見て選びます。</p>
         <h3>友だち全員に電話番号を聞く必要はある？</h3>
-        <p>エルメのMeta向け送信の対象期間は<strong>広告クリック日から7日間</strong>。公式マニュアルでは、メールアドレスと電話番号が両方とも未取得なら対象外で、LINE IDは送信しません。8日目以降の予約が店の台帳にあっても、この連携から送られない場合があります。</p>
+        <p>エルメのMeta向け送信の対象期間は<strong>広告クリック日から7日間</strong>。公式マニュアルでは、Metaへの送信にはfbclidをもとに生成されるfbcが必要です。メールアドレス・電話番号が未取得でも、fbcがあれば送信対象になります。反対に、連絡先があってもfbcがなければ対象外です。取得済みのメールアドレス・電話番号はハッシュ化してfbcと併せて送信されますが、LINE IDは送信されません。8日目以降の予約はエルメのこの連携の送信対象期間外です。</p>
         <aside class="line-note"><strong>測るためだけに、友だち追加直後に連絡先を求めない。</strong><p>予約に本来必要か、どこで何のために取得した情報かを先に確認します。予約用に取得しただけで、広告計測へ共有できるとは限りません。LINE側の契約・データポリシー、Meta側の条件、社内の取り扱いを確認し、判断できない情報は送信しない設計にします。<a href="https://terms.line.me/LINE_Developers_Agreement?lang=ja">LINE開発者契約</a></p></aside>
       </section>
 
@@ -100,23 +104,54 @@ const checks = [
         <h2>スタンダードは、計測後に変えたい判断があるときに</h2>
         <p>広告API連携はエルメの有料プラン限定で、スタンダードは月額<strong>10,780円（税込）</strong>。LINE公式アカウントの利用料や構築費は別です。広告をまだ配信していない、単発イベントで予約元を手作業で追える、予約まで1週間を超えることが多い。こうした状況なら、まず予約台帳の改善や、早期の申込受付を別指標にすることからでも始められます。<a href="https://lme.jp/media/about-lme/lmessage-line/">エルメ公式：料金比較</a></p>
         <p>継続して広告を出していて、友だち数ではなく確定予約を基準に広告を見直したいなら、まず1キャンペーン・1つの予約先で計測を試す価値があります。</p>
+        <div class="line-checkup">
+          <h3>エルメを導入する前のセルフチェック</h3>
+          <p>登録やお問い合わせは不要です。現在の運用に近い項目を確認してください。</p>
+          <dl class="line-grid">
+            <div><dt>すでにエルメを使っている</dt><dd>現在の設定を確認しましょう。この記事のために新規アカウントを作り直す必要はありません。</dd></div>
+            <div><dt>広告を配信していない、または予約元を台帳で十分追える</dt><dd>今回の広告計測を理由に有料化する必要はありません。</dd></div>
+            <div><dt>外部の予約サービスで予約が確定する</dt><dd>予約完了を取得できるか先に確認します。エルメを契約するだけで外部の予約まで測れるとは限りません。</dd></div>
+            <div><dt>広告管理画面や必要なLPの設定を自分たちで扱えない</dt><dd>担当者と設定範囲が決まるまで、有料契約を急がず準備を整えましょう。</dd></div>
+            <div><dt>エルメ未導入で、計測条件を満たし、自分たちで設定できる</dt><dd>無料プランで基本操作を確認し、広告計測が必要になったら有料プランを検討できます。</dd></div>
+          </dl>
+          <p><strong>無料で確認できるのは基本操作です。</strong> 広告API連携は有料プラン限定のため、無料のまま広告連携の動作まで試せるわけではありません。スタンダードの毎月払いは月額10,780円（税込）。LINE公式アカウントの料金は別です。有料プランは自動更新され、ダウングレードや日割り返金に制限があります。契約前に<a href="https://lme.jp/">公式料金</a>と<a href="https://lme.jp/manual/payment/">支払い・解約条件</a>をご確認ください。</p>
+          <div class="line-referral">
+            <h3>初めてエルメを使う方へ</h3>
+            <p>無料アカウントを作成し、自分のお店や会社に合うか確かめてみましょう。有料プランに移行する必要があるかは、機能を確認したうえで判断できます。</p>
+            <a class="line-referral-button" id="lme-referral-cta" href="https://step.lme.jp/register_user/YJlq1DkYrR6B" rel="sponsored noopener" target="_blank">エルメ公式で無料アカウントを作る ↗</a>
+            <p class="line-referral-small">広告・紹介リンク／有料プランをご利用いただくとSpadyに紹介報酬が入る場合があります。登録・契約・支払いはエルメ公式で行います。個別相談や設定代行は登録に含まれません。操作は<a href="https://lme.jp/manual/">エルメ公式マニュアル</a>をご覧ください。</p>
+          </div>
+        </div>
         <div class="line-consult">
           <h3>どこで予約が確定するか、一緒に整理する</h3>
           <p>「広告のリンク先」「予約を確定する画面」「広告で見たい成果」の3つから、標準機能で足りるか、エルメの構築や追加設定が必要かを確認します。</p>
           <a href="/services/line-official-account/">SpadyのLINE公式・エルメ構築支援を見る ↗</a>
         </div>
       </section>
-      <p class="line-source">2026年12月11日、エルメの公開マニュアルと料金案内を照合。SpadyはLINE公式アカウント・エルメの構築を支援する立場です。この記事では仕様と点検手順を解説しており、実機での広告計測は未検証です。</p>
+      <p class="line-source">2026年12月24日、エルメの公開マニュアル・料金案内・紹介制度を再照合。SpadyはLINE公式アカウント・エルメの構築を支援する認定代理店です。この記事では仕様と点検手順を解説しており、実機での広告計測は未検証です。</p>
       <a class="line-back" href="/line/">← LINE部屋の記事一覧に戻る</a>
     </article>
   </main>
+  <script is:inline>
+    (() => {
+      const link = document.getElementById('lme-referral-cta');
+      if (!link) return;
+      link.addEventListener('click', () => {
+        try {
+          if (localStorage.getItem('spady_cookie_consent') !== 'granted' || !window.__spadyGtmLoaded) return;
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({event:'lme_referral_click',article_path:'/line/meta-line-reservation-measurement/',placement:'self_check'});
+        } catch {}
+      });
+    })();
+  </script>
 </CorporateLayout>
 <style>
 .line-byline, .line-byline a { color:#fff5dd; }
 .line-byline a { text-decoration:underline; text-underline-offset:.17em; }
 .line-article { max-width:880px; color:#29212d; }
 .line-article p,.line-article dd { font-size:1rem; line-height:1.86; overflow-wrap:anywhere; }
-.line-article a:not(.line-consult a) { color:#145439; text-decoration:underline; text-underline-offset:.18em; }
+.line-article a:not(.line-consult a):not(.line-referral-button) { color:#145439; text-decoration:underline; text-underline-offset:.18em; }
 .line-article section { margin-top:clamp(36px,6vw,64px); }
 .line-article h2 { font-size:clamp(1.5rem,4.2vw,2.25rem); line-height:1.4; letter-spacing:-.018em; border-bottom:1px solid #a6c4ae; padding-bottom:10px; margin-bottom:16px; }
 .line-article h3 { font-size:clamp(1.12rem,2.6vw,1.36rem); line-height:1.5; margin:1.2em 0 .55em; }
@@ -147,6 +182,17 @@ const checks = [
 .line-bars div { display:grid; grid-template-columns:16px minmax(0,1fr) 30px; align-items:center; gap:6px; margin-top:10px; font-size:.85rem; }
 .line-bars span { height:13px; border-radius:8px; background:#e4f0e6; }
 .line-bars i { display:block; height:100%; border-radius:8px; background:#277454; }
+.line-disclosure { padding:14px 18px; margin:0 0 24px; border-left:3px solid #779382; background:#f1f5ee; border-radius:0 12px 12px 0; }
+.line-disclosure strong { font-size:.9rem; }
+.line-article .line-disclosure p { margin:3px 0 0; font-size:.88rem; line-height:1.65; }
+.line-checkup { margin:28px 0; padding:clamp(16px,3vw,24px); border:1px solid #afd0b9; border-radius:16px; background:#f5faf5; }
+.line-checkup>h3 { margin-top:0; }
+.line-referral { background:#e2f2e8; border-radius:12px; padding:clamp(14px,3vw,22px); margin-top:20px; }
+.line-referral h3 { margin-top:0; }
+.line-referral-button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:12px 18px; background:#17573f; color:#fff; border-radius:10px; margin:8px 0 10px; font-weight:800; text-decoration:none; max-width:100%; overflow-wrap:anywhere; }
+.line-referral-button:hover { background:#103f2e; }
+.line-referral-button:focus-visible { outline:3px solid #df9e36; outline-offset:3px; }
+.line-article .line-referral-small { font-size:.84rem; line-height:1.65; margin:0; }
 .line-consult { background:#173d2d; color:#fff; border-color:#173d2d; }
 .line-consult h3 { margin:0 0 8px; }
 .line-consult a { display:inline-flex; align-items:center; min-height:44px; color:#173d2d; background:#fff; border-radius:9px; padding:8px 12px; margin-top:12px; font-weight:800; text-decoration:underline; text-underline-offset:.18em; }

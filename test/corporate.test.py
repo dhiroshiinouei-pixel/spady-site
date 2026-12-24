@@ -396,6 +396,17 @@ class CorporateSiteTests(unittest.TestCase):
         self.assertIn("https://lme.jp/manual/ad_api_integration/", [a.get("href") for a in page.anchors])
         self.assertTrue(any('"@type":"Article"' in script["text"] for script in page.scripts))
 
+    def test_line_meta_reservation_affiliate_disclosure_and_current_conditions(self):
+        page = document("/line/meta-line-reservation-measurement/")
+        for phrase in ("紹介報酬", "fbcがあれば送信対象", "広告API連携は有料プラン限定", "ダウングレード"):
+            self.assertIn(phrase, page.text)
+        self.assertNotIn("両方とも未取得なら対象外", page.text)
+        links = [a for a in page.anchors if a.get("href") == "https://step.lme.jp/register_user/YJlq1DkYrR6B"]
+        self.assertEqual(len(links), 1)
+        self.assertIn("sponsored", links[0].get("rel", "").split())
+        self.assertIn("/services/line-official-account/", [a.get("href") for a in page.anchors])
+        self.assertTrue(any("lme_referral_click" in script["text"] for script in page.scripts))
+
     def test_line_editorial_hub_has_a_guide_and_existing_service_link(self):
         page = document("/line/")
         self.assertIn("ララ", page.text)
