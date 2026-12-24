@@ -3,7 +3,7 @@ import RecruitVisualIcon from '../../components/recruitment/RecruitVisualIcon.as
 import CorporateLayout from '../../layouts/CorporateLayout.astro';
 import { recruitmentRoom, recruitmentArticles } from '../../data/recruitment-room';
 
-const [item] = recruitmentArticles;
+const item = recruitmentArticles.find(article => article.href === '/recruitment/recruitment-instagram-post-ideas/')!;
 const steps = [
   { icon: 'sheet', title: '求人票を1枚選ぶ', caption: '応募前に知りたいことを一つ見つける。' },
   { icon: 'talk', title: '現場で一つ聞く', caption: '求人票を読んでも分からない点を確かめる。' },

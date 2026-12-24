@@ -1,0 +1,66 @@
+---
+import CorporateLayout from '../../layouts/CorporateLayout.astro';
+import Icon from '../../components/recruitment/RecruitVisualIcon.astro';
+import { recruitmentArticles, recruitmentRoom } from '../../data/recruitment-room';
+const item = recruitmentArticles.find(article => article.href === '/recruitment/holiday-application-response/')!;
+const steps = [
+ {icon:'open-role',label:'求人ページ',detail:'休業日と連絡再開日を表示'},
+ {icon:'sheet',label:'応募受付',detail:'有効な応募を記録・通知'},
+ {icon:'check',label:'自動返信',detail:'受付と次回連絡日を案内'},
+ {icon:'work',label:'休み明け',detail:'担当者が順次連絡'}
+] as const;
+---
+<CorporateLayout page={item.href.slice(1)} title={item.seoTitle + '｜Spady'} description={item.description} article={{ author: 'Spady', headline: item.title, datePublished: item.date }}>
+<main id="main">
+<header class="page-hero"><div class="wrap">
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span aria-hidden="true">/</span><a href={recruitmentRoom.href}>{recruitmentRoom.label}</a><span aria-hidden="true">/</span><span aria-current="page">年末年始の求人応募</span></nav>
+<p class="kicker">{item.category}</p><h1>{item.title}</h1>
+<p class="fine-print holiday-byline">文：<a href="/about/">Spady</a> ／ <time datetime={item.date}>{item.dateLabel}</time></p>
+</div></header>
+<article class="wrap section holiday-guide"><div class="prose">
+<p>年末年始も求人は掲載しておきたい。でも、採用担当者は休みに入る。そんなときに、応募者への連絡をどうすればよいのでしょうか。</p>
+<p>休業中の採用活動でまず整えたいのは、応募が届いたことと、いつ担当者から連絡が来るかを伝える仕組みです。24時間対応のために社員の休日を削る必要はありません。</p><figure class="holiday-flow"><figcaption>年末年始の応募受付の流れ</figcaption><ol>{steps.map(step => <li><Icon name={step.icon}/><strong>{step.label}</strong><span>{step.detail}</span></li>)}</ol></figure>
+<h2>連絡を待てる人は意外と多い</h2>
+<p>マイナビバイトが2023年11月17日に公表した440人への調査では、長期休暇中に応募先からの連絡が遅くなることを理解できる人が46％、事前に知らせてもらえれば理解できる人が43％でした。連絡予定の案内があれば、その予定に沿って待つと答えた人は約80％です。</p>
+<p>この調査はアルバイト採用に関するもので、すべての正社員求人にも同じ割合が当てはまるとは限りません。しかし、何も連絡がない状態と、連絡日が分かっている状態では、応募者の受け止め方が異なることを考える材料になります。</p>
+<p><a href="https://nalevi.mynavi.jp/seeker-trends/15114/">出典：マイナビバイト「長期休暇中の採用担当者の対応」</a></p>
+<h2>1. 休業中も受付を続けるか、先に決める</h2>
+<p>募集が継続しており、応募が確実に記録され、休み明けに対応できるなら、受付を続ける選択肢があります。</p>
+<p>逆に採用枠が埋まった場合や、受付を管理できない場合は、一時停止や募集終了に切り替えます。掲載されているだけで応募できない求人を残さないようにしましょう。</p>
+<p>2026年末のマイナビバイトの対象求人掲載延長企画でも、求人原稿と自動返信メールに年末年始の対応を明記することが条件になっています。自社サイトと求人媒体で案内をそろえることが大切です。</p>
+<p><a href="https://nalevi.mynavi.jp/news/info/26535/">出典：マイナビバイト 年末年始特別企画</a></p>
+<h2>2. 応募前と応募後、両方で連絡日を伝える</h2>
+<p>求人詳細ページの応募ボタン付近に、休業日と連絡再開日を記載します。応募後の自動返信メールにも同じ内容を入れましょう。</p>
+<p class="holiday-example"><strong>応募前の掲載文例（架空）</strong><br/>12月29日から1月3日までは採用窓口が休業いたします。期間中もWeb応募は受け付けております。1月4日以降、担当者から順次ご連絡いたします。</p>
+<p class="holiday-example"><strong>応募完了後の自動返信例（架空）</strong><br/>ご応募ありがとうございます。応募内容の受付が完了しました。<br/><br/>採用窓口は12月29日〜1月3日まで休業しております。担当者からのご連絡は1月4日以降となります。<br/><br/>このメールは受付をお知らせするものであり、選考結果ではありません。</p>
+<p>実際の休業期間と、担当者が対応できる日程に置き換えてください。メールの返信先が無効な場合は、有効な問い合わせ先も記載します。</p>
+<h2>3. 採用LINEを利用している会社は応答設定も確認する</h2>
+<p>LINE公式アカウントを応募前の質問窓口として使っている場合は、休業期間に合わせた自動返信も検討できます。</p>
+<p>LINE公式アカウントには、問い合わせに自動返信する「応答メッセージ」という標準機能があります。期間を指定して利用できるため、休暇が終わった後まで休業案内を続ける必要はありません。</p>
+<p>管理画面の応答設定で送信可能な状態にして、期間・利用状態・既存の応答との重複を確認します。エルメなど別のシステムを連携している場合は、そちらの自動返信も点検してください。</p>
+<p>LINEでの問い合わせ受付と、求人フォームの応募完了は別のものです。問い合わせただけで応募扱いにしないよう、メッセージを分けます。</p>
+<p><a href="https://www.lycbiz.com/jp/manual/OfficialAccountManager/Auto-response-messages/">出典：LINEヤフー公式 応答メッセージ</a></p>
+<h2>4. 広告予算は返信できる件数から逆算する</h2>
+<p>休業中に採用広告を必ず停止する必要はありません。一方、応募が増えても一週間以上対応できないのであれば、広告費を増やしても採用に結びつくとは限りません。</p>
+<p>例えば、休み明けに担当者が1日5人に連絡できる会社で、未対応者が20人いれば、最初の連絡だけでも4営業日かかります（架空の計算例）。</p>
+<p>休業前に目安となる対応可能件数を決め、それに合わせて広告の継続・縮小・停止を判断する方法があります。採用サイトは募集内容が有効な限り見られる状態にしておくと、比較検討中の求職者に会社の情報を届けられます。</p>
+<h2>休業前のチェックリスト</h2>
+<div class="holiday-table"><table aria-label="休業前のチェックリスト"><thead><tr><th scope="col">確認項目</th><th scope="col">チェックすること</th></tr></thead><tbody><tr><th scope="row">求人媒体・採用サイト</th><td>募集中か、連絡再開日の案内があるか</td></tr><tr><th scope="row">Web応募</th><td>受付完了の表示、記録、通知が正常か</td></tr><tr><th scope="row">自動返信</th><td>休業期間と次回連絡予定が一致しているか</td></tr><tr><th scope="row">採用LINE</th><td>期間・自動返信・既存設定の重複</td></tr><tr><th scope="row">社内対応</th><td>応募を確認する担当者と連絡再開日が明確か</td></tr><tr><th scope="row">広告</th><td>担当者が無理なく対応できる件数か</td></tr></tbody></table></div>
+<p>本番応募者の情報を使わず、テスト環境で受付と返信を点検しましょう。</p>
+<h2>休み明けは応募者の不安を解消するところから</h2>
+<p>応募台帳を基に未対応者を整理し、受付順や約束した連絡期限を見ながら返信していきます。選考が進んだら、応募件数に加えて初回連絡までの日数、面接予約、面接実施の件数も確認します。</p>
+<p>採用サイトや求人広告に力を入れることと、応募者が次に進める体制を作ることはセットです。まずは今ある応募窓口を一つずつ点検してみてください。</p>
+<p>関連：<a href="https://spady.net/recruitment/recruitment-application-form-checklist/">採用サイトに応募が来ない。フォームを作り直す前に見るべき3つの数字</a>／<a href="https://spady.net/recruitment/close-job-posting/">採用サイトの求人が募集終了。ページは消す？残す？</a></p>
+<p><a class="text-link" href={recruitmentRoom.href}>{recruitmentRoom.label}に戻る</a></p>
+</div></article>
+</main>
+</CorporateLayout>
+<style>
+.holiday-byline,.holiday-byline a{color:#f6e1eb}.holiday-byline a{text-underline-offset:.16em}
+.holiday-guide{max-width:860px;overflow-wrap:anywhere}.holiday-guide h2{font-size:clamp(1.32rem,2.8vw,1.87rem);line-height:1.5;margin-top:2.1rem}
+.holiday-flow,.holiday-example{margin:1.45rem 0;padding:clamp(.85rem,3vw,1.45rem);border:1px solid #e7c8be;border-radius:16px;background:#fcf2eb;color:#512621}
+.holiday-flow figcaption{font-size:1.13rem;font-weight:800}.holiday-flow ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;list-style:none;padding:0;margin:.75rem 0 0}
+.holiday-flow li{display:grid;align-content:start;gap:.3rem;margin:0;padding:.65rem;border:1px solid #ecd0c4;border-radius:10px;background:#fffaf6;line-height:1.4}.holiday-flow li span{font-size:.86rem}.holiday-flow :global(svg){color:#842c26;width:23px;height:23px}
+.holiday-table{overflow-wrap:anywhere;margin:1rem 0}.holiday-table table{border-collapse:collapse;width:100%;font-size:clamp(.88rem,2vw,1rem)}.holiday-table :is(th,td){padding:.6rem;vertical-align:top;text-align:left;border:1px solid #ecd0c4;line-height:1.55}.holiday-table th{background:#fcf2eb;color:#512621}
+@media(max-width:600px){.holiday-flow ol{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:360px){.holiday-flow ol{grid-template-columns:1fr}}
+</style>

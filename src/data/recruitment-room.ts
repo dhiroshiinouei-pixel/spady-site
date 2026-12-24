@@ -6,6 +6,15 @@ export const recruitmentRoom = {
 
 export const recruitmentArticles = [
   {
+  "title": "年末年始の求人応募、どう対応する？休業中の自動返信と採用担当者の準備",
+  "seoTitle": "年末年始の求人応募、どう対応する？休業中の自動返信と採用担当者の準備",
+  "description": "年末年始も求人掲載を続ける中小企業向けに、応募受付、自動返信メール、採用LINE、広告の判断と休み明けの対応を文例付きで解説。",
+  "href": "/recruitment/holiday-application-response/",
+  "category": "採用サイト・応募対応",
+  "date": "2026-12-24",
+  "dateLabel": "2026年12月24日"
+},
+  {
     "title": "「未経験歓迎」の求人票はどう書く？ 製造業の書き換え例と確認項目",
     "seoTitle": "未経験歓迎の求人票の書き方｜製造業の例文と4つの確認項目",
     "description": "「未経験歓迎」を入社後のイメージが湧く求人に。製造業の書き換え例、最初の3行に入れる情報、現場への4つの質問を紹介します。",

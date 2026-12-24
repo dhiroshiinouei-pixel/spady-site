@@ -3,8 +3,8 @@ import CorporateLayout from '../../layouts/CorporateLayout.astro';
 import Icon from '../../components/recruitment/RecruitVisualIcon.astro';
 import { recruitmentArticles, recruitmentRoom } from '../../data/recruitment-room';
 
-const item = recruitmentArticles[1];
-const instagramItem = recruitmentArticles[0];
+const item = recruitmentArticles.find(article => article.href === '/recruitment/recruitment-application-form-checklist/')!;
+const instagramItem = recruitmentArticles.find(article => article.href === '/recruitment/recruitment-instagram-post-ideas/')!;
 const heroAlt = '求人ページを表示したブラウザー、応募フォームのスマートフォン、応募を受信した封筒をつないだイラスト';
 const socialImage = { path: '/recruitment-media/application-form-social.png', alt: heroAlt, width: 1200, height: 630, mime: 'image/png' };
 const steps = [
