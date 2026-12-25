@@ -1,0 +1,53 @@
+---
+import CorporateLayout from '../../layouts/CorporateLayout.astro';
+import Icon from '../../components/recruitment/RecruitVisualIcon.astro';
+import { recruitmentArticles, recruitmentRoom } from '../../data/recruitment-room';
+const item = recruitmentArticles.find(article => article.href === '/recruitment/hiring-budget-vacancy-cost/')!;
+---
+<CorporateLayout page={item.href.slice(1)} title={item.seoTitle + '｜Spady'} description={item.description} article={{ author: 'Spady', headline: item.title, datePublished: item.date }}>
+<main id="main">
+<header class="page-hero"><div class="wrap">
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span aria-hidden="true">/</span><a href={recruitmentRoom.href}>{recruitmentRoom.label}</a><span aria-hidden="true">/</span><span aria-current="page">採用費の考え方</span></nav>
+<p class="kicker">{item.category}</p><h1>{item.title}</h1>
+<p class="fine-print budget-byline">文：<a href="/about/">Spady</a> ／ <time datetime={item.date}>{item.dateLabel}</time></p>
+</div></header>
+<article class="wrap section budget-guide"><div class="prose">
+<p>「求人にお金をかけても、採用できるか分からない」。そう感じる中小企業の経営者も少なくないでしょう。</p>
+<p>採用予算を考えるときは、求人媒体の掲載料金だけを比較するのではなく、<strong>人が足りないことで生じている負担や、受けられなくなった仕事の利益</strong>と比較してみてください。ただし、人を増やせば必ず利益が増えるわけではありません。</p>
+<h2>人手不足は、売上にも影響している</h2>
+<p>帝国データバンクが2026年12月24日に発表した調査では、全国の回答企業10,169社のうち57.4％が、自社または取引先の人手不足による業務・業績への影響を感じています。影響を受ける企業5,838社では、人件費が増えた企業が34.4％、納期・工期が遅れた企業が33.3％でした（複数回答）。</p>
+<p>建設業では、影響を受けている回答企業の44.8％が、仕事や予約の依頼を断らざるを得ないと回答しています。</p>
+<p><a href="https://www.tdb.co.jp/resource/files/assets/d4b8e8ee91d1489c9a2abd23a4bb5219/6e25ba01e8ba401581d1777a5459d0c9/20261224_%E4%BA%BA%E6%89%8B%E4%B8%8D%E8%B6%B3%E3%81%AB%E5%AF%BE%E3%81%99%E3%82%8B%E4%BC%81%E6%A5%AD%E3%81%AE%E6%84%8F%E8%AD%98%E8%AA%BF%E6%9F%BB%EF%BC%882026%E5%B9%B4%EF%BC%89.pdf#page=3">出典：帝国データバンク「人手不足に対する企業の意識調査（2026年）」</a></p>
+<p>北海道でも、同社札幌支店の2026年10月調査（有効回答437社）では、正社員の不足を感じる企業が58.1％。建設業では7割を超えています。</p>
+<p><a href="https://www.tdb.co.jp/report/economic/20261211-laborshortage202610-hokkaido/">出典：帝国データバンク北海道調査（2026年12月11日）</a></p>
+<p>これらは人手不足の深刻さを示す調査です。すべての企業に採用広告が必要であるという意味ではありません。</p>
+<figure class="budget-flow"><figcaption>採用予算を考えるときの4つの数字</figcaption><ol><li><Icon name="open-role"/><strong>増分利益</strong><span>取り戻せる受注の売上 − 追加費用</span></li><li><Icon name="check"/><strong>削減費用</strong><span>残業・外注費など</span></li><li><Icon name="work"/><strong>総人件費</strong><span>給与・会社負担保険料など</span></li><li><Icon name="sheet"/><strong>初期採用費</strong><span>育成費と回収期間を比較</span></li></ol></figure>
+<h2>まず、直近3か月の数字を集める</h2>
+<p>経営者と現場責任者で、次の項目を確認してみましょう。</p>
+<div class="budget-table"><table><thead><tr><th scope="col">確認する数字</th><th scope="col">確認先</th></tr></thead><tbody><tr><th scope="row">人手不足だけが理由で断った依頼の件数</th><td>見積書・受注記録</td></tr><tr><th scope="row">その仕事を引き受けた場合に残る金額</th><td>売上見込みから材料費や外注費などを引いた額</td></tr><tr><th scope="row">欠員を補うため増えた残業費・外注費</th><td>勤怠・請求書</td></tr><tr><th scope="row">採用後の毎月の総人件費</th><td>給与、会社負担の社会保険料など</td></tr><tr><th scope="row">採用・育成に必要な初期費用と期間</th><td>見積書、教育計画</td></tr></tbody></table></div>
+<p>単に売上を失った金額と、利益を失った金額は異なります。また、残業で既に対応できた仕事を「断った仕事」として加算しないようにします。</p>
+<h2>架空の建設会社で試算してみる</h2>
+<p>毎月2件、1件25万円の工事を人手不足で断っている会社を想定します。各工事の材料費など、受注したときに追加で必要になる費用は11万円。新しい社員が入れば、別の工事で発生している残業費7万円も削減できると仮定します。</p>
+<div class="budget-table"><table><thead><tr><th scope="col">項目</th><th scope="col">月額</th></tr></thead><tbody><tr><th scope="row">新規2件の売上</th><td>50万円</td></tr><tr><th scope="row">新規2件に追加で発生する費用</th><td>−22万円</td></tr><tr><th scope="row">削減可能な残業費</th><td>＋7万円</td></tr><tr><th scope="row">採用後の総人件費</th><td>−35万円</td></tr><tr><th scope="row">毎月増える利益の概算</th><td>0円</td></tr></tbody></table></div>
+<p>この条件では、2件の受注を回復しても、追加人件費を賄うだけで利益は増えません。</p>
+<p>一方、毎月3件を受注できるなら、同じ単価・原価で計算した利益の増加は月14万円です。採用・育成の初期費用を合計28万円と仮定すると、十分に戦力化した後、約2か月で回収できる計算になります。</p>
+<p>いずれも架空の試算です。実際には受注確度、教育期間中の費用、季節変動、採用が決まるまでの期間を考慮します。赤字になる期間を支えられる資金があるかも確認してください。</p>
+<h2>求人広告へ進む前に、何が原因なのかを見極める</h2>
+<p>2026年版中小企業白書では、必要な人材を明確にする取り組みや、待遇改善・働きやすさの向上と採用・定着との関連が示されています。<a href="https://www.chusho.meti.go.jp/pamflet/hakusyo/2026/PDF/chusho/00Hakusyo_zentai.pdf#page=238">中小企業庁・2026年版中小企業白書</a></p>
+<p>求人が十分に見られていないなら、有料広告も検討する価値があります。見られていても応募されないなら、労働条件、仕事内容の説明、応募方法を先に見直す方が合理的です。</p>
+<p>仕事の進め方を変える、事務作業を効率化する、既存の社員の待遇を改善する、短時間勤務の人材を採用するなど、別の対策も比較しましょう。</p>
+<p>求人票の情報不足を見直す際には、<a href="https://spady.net/recruitment/entry-level-job-posting-example/">未経験歓迎の求人票の書き方</a>も参考にしてください。</p>
+<p>まずは直近3か月の「断った仕事」「残業・外注費」「採用後の総人件費」を整理することから始めてみましょう。自社にとって採用が必要な理由と、投資できる予算が見えてきます。</p>
+<p><a class="text-link" href={recruitmentRoom.href}>{recruitmentRoom.label}に戻る</a></p>
+</div></article>
+</main>
+</CorporateLayout>
+<style>
+.budget-byline,.budget-byline a{color:#f6e1eb}.budget-byline a{text-underline-offset:.16em}
+.budget-guide{max-width:860px;overflow-wrap:anywhere}.budget-guide h2{font-size:clamp(1.32rem,2.8vw,1.87rem);line-height:1.5;margin-top:2.1rem}
+.budget-flow{margin:1.45rem 0;padding:clamp(.85rem,3vw,1.45rem);border:1px solid #e7c8be;border-radius:16px;background:#fcf2eb;color:#512621}
+.budget-flow figcaption{font-size:1.13rem;font-weight:800}.budget-flow ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;list-style:none;padding:0;margin:.75rem 0 0}
+.budget-flow li{display:grid;align-content:start;gap:.3rem;margin:0;padding:.65rem;border:1px solid #ecd0c4;border-radius:10px;background:#fffaf6;line-height:1.4}.budget-flow li span{font-size:.86rem}.budget-flow :global(svg){color:#842c26;width:23px;height:23px}
+.budget-table{overflow-wrap:anywhere;margin:1rem 0}.budget-table table{border-collapse:collapse;width:100%;font-size:clamp(.88rem,2vw,1rem)}.budget-table :is(th,td){padding:.6rem;vertical-align:top;text-align:left;border:1px solid #ecd0c4;line-height:1.55}.budget-table th{background:#fcf2eb;color:#512621}
+@media(max-width:600px){.budget-flow ol{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:360px){.budget-flow ol{grid-template-columns:1fr}}
+</style>

@@ -6,6 +6,15 @@ export const recruitmentRoom = {
 
 export const recruitmentArticles = [
   {
+  "title": "採用費はいくらかけるべき？人手不足で失う利益から予算を考える方法",
+  "seoTitle": "採用費はいくらかけるべき？中小企業が人手不足の損失から考える方法",
+  "description": "採用広告に費用をかける前に、受注機会の損失、残業費、採用後の総人件費を比較。建設業の架空試算と予算を決める手順を紹介。",
+  "href": "/recruitment/hiring-budget-vacancy-cost/",
+  "category": "採用戦略・予算",
+  "date": "2026-12-25",
+  "dateLabel": "2026年12月25日"
+},
+  {
   "title": "年末年始の求人応募、どう対応する？休業中の自動返信と採用担当者の準備",
   "seoTitle": "年末年始の求人応募、どう対応する？休業中の自動返信と採用担当者の準備",
   "description": "年末年始も求人掲載を続ける中小企業向けに、応募受付、自動返信メール、採用LINE、広告の判断と休み明けの対応を文例付きで解説。",
