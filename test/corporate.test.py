@@ -382,6 +382,17 @@ class CorporateSiteTests(unittest.TestCase):
         self.assertIn("/news/", [a.get("href") for a in page.anchors])
         self.assertIn("2027年1月26日", page.text)
         self.assertIn("20名", page.text)
+        for source in ("/", "/news/", route):
+            self.assertIn("/news/2027-01-26-official-flyer.webp", local_file(source).read_text(encoding="utf-8"))
+        schemas = [json.loads(script["text"]) for script in page.scripts if script["attrs"].get("type") == "application/ld+json"]
+        event = next(item for item in schemas if item.get("@type") == "Event")
+        self.assertEqual(event["startDate"], "2027-01-26T18:00:00+09:00")
+        self.assertEqual(event["endDate"], "2027-01-26T20:00:00+09:00")
+        self.assertEqual(event["organizer"]["name"], "小樽地域雇用創造協議会")
+        self.assertEqual(event["isAccessibleForFree"], True)
+        self.assertEqual(event["maximumAttendeeCapacity"], 20)
+        self.assertTrue(any(item.get("@type") == "BreadcrumbList" for item in schemas))
+
 
     def test_recruitment_salary_guide_is_discoverable_and_is_an_article(self):
         route = "/recruitment/job-posting-salary-checklist/"
