@@ -33,7 +33,7 @@ LEGACY_ROUTES = tuple(
 )
 CORE_ROUTES = (
     "/", "/services/", "/about/", "/projects/", "/support/",
-    "/news/", "/news/saas-development/", "/contact/", "/privacy/",
+    "/news/", "/news/saas-development/", "/news/2027-01-26-sns-seminar/", "/contact/", "/privacy/",
     "/legal/", "/terms/", "/cancellation/",
 )
 TOPICS = {"gbp", "mini-app", "marketing", "billing", "other", "ai-training", "ai-implementation"}
@@ -367,6 +367,21 @@ class CorporateSiteTests(unittest.TestCase):
                 self.assertIsNotNone(nav)
                 for other in rooms.keys() - {route}:
                     self.assertIn(f'href="{other}"', nav[1])
+
+    def test_seminar_news_is_reachable_indexable_and_has_own_thumbnail(self):
+        route = "/news/2027-01-26-sns-seminar/"
+        for source in ("/", "/news/"):
+            self.assertIn(route, [a.get("href") for a in document(source).anchors])
+        page = document(route)
+        self.assertIn({"rel": "canonical", "href": ORIGIN + route}, page.links)
+        self.assertNotIn("noindex", page.meta.get("robots", ""))
+        self.assertIn(f"<loc>{ORIGIN + route}</loc>", (DIST / "sitemap.xml").read_text())
+        self.assertEqual(page.meta.get("og:image"), ORIGIN + "/news/2027-01-26-sns-seminar.png")
+        self.assertTrue(any('"@type":"Article"' in script['text'] for script in page.scripts))
+        self.assertIn("https://otaru-jobnavi.jp/?p=12059", [a.get("href") for a in page.anchors])
+        self.assertIn("/news/", [a.get("href") for a in page.anchors])
+        self.assertIn("2027年1月26日", page.text)
+        self.assertIn("20名", page.text)
 
     def test_recruitment_salary_guide_is_discoverable_and_is_an_article(self):
         route = "/recruitment/job-posting-salary-checklist/"

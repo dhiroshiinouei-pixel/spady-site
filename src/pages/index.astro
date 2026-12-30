@@ -3,6 +3,7 @@ import CorporateLayout from '../layouts/CorporateLayout.astro';
 import AtelierStage from '../components/corporate/AtelierStage.astro';
 import Icon from '../components/corporate/Icon.astro';
 import EditorialRooms from '../components/corporate/EditorialRooms.astro';
+import HomeNews from '../components/corporate/HomeNews.astro';
 import { currentServices, products } from '../data/services';
 import '../styles/spady-editorial.css';
 import '../styles/spady-story.css';
@@ -79,6 +80,7 @@ const work = [
       <div><span>02 / PROJECT</span><strong>QQEnglish 様</strong><small>独立後、2事業のLINE公式アカウントを構築</small></div>
       <div><span>03 / COMMUNITY</span><strong>AKINDO Lab</strong><small>小樽で地域の事業者向け勉強会を主催</small></div>
     </div></aside>
+    <HomeNews />
     <EditorialRooms />
     <div class="atlas-home-band" id="object-lab"><AtelierStage/></div>
     <section class="story-section" id="journey" aria-labelledby="story-title" data-story data-current="0">

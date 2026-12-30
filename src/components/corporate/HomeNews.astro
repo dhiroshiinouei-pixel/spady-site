@@ -1,0 +1,21 @@
+---
+import NewsCard from './NewsCard.astro';
+---
+<section class="sp-home-news" id="news" aria-labelledby="sp-news-heading">
+  <div class="ed-wrap">
+    <div class="sp-home-news-head">
+      <div><p class="ed-kicker"><span></span>SPADY / NEWS</p><h2 id="sp-news-heading">News <span>お知らせ</span></h2></div>
+      <a class="sp-news-all" href="/news/">お知らせ一覧 <span aria-hidden="true">↗</span></a>
+    </div>
+    <NewsCard />
+  </div>
+</section>
+<style>
+  .sp-home-news{padding:clamp(38px,6vw,77px) 0;background:#fff5dd;border-bottom:1px solid #291d27;scroll-margin-top:90px;}
+  .sp-home-news-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:clamp(18px,2.8vw,30px);}
+  .sp-home-news-head h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px 19px;font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.04;letter-spacing:-.045em;margin:12px 0 0;font-weight:900;}
+  .sp-home-news-head h2 span{font-size:clamp(.87rem,1.5vw,1.1rem);letter-spacing:.045em;font-weight:700;}
+  .sp-news-all{color:#291d27;white-space:nowrap;font-weight:700;font-size:.85rem;text-decoration:none;border-bottom:1px solid;padding-bottom:4px;}
+  .sp-news-all:hover{text-decoration:underline;text-underline-offset:4px;}
+  @media(max-width:420px){.sp-home-news-head h2{gap:6px 10px}.sp-news-all{font-size:.76rem}}
+</style>

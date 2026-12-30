@@ -1,0 +1,83 @@
+---
+import CorporateLayout from '../../layouts/CorporateLayout.astro';
+import { snsSeminar } from '../../data/news';
+const n = snsSeminar;
+---
+<CorporateLayout title={n.title+'｜Spady'} description="2027年1月26日（火）、小樽地域雇用創造協議会主催の売るテクニック習得セミナーでSpady代表・井上博史が登壇します。SNSを活用した集客・販促の実践的なヒントをご紹介。参加無料。" page="news/2027-01-26-sns-seminar/" article={{author:'Spady',headline:n.title,datePublished:n.published}} socialImage={{path:n.image,alt:n.imageAlt,width:1200,height:630,mime:'image/png'}}>
+  <main id="main" class="seminar-news">
+    <header class="seminar-head"><div class="wrap seminar-container">
+      <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span aria-hidden="true">/</span><a href="/news/">お知らせ</a><span aria-hidden="true">/</span><span aria-current="page">登壇のお知らせ</span></nav>
+      <p class="seminar-kicker"><span>NEWS / SEMINAR</span><time datetime={n.published}>2026.12.30</time></p>
+      <h1>{n.title}</h1>
+      <p class="seminar-lead">小樽の事業者の皆さまと、SNSで「行きたい・買いたい」を引き出す方法を考えます。</p>
+      <img class="seminar-cover" src={n.image} alt={n.imageAlt} width="1200" height="630" fetchpriority="high" decoding="async" />
+    </div></header>
+    <article class="wrap seminar-container seminar-body">
+      <p>このたび、2027年1月26日（火）に開催される、小樽地域雇用創造協議会主催の「売るテクニック習得セミナー」第1回に、Spady代表の井上博史が講師として登壇いたします。</p>
+      <p>本セミナーは、厚生労働省委託事業「地域雇用活性化推進事業」の一環として開催されます。</p>
+      <section class="seminar-topic" aria-labelledby="seminar-topic">
+        <p class="seminar-eyebrow">THEME / 講演テーマ</p>
+        <h2 id="seminar-topic">{n.theme}</h2>
+        <p class="seminar-subtitle">{n.subtitle}</p>
+        <p>SNSを頑張っているのに集客につながらない、自分のお店や商品の魅力をもっと多くの人に知ってもらいたい。そんな方に向け、実際の支援事例を交えながら、お客様に価値が伝わる発信と、予約・購入につなげる考え方をお伝えします。</p>
+      </section>
+      <section class="seminar-details" aria-labelledby="seminar-information">
+        <p class="seminar-eyebrow">INFORMATION / 開催概要</p>
+        <h2 id="seminar-information">開催について</h2>
+        <dl>
+          <div><dt>日時</dt><dd><time datetime="2027-01-26T18:00:00+09:00">2027年1月26日（火）18:00〜20:00</time></dd></div>
+          <div><dt>会場</dt><dd>小樽経済センター 4階ホール<br /><small>小樽市稲穂2丁目22-1</small></dd></div>
+          <div><dt>参加費</dt><dd><strong>無料</strong></dd></div>
+          <div><dt>定員</dt><dd>20名（定員に達し次第受付終了）</dd></div>
+          <div><dt>対象</dt><dd>小樽で事業を営む皆さま</dd></div>
+          <div><dt>主催</dt><dd>小樽地域雇用創造協議会</dd></div>
+        </dl>
+      </section>
+      <section class="seminar-speaker" aria-labelledby="speaker">
+        <img src="/profile-circle.jpg" alt="Spady代表 井上博史" width="450" height="450" loading="lazy" decoding="async" />
+        <div><p class="seminar-eyebrow">SPEAKER / 講師</p><h2 id="speaker">井上 博史</h2><p class="seminar-role">Spady代表 / 元Meta Marketing Pro</p><p>前職では国内80社以上の広告代理店を支援。独立後は北海道小樽を拠点に、店舗・企業の集客、販促、採用に関わるデジタルマーケティング支援を行っています。</p></div>
+      </section>
+      <section class="seminar-application" aria-labelledby="apply">
+        <p class="seminar-eyebrow">JOIN THE SEMINAR</p><h2 id="apply">皆さまにお会いできることを<br class="wide-only" />楽しみにしています。</h2><p>詳細・参加のお申し込みは主催者の公式案内をご確認ください。</p><a class="seminar-cta" href={n.officialUrl} target="_blank" rel="noopener noreferrer">公式サイトで詳細・申込を確認する <span aria-hidden="true">↗</span></a><small>小樽ジョブナビ（外部サイト）へ移動します。</small>
+      </section>
+      <a class="seminar-back" href="/news/">← お知らせ一覧に戻る</a>
+    </article>
+  </main>
+</CorporateLayout>
+<style>
+.seminar-news{background:#fff5dd;color:#291d27;min-height:60vh}
+.seminar-container{width:min(100% - 40px, 880px);margin-inline:auto}
+.seminar-head{padding:clamp(38px,6vw,80px) 0 0}
+.seminar-head .breadcrumb{margin-bottom:clamp(24px,4vw,45px);font-size:.75rem;flex-wrap:wrap}
+.seminar-kicker{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:.78rem;font-weight:800;color:#66485b;letter-spacing:.07em}
+.seminar-kicker span,.seminar-eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.085em;color:#6b3859}
+.seminar-head h1{font-size:clamp(1.55rem,4.2vw,2.75rem);line-height:1.43;letter-spacing:.01em;margin:17px 0;}
+.seminar-lead{font-size:clamp(.96rem,1.7vw,1.1rem);line-height:1.85;color:#584552; margin:0 0 25px}
+.seminar-cover{display:block;width:100%;height:auto;border-radius:20px;border:1px solid #291d27;box-shadow:5px 6px 0 #291d27}
+.seminar-body{padding-top:clamp(32px,5.5vw,58px);padding-bottom:clamp(60px,9vw,110px);font-size:1rem;line-height:1.95}
+.seminar-body>p{margin:0 0 1.1em}
+.seminar-body section{margin-top:clamp(28px,5vw,54px)}
+.seminar-body h2{font-size:clamp(1.3rem,3vw,1.88rem);line-height:1.55;margin:7px 0 12px}
+.seminar-topic{border:1px solid #291d27;border-radius:18px;background:#f8c6e0;padding:clamp(23px,4vw,38px);box-shadow:3px 4px 0 #291d27}
+.seminar-topic p{margin:0 0 12px}
+.seminar-topic p:last-child{margin-bottom:0}
+.seminar-subtitle{font-weight:700;}
+.seminar-details dl{margin:18px 0 0;border-top:1px solid #a38e8c}
+.seminar-details dl>div{display:grid;grid-template-columns:7em 1fr;gap:20px;align-items:baseline;border-bottom:1px solid #a38e8c;padding:15px 4px}
+.seminar-details dt{font-size:.88rem;font-weight:800;color:#63465a}
+.seminar-details dd{margin:0;overflow-wrap:anywhere}
+.seminar-details dd small{font-size:.83rem}
+.seminar-speaker{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center;gap:25px;padding:clamp(20px,4vw,32px);border:1px solid #291d27;border-radius:20px;background:#d7cbfd}
+.seminar-speaker img{width:100%;height:auto;border-radius:50%;clip-path:circle(49%);display:block}
+.seminar-speaker h2{margin:3px 0;font-size:1.5rem}
+.seminar-speaker p{margin:0}
+.seminar-speaker .seminar-role{font-size:.85rem;font-weight:700;margin-bottom:12px}
+.seminar-application{padding:clamp(22px,5vw,42px);border-radius:20px;background:#251720;color:#fff5dd}
+.seminar-application .seminar-eyebrow{color:#f8b9db}.seminar-application h2,.seminar-application p{color:#fff5dd}
+.seminar-application p{margin:0 0 10px}
+.seminar-cta{background:#f3ec84;color:#291d27;display:inline-flex;align-items:center;justify-content:space-between;gap:15px;max-width:100%;font-weight:800;text-decoration:none;padding:15px 20px;border-radius:99px;font-size:.9rem;line-height:1.55;margin:12px 0 9px}
+.seminar-cta:hover{background:#f8b9db}.seminar-cta:focus-visible,.seminar-back:focus-visible{outline:3px solid #e84f7a;outline-offset:4px}
+.seminar-application small{display:block;color:#e7d6dc;font-size:.77rem}
+.seminar-back{display:inline-block;margin-top:35px;color:#291d27;font-weight:800;font-size:.88rem;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:520px){.seminar-container{width:calc(100% - 32px)}.seminar-details dl>div{grid-template-columns:4.5em 1fr;gap:12px}.seminar-speaker{grid-template-columns:76px minmax(0,1fr);align-items:start;gap:15px}.seminar-speaker p:last-child{grid-column:1/-1;font-size:.9rem}.seminar-cover{border-radius:12px;box-shadow:3px 4px 0 #291d27}.wide-only{display:none}.seminar-cta{font-size:.81rem;padding:13px 15px}}
+</style>
