@@ -1,0 +1,84 @@
+---
+import CorporateLayout from '../../layouts/CorporateLayout.astro';
+import Icon from '../../components/recruitment/RecruitVisualIcon.astro';
+import { recruitmentArticles, recruitmentRoom } from '../../data/recruitment-room';
+const item = recruitmentArticles.find(article => article.href === '/recruitment/hellowork-company-pr-sheet/')!;
+---
+<CorporateLayout page={item.href.slice(1)} title={item.seoTitle + '｜Spady'} description={item.description} article={{ author: 'Spady', headline: item.title, datePublished: item.date }}>
+<main id="main">
+  <header class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span aria-hidden="true">/</span><a href={recruitmentRoom.href}>{recruitmentRoom.label}</a><span aria-hidden="true">/</span><span aria-current="page">事業所PRシート</span></nav>
+    <p class="kicker">{item.category}</p><h1>{item.title}</h1>
+    <p class="fine-print pr-byline">文：<a href="/about/">Spady</a> ／ <time datetime={item.date}>{item.dateLabel}</time></p>
+  </div></header>
+  <article class="wrap section pr-guide"><div class="prose">
+    <p>ハローワークに求人を出しているものの、仕事内容や会社の雰囲気が十分に伝わっていない気がする。</p>
+    <p>そんなときは、求人票の情報に加えて、職場写真や先輩社員の声を載せた事業所PRシートを活用してみましょう。</p>
+    <aside class="pr-notice" aria-label="小樽の運用変更">
+      <p><strong>小樽では2027年4月から、ハローワーク主催の会社説明会の告知に事業所PRシートが使われ、参加事業所に作成・提出が求められます。</strong></p>
+      <p>これは小樽の運用変更であり、全国一律の新しい義務ではありません。<a href="https://jsite.mhlw.go.jp/hokkaido-hellowork/list/otaru/jigyounushi/setsumeikai.html">ハローワーク小樽・会社説明会の案内</a></p>
+    </aside>
+    <h2>求人票と事業所PRシートの違い</h2>
+    <p>求人票は、募集職種の仕事内容や給与、休日など、労働条件を確認するための重要な情報です。</p>
+    <p>一方、小樽の事業所PRシートには、事業の特徴、採用担当者や先輩社員のメッセージ、4〜8枚ほどの写真、自社ホームページやSNSのQRコードを掲載できます。相談窓口や公式サイトなどでも活用される仕組みです。<a href="https://jsite.mhlw.go.jp/hokkaido-hellowork/list/otaru/jigyounushi/kaisyapr.html">求人者支援サービス</a></p>
+    <p>PRシートは求人票を置き換えるものではありません。求人票で条件を理解し、PRシートで職場のイメージをつかみ、採用サイトで詳しい情報を確認してもらう。この役割分担が大切です。</p>
+    <figure class="pr-flow"><figcaption>求職者が仕事を知り、次の行動を選ぶまで</figcaption>
+      <ol>
+        <li><Icon name="sheet"/><strong>求人票</strong><span>労働条件を理解</span></li>
+        <li><Icon name="photos"/><strong>PRシート</strong><span>仕事・職場を知る</span></li>
+        <li><Icon name="work"/><strong>採用サイト</strong><span>詳細を確認</span></li>
+        <li><Icon name="visit"/><strong>見学・応募</strong><span>希望に応じて次へ</span></li>
+      </ol>
+    </figure>
+    <h2>ひとつの職種から、情報を整理する</h2>
+    <p>例えば、製造会社が未経験の製造スタッフを採用する場合、次のような素材を準備します。</p>
+    <div class="pr-table"><table><thead><tr><th scope="col">項目</th><th scope="col">用意する素材</th></tr></thead><tbody>
+      <tr><th scope="row">会社の特徴</th><td>何を製造し、誰に届けているか</td></tr>
+      <tr><th scope="row">仕事の内容</th><td>実際の作業工程と使用機械</td></tr>
+      <tr><th scope="row">未経験者の不安</th><td>初日に教えること、研修担当</td></tr>
+      <tr><th scope="row">社員の声</th><td>入社後に難しかったこと、慣れたきっかけ</td></tr>
+      <tr><th scope="row">次の行動</th><td>採用サイト、募集要項、見学案内</td></tr>
+    </tbody></table></div>
+    <p class="pr-example"><strong>架空例：</strong>「アットホームな職場です」とだけ書くのではなく、「入社後は先輩と一緒に検品の手順を練習し、分からない作業はその場で相談します」と具体的に伝えます。もちろん、実際の教育体制を確かめたうえで書くことが前提です。</p>
+    <p>厚生労働省も、仕事内容や教育訓練などの具体的な情報を求人票に盛り込むよう案内しています。<a href="https://www.hellowork.mhlw.go.jp/enterprise/ent_inputmethod04.html">ハローワーク・応募したくなる求人へ</a></p>
+    <p>社員に何を聞くか迷ったら、<a href="/recruitment/employee-interview-questions/">社員インタビューの5つの質問</a>も参考にしてください。</p>
+    <h2>採用サイトの素材を使い回せるようにする</h2>
+    <p>求人票、PRシート、採用サイト、SNSを別々に作ると、時間がかかるだけでなく、情報が食い違う原因にもなります。</p>
+    <p>最初に現場の写真と社員の話を集め、次の3つに展開することをおすすめします。</p>
+    <ul>
+      <li><strong>PRシート：</strong>写真と短い紹介で興味を持ってもらう。</li>
+      <li><strong>採用サイト：</strong>仕事内容、条件、先輩の声を詳しく伝える。</li>
+      <li><strong>SNS：</strong>現場の様子や会社を知る接点を増やす。</li>
+    </ul>
+    <p>ハローワークの求人者マイページでも、事業所の外観や仕事内容の画像を登録できます。求人票の紙面に写真が直接印刷される仕組みとは異なり、公開前にハローワークが内容を確認します。<a href="https://www.hellowork.mhlw.go.jp/enterprise/ent_inputmethod02.html">全国共通の事業所情報入力案内</a></p>
+    <p>小樽のPRシートは別の申込みフォームからExcelテンプレートを取得して作成する仕組みです。管轄によって取り扱いが異なるため、所在地のハローワークで確認しましょう。</p>
+    <h2>QRコードから採用サイトにつなげる</h2>
+    <p>QRコードを掲載する場合は、企業サイトのトップページよりも、募集職種や職場の紹介を確認できるページに直接つなげると、読み手が迷いにくくなります。</p>
+    <p>アクセス解析を導入している企業なら、PRシート用のURLにUTM（流入元を区別する目印）を設定する方法もあります。</p>
+    <p class="pr-example">例（架空）：<code>/recruit/?utm_source=hellowork&amp;utm_medium=qr&amp;utm_campaign=company_pr</code><br/><a href="https://support.google.com/analytics/answer/10917952?hl=ja">Googleアナリティクス公式・UTMの設定</a></p>
+    <p>掲載先のルールを確認してから利用し、スマートフォンでQRを読み取って、ページが開くことをテストしてください。計測できるのは主にページへの流入であり、QRを目にした人数や採用への貢献すべてが分かるわけではありません。</p>
+    <h2>提出前の5項目チェック</h2>
+    <ul class="pr-check">
+      <li><Icon name="check"/>募集条件は最新の求人票と一致しているか</li>
+      <li><Icon name="check"/>写真は実際に働く職場を撮影したものか</li>
+      <li><Icon name="check"/>写真・社員コメントの公開について承諾を得たか</li>
+      <li><Icon name="check"/>QRコードからスマートフォンで採用情報を確認できるか</li>
+      <li><Icon name="check"/><span>応募、または<a href="/recruitment/pre-application-workplace-tour/">職場見学</a>の方法が分かるか</span></li>
+    </ul>
+    <p>まずは一職種分の素材を揃えることから始めてみてください。PRシートを作って終わりにせず、求職者が自分の働く姿を想像し、次の行動を選べるようにすることが採用広報の目的です。</p>
+    <p><a class="text-link" href={recruitmentRoom.href}>{recruitmentRoom.label}に戻る</a></p>
+  </div></article>
+</main>
+</CorporateLayout>
+<style>
+.pr-byline,.pr-byline a{color:#f6e1eb}.pr-byline a{text-underline-offset:.16em}
+.pr-guide{max-width:860px;overflow-wrap:anywhere}.pr-guide h2{font-size:clamp(1.32rem,2.8vw,1.87rem);line-height:1.5;margin-top:2.1rem}
+.pr-notice,.pr-example{padding:clamp(.85rem,3vw,1.35rem);background:#fcf2eb;color:#512621;border:1px solid #e7c8be;border-radius:12px;margin:1.2rem 0}
+.pr-notice p{margin:.25rem 0 .7rem}.pr-notice p:last-child{margin-bottom:.25rem}.pr-example code{white-space:normal;word-break:break-word}
+.pr-flow{margin:1.45rem 0;padding:clamp(.85rem,3vw,1.45rem);border:1px solid #e7c8be;border-radius:16px;background:#fcf2eb;color:#512621}
+.pr-flow figcaption{font-size:1.13rem;font-weight:800}.pr-flow ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;list-style:none;padding:0;margin:.75rem 0 0}
+.pr-flow li{display:grid;align-content:start;gap:.3rem;margin:0;padding:.65rem;border:1px solid #ecd0c4;border-radius:10px;background:#fffaf6;line-height:1.4}.pr-flow li span{font-size:.86rem}.pr-flow :global(svg),.pr-check :global(svg){color:#842c26;width:23px;height:23px;flex-shrink:0}
+.pr-table{overflow-wrap:anywhere;margin:1rem 0}.pr-table table{border-collapse:collapse;width:100%;font-size:clamp(.88rem,2vw,1rem)}.pr-table :is(th,td){padding:.6rem;vertical-align:top;text-align:left;border:1px solid #ecd0c4;line-height:1.55}.pr-table th{background:#fcf2eb;color:#512621}
+.pr-check{padding:0;list-style:none}.pr-check li{display:flex;align-items:flex-start;gap:.65rem;padding:.65rem .5rem;border-bottom:1px solid #ecd0c4;margin:0}
+@media(max-width:600px){.pr-flow ol{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:360px){.pr-flow ol{grid-template-columns:1fr}}
+</style>
