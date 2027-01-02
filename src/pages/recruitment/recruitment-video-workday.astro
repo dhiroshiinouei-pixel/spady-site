@@ -1,0 +1,93 @@
+---
+import CorporateLayout from '../../layouts/CorporateLayout.astro';
+import Icon from '../../components/recruitment/RecruitVisualIcon.astro';
+import { recruitmentArticles, recruitmentRoom } from '../../data/recruitment-room';
+const item = recruitmentArticles.find(article => article.href === '/recruitment/recruitment-video-workday/')!;
+---
+<CorporateLayout page={item.href.slice(1)} title={item.seoTitle + '｜Spady'} description={item.description} article={{ author: 'Spady', headline: item.title, datePublished: item.date }}>
+<main id="main">
+  <header class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span aria-hidden="true">/</span><a href={recruitmentRoom.href}>{recruitmentRoom.label}</a><span aria-hidden="true">/</span><span aria-current="page">採用動画の撮影</span></nav>
+    <p class="kicker">{item.category}</p><h1>{item.title}</h1>
+    <p class="fine-print video-byline">文：<a href="/about/">Spady</a> ／ <time datetime={item.date}>{item.dateLabel}</time></p>
+  </div></header>
+  <article class="wrap section video-guide"><div class="prose">
+    <p>採用動画を作るなら、最初から立派な会社紹介映像を制作する必要はありません。まずは一つの職種に絞り、実際の作業風景と社員の説明を組み合わせた、1〜2分の動画から始めてみましょう。</p>
+    <p>目的は、会社をかっこよく見せることではなく、求職者が「自分がここで働くとしたらどうなるか」を想像できるようにすることです。</p>
+    <h2>求職者が見たいのは、実際の仕事と職場</h2>
+    <p>プルークスが2026年10月に採用担当者400名を調査し、そのうち採用動画を現在または過去に活用した177名の回答では、会社・事業紹介が62.7%、社員インタビューが49.1%でした。一方、オフィス・職場紹介は31.6%、一日の密着は26.5%にとどまりました。</p>
+    <p>同社の別の求職者調査（回答者778名、動画関連設問458名）では、実際の仕事の流れや働く環境への関心が高いことが示されています。</p>
+    <p class="video-source">出典：©株式会社プルークス <a href="https://proox.co.jp/downloads/67959/">企業の採用活動実態調査</a>（<a href="https://prtimes.com/main/html/rd/p/000000052.000014649.html">2026年12月1日発表</a>）</p>
+    <p>また、エン転職のユーザーを対象とする2025年4月の調査（1,393名）では、36%が転職活動中に採用動画を1本以上視聴し、42%が志望度への影響を感じると回答しています。動画を見たい時期として応募前を選んだ割合は69%でした。</p>
+    <p class="video-source"><a href="https://corp.en-japan.com/newsrelease/2025/41694.html">エン転職「採用動画」に関する調査</a>（2025年5月28日発表）</p>
+    <p>ただし、これらはアンケート結果であり、動画制作によって応募が必ず増えるという意味ではありません。仕事内容が伝わる内容と、必要な人へ届ける仕組みの両方が必要です。</p>
+    <h2>まずは、求職者の3つの疑問に答える</h2>
+    <p>動画を撮る前に、次の3つについて現場の社員に聞いてみましょう。</p>
+    <ul>
+      <li>どんな作業を、どんな道具で行うのか？</li>
+      <li>未経験者は最初に何を教わるのか？</li>
+      <li>仕事で困ることは何か？ 誰に相談できるのか？</li>
+    </ul>
+    <p>例えば北海道のシーヴイテック北海道では、採用サイト上で工場の業務、休憩、出退勤などを時系列で紹介しています。動画ではなく写真と文章の事例ですが、勤務する姿を具体的に伝える考え方は参考になります。<a href="https://www.aisin.com/jp/group/cvtec-hokkaido/recruit/flow/">シーヴイテック北海道「1日の流れ」</a></p>
+    <h2>60分で撮る、5つの場面</h2>
+    <p>以下は、製造業の採用を想定した架空の撮影計画です。通常業務や安全管理に支障のない範囲で実施します。</p>
+    <div class="video-table"><table><thead><tr><th scope="col">時間</th><th scope="col">撮影内容</th><th scope="col">伝えたいこと</th></tr></thead><tbody>
+      <tr><th scope="row">10分</th><td>職場・設備</td><td>どこで働くか</td></tr>
+      <tr><th scope="row">15分</th><td>実際の作業</td><td>何をするか</td></tr>
+      <tr><th scope="row">10分</th><td>先輩の指導</td><td>どう覚えるか</td></tr>
+      <tr><th scope="row">15分</th><td>社員への質問</td><td>大変さ・やりがい</td></tr>
+      <tr><th scope="row">10分</th><td>音声・追加確認</td><td>素材の不足防止</td></tr>
+    </tbody></table></div>
+    <p>例えば検品スタッフなら、製品を確認している手元、判断に迷ったときの先輩への相談、完成した製品を映します。</p>
+    <p>すべての時間帯を撮れない場合は、一日の流れを社員の説明や字幕で補いましょう。本当は撮影していない時間帯を実際の密着映像のように見せないことも大切です。</p>
+    <figure class="video-panel" id="video-outline"><figcaption>90秒の動画構成例</figcaption>
+      <ol class="video-timeline">
+        <li><b>0〜10秒</b><span>何を作っている会社か</span></li>
+        <li><b>10〜35秒</b><span>実際の作業</span></li>
+        <li><b>35〜60秒</b><span>仕事を覚える流れ</span></li>
+        <li><b>60〜80秒</b><span>社員が感じる仕事の難しさ・面白さ</span></li>
+        <li><b>80〜90秒</b><span>会社・職種の詳しい紹介への案内</span></li>
+      </ol>
+    </figure>
+    <h2>撮影した素材は、複数の場所で活用する</h2>
+    <p>一度の撮影から採用サイトに載せる本編と、Instagramなどで紹介する短い動画を作ります。</p>
+    <p>マイナビの2026年1月度調査では、直近で転職活動をした、または今後3か月以内に活動予定の20〜50代の正社員を対象とする設問（回答数1,349件、年代別構成比で補正後）で、転職時にSNSや動画サービスを使って情報収集する割合は69.8%でした。</p>
+    <p class="video-source"><a href="https://career-research.mynavi.jp/reserch/20260227_108345/">マイナビ「中途採用・転職活動の定点調査」</a>（2026年2月27日発表）</p>
+    <p>SNSで初めて会社を知り、採用サイトで仕事や条件を確認し、見学や応募を検討する。こうした流れを想定して、それぞれの媒体の役割を分けます。</p>
+    <figure class="video-panel video-flow" id="video-flow"><figcaption>一回の撮影から、会社理解と応募前の行動へ</figcaption>
+      <ol>
+        <li><Icon name="photos"/><strong>撮影素材</strong><span>作業・社員・職場</span></li>
+        <li><Icon name="talk"/><strong>本編・短尺SNS</strong><span>認知・仕事の紹介</span></li>
+        <li><Icon name="work"/><strong>採用サイト</strong><span>内容・条件を確認</span></li>
+        <li><Icon name="visit"/><strong>見学・応募</strong><span>希望に応じて次へ</span></li>
+      </ol>
+    </figure>
+    <p><strong>動画公開後は、再生回数だけで判断しません。</strong></p>
+    <p class="video-example">例えば、動画経由のサイト訪問100件、職場見学ボタンのクリック10件、見学申込3件なら、サイト訪問から見学申込までの割合は3%です（架空例）。実際にはクリックと受付完了を区別し、見学後の応募・採用まで確認します。</p>
+    <h2>公開前に確認すること</h2>
+    <ul class="video-check">
+      <li><Icon name="check"/><span>出演者の了承、掲載先と掲載期間、広告への利用、退職後の扱い</span></li>
+      <li><Icon name="check"/><span>撮影時の安全、顧客情報、書類・画面の映り込み</span></li>
+      <li><Icon name="check"/><span>作業・教育内容の説明が実態と合っているか</span></li>
+    </ul>
+    <p>最初から何本も作る必要はありません。一つの職種で、仕事内容が伝わる映像を作り、公開後の反応を見ながら改善するのがおすすめです。</p>
+    <p>あわせて読みたい：<a href="/recruitment/employee-interview-questions/">社員インタビューの5つの質問</a> ／ <a href="/recruitment/pre-application-workplace-tour/">応募前の職場見学の案内方法</a></p>
+    <p><a class="text-link" href={recruitmentRoom.href}>{recruitmentRoom.label}に戻る</a></p>
+  </div></article>
+</main>
+</CorporateLayout>
+<style>
+.video-byline,.video-byline a{color:#f6e1eb}.video-byline a{text-underline-offset:.16em}
+.video-guide{max-width:860px;overflow-wrap:anywhere}.video-guide h2{font-size:clamp(1.32rem,2.8vw,1.87rem);line-height:1.5;margin-top:2.1rem}
+.video-source{font-size:.88rem;line-height:1.6;color:#665a57}
+.video-panel,.video-example{margin:1.4rem 0;padding:clamp(.85rem,3vw,1.45rem);border:1px solid #e7c8be;border-radius:14px;background:#fcf2eb;color:#512621}
+.video-panel figcaption{font-size:1.13rem;font-weight:800}
+.video-timeline{list-style:none;padding:0;margin:.65rem 0 0}
+.video-timeline li{margin:0;padding:.7rem .25rem;display:grid;grid-template-columns:6.8rem minmax(0,1fr);gap:.5rem;border-bottom:1px solid #ecd0c4;line-height:1.55}
+.video-timeline li:last-child{border-bottom:0}.video-timeline b{color:#842c26;font-variant-numeric:tabular-nums}
+.video-flow ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;list-style:none;padding:0;margin:.75rem 0 0}
+.video-flow li{display:grid;align-content:start;gap:.3rem;margin:0;padding:.65rem;border:1px solid #ecd0c4;border-radius:10px;background:#fffaf6;line-height:1.4;min-width:0}.video-flow li span{font-size:.86rem}.video-flow :global(svg),.video-check :global(svg){color:#842c26;width:23px;height:23px;flex-shrink:0}
+.video-table{overflow-wrap:anywhere;margin:1rem 0}.video-table table{border-collapse:collapse;width:100%;font-size:clamp(.88rem,2vw,1rem)}.video-table :is(th,td){padding:.6rem;vertical-align:top;text-align:left;border:1px solid #ecd0c4;line-height:1.55}.video-table th{background:#fcf2eb;color:#512621}
+.video-check{padding:0;list-style:none}.video-check li{display:flex;align-items:flex-start;gap:.65rem;padding:.65rem .5rem;border-bottom:1px solid #ecd0c4;margin:0}
+@media(max-width:600px){.video-flow ol{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:360px){.video-flow ol{grid-template-columns:1fr}.video-timeline li{grid-template-columns:1fr;gap:.2rem}.video-table :is(th,td){padding:.45rem}}
+</style>

@@ -407,6 +407,23 @@ class CorporateSiteTests(unittest.TestCase):
         self.assertIn("/recruitment/recruitment-application-form-checklist/", [a.get("href") for a in page.anchors])
         self.assertIn("salary-figure", page.ids)
 
+    def test_recruitment_video_guide_is_discoverable_and_indexable(self):
+        route = "/recruitment/recruitment-video-workday/"
+        self.assertIn(route, [a.get("href") for a in document("/recruitment/").anchors])
+        page = document(route)
+        self.assertEqual(page.h1_count, 1)
+        self.assertIn({"rel": "canonical", "href": ORIGIN + route}, page.links)
+        self.assertNotIn("noindex", page.meta.get("robots", ""))
+        self.assertIn(f"<loc>{ORIGIN + route}</loc>", (DIST / "sitemap.xml").read_text())
+        self.assertTrue(any('"@type":"Article"' in script['text'] for script in page.scripts))
+        self.assertFalse(any('"@type":"JobPosting"' in script['text'] for script in page.scripts))
+        for source in ("https://proox.co.jp/downloads/67959/", "https://corp.en-japan.com/newsrelease/2025/41694.html", "https://career-research.mynavi.jp/reserch/20260227_108345/", "/recruitment/employee-interview-questions/", "/recruitment/pre-application-workplace-tour/"):
+            self.assertIn(source, [a.get("href") for a in page.anchors])
+        for phrase in ("177名", "31.6%", "26.5%", "1,349件", "69.8%", "架空例"):
+            self.assertIn(phrase, page.text)
+        self.assertIn("video-flow", page.ids)
+        self.assertIn("video-outline", page.ids)
+
     def test_line_meta_reservation_article_is_linked_and_indexable(self):
         route = "/line/meta-line-reservation-measurement/"
         self.assertIn(route, [a.get("href") for a in document("/line/").anchors])

@@ -6,6 +6,15 @@ export const recruitmentRoom = {
 
 export const recruitmentArticles = [
   {
+    title: '採用動画で何を撮る？中小企業が60分の撮影で伝える「仕事のリアル」',
+    seoTitle: '採用動画で何を撮る？中小企業が60分の撮影で伝える「仕事のリアル」',
+    description: '一日中撮影しなくても、仕事内容や職場の雰囲気は伝えられます。中小企業が始めやすい採用動画の構成、撮影手順、公開後の効果測定を紹介します。',
+    href: '/recruitment/recruitment-video-workday/',
+    category: '採用サイト・動画',
+    date: '2027-01-02',
+    dateLabel: '2027年1月2日',
+  },
+  {
     title: 'ハローワークの事業所PRシートは何を書く？ 小樽で始める採用広報',
     seoTitle: 'ハローワークの事業所PRシートは何を書く？小樽の2027年4月の変更と採用サイト活用',
     description: 'ハローワーク小樽の事業所PRシートの作成から、社員の声・職場写真・QRコードを採用サイトと共通活用する手順を、製造業の架空例で解説。',
